@@ -1,0 +1,214 @@
+// Package compiler turns a profile and a duration into a timeline of fault
+// events. It is a pure function: the same profile, seed, node list and
+// duration always give the same timeline.
+package compiler
+
+import (
+	"fmt"
+	"math"
+	"sort"
+
+	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/rng"
+)
+
+// Event kinds.
+const (
+	LinkDown = "link_down" // no connectivity for the duration
+	PowerLow = "power_low" // compute budget reduced to params["budget_pct"]
+	PowerCut = "power_cut" // node off without warning, then back
+	Reboot   = "reboot"    // node restarts, down for the duration
+	BitFlip  = "bit_flip"  // one corrupted bit in stored data, instant
+)
+
+// Event is one fault on one node. Times are run-clock seconds from the start
+// of the run, after time scaling.
+type Event struct {
+	T      float64            `json:"t_s"`
+	Dur    float64            `json:"duration_s"`
+	Node   string             `json:"node"`
+	Kind   string             `json:"kind"`
+	Params map[string]float64 `json:"params,omitempty"`
+}
+
+// End returns the time the event stops.
+func (e Event) End() float64 { return e.T + e.Dur }
+
+// Timeline is the full schedule for a run.
+type Timeline struct {
+	Profile         string   `json:"profile"`
+	Seed            uint64   `json:"seed"`
+	TimeScale       float64  `json:"time_scale"`
+	EnvDurationS    float64  `json:"env_duration_s"` // length in the modelled environment
+	RunDurationS    float64  `json:"run_duration_s"` // length on the run clock
+	Nodes           []string `json:"nodes"`
+	NormalBudgetPct float64  `json:"normal_budget_pct"`
+	// LinkUp is the link quality while connected. Heat rates are already
+	// converted to run-clock seconds.
+	LinkUp profile.LinkQuality `json:"link_up"`
+	Heat   profile.Heat        `json:"heat"`
+	Events []Event             `json:"events"`
+}
+
+type interval struct{ start, end float64 }
+
+// Compile builds the timeline. envDurationS is the length of the modelled
+// period in environment seconds; the run lasts envDurationS / time_scale.
+func Compile(p *profile.Profile, nodes []string, envDurationS float64) (*Timeline, error) {
+	if err := p.Validate(); err != nil {
+		return nil, err
+	}
+	if envDurationS <= 0 {
+		return nil, fmt.Errorf("duration must be above 0")
+	}
+	if len(nodes) == 0 {
+		return nil, fmt.Errorf("at least one node is required")
+	}
+	seen := map[string]bool{}
+	for _, n := range nodes {
+		if n == "" || seen[n] {
+			return nil, fmt.Errorf("node names must be unique and non-empty")
+		}
+		seen[n] = true
+	}
+	d, scale := envDurationS, p.TimeScale
+	tl := &Timeline{
+		Profile: p.Name, Seed: p.Seed, TimeScale: scale,
+		EnvDurationS: d, RunDurationS: round(d / scale),
+		Nodes: append([]string(nil), nodes...), NormalBudgetPct: p.Power.NormalBudgetPct,
+		LinkUp: p.Link.Up, Heat: p.Heat,
+	}
+	tl.Heat.RiseCPerS *= scale
+	tl.Heat.CoolPerS *= scale
+
+	add := func(node, kind string, iv interval, params map[string]float64) {
+		iv.start, iv.end = math.Max(iv.start, 0), math.Min(iv.end, d)
+		if iv.end < iv.start || (iv.end == iv.start && kind != BitFlip) {
+			return
+		}
+		tl.Events = append(tl.Events, Event{
+			T: round(iv.start / scale), Dur: round((iv.end - iv.start) / scale),
+			Node: node, Kind: kind, Params: params,
+		})
+	}
+
+	// Fleet-wide streams are shared by every node.
+	var fleetOutages []interval
+	if p.Link.FleetOutagesPerHour > 0 {
+		for _, t := range poisson(rng.New(p.Seed, "fleet", "link"), p.Link.FleetOutagesPerHour, d) {
+			fleetOutages = append(fleetOutages, interval{t, t + p.Link.FleetOutageS})
+		}
+	}
+	basePhase := rng.New(p.Seed, "fleet", "power").Float64()
+
+	for _, node := range nodes {
+		// Link.
+		var down []interval
+		switch p.Link.Mode {
+		case "windows":
+			down = windowGaps(rng.New(p.Seed, node, "link"), p.Link, d)
+		case "random":
+			r := rng.New(p.Seed, node, "link")
+			for t := r.Exp(p.Link.MeanUpS); t < d; {
+				end := t + r.Exp(p.Link.MeanDownS)
+				down = append(down, interval{t, end})
+				t = end + r.Exp(p.Link.MeanUpS)
+			}
+		}
+		down = append(down, fleetOutages...)
+		for _, iv := range merge(down) {
+			add(node, LinkDown, iv, nil)
+		}
+
+		// Power cycle (eclipse, night).
+		pw := p.Power
+		if pw.CyclePeriodS > 0 && pw.CycleLowS > 0 {
+			phase := math.Mod(basePhase+pw.PhaseSpread*rng.New(p.Seed, node, "power-phase").Float64(), 1) * pw.CyclePeriodS
+			for start := phase - pw.CyclePeriodS; start < d; start += pw.CyclePeriodS {
+				add(node, PowerLow, interval{start, start + pw.CycleLowS}, map[string]float64{"budget_pct": pw.LowBudgetPct})
+			}
+		}
+		// Unannounced power cuts.
+		if pw.CutsPerNodeHour > 0 {
+			for _, t := range poisson(rng.New(p.Seed, node, "power-cut"), pw.CutsPerNodeHour, d) {
+				add(node, PowerCut, interval{t, t + pw.CutDownS}, nil)
+			}
+		}
+		// Corruption.
+		c := p.Corruption
+		if c.RebootsPerNodeHour > 0 {
+			for _, t := range poisson(rng.New(p.Seed, node, "reboot"), c.RebootsPerNodeHour, d) {
+				add(node, Reboot, interval{t, t + c.RebootDownS}, nil)
+			}
+		}
+		if c.BitFlipsPerNodeHour > 0 {
+			for _, t := range poisson(rng.New(p.Seed, node, "bit-flip"), c.BitFlipsPerNodeHour, d) {
+				add(node, BitFlip, interval{t, t}, nil)
+			}
+		}
+	}
+
+	sort.SliceStable(tl.Events, func(i, j int) bool {
+		a, b := tl.Events[i], tl.Events[j]
+		if a.T != b.T {
+			return a.T < b.T
+		}
+		if a.Node != b.Node {
+			return a.Node < b.Node
+		}
+		return a.Kind < b.Kind
+	})
+	return tl, nil
+}
+
+// windowGaps returns the outages between periodic contact windows.
+func windowGaps(r *rng.Source, l profile.Link, d float64) []interval {
+	phase := r.Float64() * l.PeriodS
+	var gaps []interval
+	prevEnd := math.Inf(-1)
+	for k := -1.0; ; k++ {
+		start := phase + k*l.PeriodS + (2*r.Float64()-1)*l.JitterS
+		if prevEnd < d && start > 0 {
+			gaps = append(gaps, interval{math.Max(prevEnd, 0), math.Min(start, d)})
+		}
+		prevEnd = start + l.WindowS
+		if start >= d {
+			break
+		}
+	}
+	return gaps
+}
+
+// poisson returns arrival times in [0, d) for a rate given per hour.
+func poisson(r *rng.Source, perHour, d float64) []float64 {
+	var ts []float64
+	mean := 3600 / perHour
+	for t := r.Exp(mean); t < d; t += r.Exp(mean) {
+		ts = append(ts, t)
+	}
+	return ts
+}
+
+func merge(ivs []interval) []interval {
+	sort.Slice(ivs, func(i, j int) bool { return ivs[i].start < ivs[j].start })
+	var out []interval
+	for _, iv := range ivs {
+		if n := len(out); n > 0 && iv.start <= out[n-1].end {
+			out[n-1].end = math.Max(out[n-1].end, iv.end)
+			continue
+		}
+		out = append(out, iv)
+	}
+	return out
+}
+
+func round(v float64) float64 { return math.Round(v*1000) / 1000 }
+
+// NodeNames returns node-1 .. node-n.
+func NodeNames(n int) []string {
+	names := make([]string, n)
+	for i := range names {
+		names[i] = fmt.Sprintf("node-%d", i+1)
+	}
+	return names
+}
