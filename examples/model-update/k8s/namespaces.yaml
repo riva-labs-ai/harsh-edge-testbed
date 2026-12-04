@@ -1,0 +1,15 @@
+# The two namespaces of a run (design decision D1). Both carry the Chaos Mesh
+# opt-in annotation and the label the harshedge runner insists on.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${SITE_NS}
+  labels: {harshedge.io/allow: "true"}
+  annotations: {chaos-mesh.org/inject: enabled}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${FAR_NS}
+  labels: {harshedge.io/allow: "true"}
+  annotations: {chaos-mesh.org/inject: enabled}

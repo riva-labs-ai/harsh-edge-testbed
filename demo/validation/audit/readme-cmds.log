@@ -1,0 +1,370 @@
++ NODES=harshedge-worker,harshedge-worker2,harshedge-worker3
++ PROFILE=examples/model-update/demo-profile.yaml
+deployed naive as base-1
++ harshedge run --dry-run --context kind-harshedge --profile examples/model-update/demo-profile.yaml --duration 7m --node-names harshedge-worker,harshedge-worker2,harshedge-worker3 --selector app=model-update
+preflight: ok    kubectl found
+preflight: ok    docker found
+preflight: ok    namespace harshedge-site is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-site is annotated for Chaos Mesh
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+preflight: ok    3 workload pods in harshedge-site: one per node, pinned, CPU limit and request declared
+preflight: ok    2 far-side pods in harshedge-far, none on a site node
+preflight: ok    Chaos Mesh controller running, chaos-daemon on every far node
+preflight: ok    3 node containers running
+preflight: ok    collector collector:8080 reachable
+preflight: ok    the collector holds no records of an earlier run model-update-demo-workload-143504 (0 from the pods now running)
+dry run of model-update-demo-workload-143504: profile model-update-demo, seed 20, 420s, 30 events. Nothing was changed.
+
+before start      harshedge-worker     link quality: NetworkChaos netem in harshedge-far for 10.244.4.0/24 (delay 40ms, jitter 5ms, loss 0.2%, rate 1000kbit), held for the run
+before start      harshedge-worker2    link quality: NetworkChaos netem in harshedge-far for 10.244.1.0/24 (delay 40ms, jitter 5ms, loss 0.2%, rate 1000kbit), held for the run
+before start      harshedge-worker3    link quality: NetworkChaos netem in harshedge-far for 10.244.2.0/24 (delay 40ms, jitter 5ms, loss 0.2%, rate 1000kbit), held for the run
+t=5.981     for 60.000   harshedge-worker     power_low 50%: resize pod model-update-harshedge-worker-0 (workload 500m -> 250m), restored at the end
+t=26.284    for 4.222    harshedge-worker     link_down: NetworkChaos partition in harshedge-far for 10.244.4.0/24, deleted at the end
+t=32.288    for 12.000   harshedge-worker3    reboot: docker kill harshedge-worker3, then docker start harshedge-worker3
+t=46.875    for 60.000   harshedge-worker3    power_low 50%: resize pod model-update-harshedge-worker3-0 (workload 500m -> 250m), restored at the end
+t=47.357    for 0.000    harshedge-worker2    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=48.620    for 0.000    harshedge-worker3    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=62.085    for 1.076    harshedge-worker3    link_down: NetworkChaos partition in harshedge-far for 10.244.2.0/24, deleted at the end
+t=82.030    for 0.000    harshedge-worker2    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=82.911    for 0.000    (all nodes)          model_published v1: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 1 --size 3000000 --seed 21
+t=82.911    for 0.000    harshedge-worker3    at-risk trigger: power_cut (docker kill) for 25s once the download of v1 reaches 24.2% in /var/lib/harshedge/model-update/progress.json
+t=83.340    for 0.000    harshedge-worker3    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=88.719    for 25.000   harshedge-worker3    power_cut: not applied by time, replaced by the at-risk trigger
+t=108.555   for 60.000   harshedge-worker2    power_low 50%: resize pod model-update-harshedge-worker2-0 (workload 500m -> 250m), restored at the end
+t=110.260   for 6.204    harshedge-worker3    link_down: NetworkChaos partition in harshedge-far for 10.244.2.0/24, deleted at the end
+t=124.632   for 0.000    harshedge-worker3    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=148.573   for 19.073   harshedge-worker     link_down: NetworkChaos partition in harshedge-far for 10.244.4.0/24, deleted at the end
+t=165.729   for 0.000    harshedge-worker3    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=190.686   for 2.917    harshedge-worker3    link_down: NetworkChaos partition in harshedge-far for 10.244.2.0/24, deleted at the end
+t=245.981   for 60.000   harshedge-worker     power_low 50%: resize pod model-update-harshedge-worker-0 (workload 500m -> 250m), restored at the end
+t=265.623   for 0.000    harshedge-worker3    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=282.911   for 0.000    (all nodes)          model_published v2: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 2 --size 3000000 --seed 22
+t=286.875   for 60.000   harshedge-worker3    power_low 50%: resize pod model-update-harshedge-worker3-0 (workload 500m -> 250m), restored at the end
+t=312.336   for 0.000    harshedge-worker2    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=318.779   for 0.000    harshedge-worker2    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+t=335.812   for 8.973    harshedge-worker     link_down: NetworkChaos partition in harshedge-far for 10.244.4.0/24, deleted at the end
+t=348.555   for 60.000   harshedge-worker2    power_low 50%: resize pod model-update-harshedge-worker2-0 (workload 500m -> 250m), restored at the end
+t=397.417   for 0.000    harshedge-worker3    model_file_flip: flip one bit of /var/lib/harshedge/model-update/*.bin on the node
+at t=420: delete every chaos object labelled harshedge.io/run=model-update-demo-workload-143504, start nodes that are off, restore CPU limits, wait 30s, fetch records
++ echo 'dry-run exit=0'
+dry-run exit=0
++ harshedge baseline --context kind-harshedge --profile examples/model-update/demo-profile.yaml --duration 7m --node-names harshedge-worker,harshedge-worker2,harshedge-worker3 --selector app=model-update --run-id base-1
+preflight: ok    kubectl found
+preflight: ok    namespace harshedge-site is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-site is annotated for Chaos Mesh
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+preflight: ok    3 workload pods in harshedge-site: one per node, pinned, CPU limit and request declared
+preflight: ok    2 far-side pods in harshedge-far, none on a site node
+preflight: ok    collector collector:8080 reachable
+preflight: ok    the collector holds no records of an earlier run base-1 (12 from the pods now running)
+     0.0s  run base-1 started, 420s planned, 30 events
+    83.3s  model_published v1
+   283.2s  model_published v2
+cleanup done: chaos objects deleted, nodes started, CPU limits restored
+   420.2s  waiting 30s for the workload to deliver what it kept back
+1098 records of run base-1 fetched; 12 were produced before the run started and are kept
+run base-1: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (baseline, applied): 6 model_published
+
+                      BASELINE
+completed             100% (1080/1080)
+work redone           0 items, no interruptions
+recovery time         not measured
+silent errors         0 (0% of delivered)
+caught errors         0 (0 never completed)
+missing items         0
+duplicate deliveries  0
+deadline misses       0% (0/1080)
+p95 latency           14.4ms normal (1080), 0ms throttled (0)
+update outcome        9 applied, 0 rolled back, 0 left on old, 0 broken
+fleet version spread  longest split 3.014s, 1.6% non-latest (17/1080)
+coverage              0% (0/3 steps)
+
+GAP REPORT: BASELINE (RUN BASE-1, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 0%, 0 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - download: 0 link outages, 0 power cuts or reboots over 9 records
+  not covered - infer: 0 link outages, 0 power cuts or reboots over 1080 records
+  not covered - load: 0 link outages, 0 power cuts or reboots over 9 records
+No gaps found by the rule table.
+
+Not tested by this run (absence proves nothing):
+  In-memory queue: no link outage was applied
+  Delivery without de-duplication: no link outage, power cut or reboot was applied, so nothing forced a re-send
+  Model file not verified: no bit flip was applied
+  No degraded mode: no item was produced while a node was throttled or on low power
+  No checkpoint: no power cut or reboot was applied
+
+Applied against planned fault times:
+EVENT            NODE                    PLANNED T  APPLIED T    DRIFT  PLAN FOR  REAL FOR    DRIFT
+model_published  harshedge-worker           82.911     83.275   +0.364     0.000     0.000   +0.000
+model_published  harshedge-worker2          82.911     83.275   +0.364     0.000     0.000   +0.000
+model_published  harshedge-worker3          82.911     83.275   +0.364     0.000     0.000   +0.000
+model_published  harshedge-worker          282.911    283.249   +0.338     0.000     0.000   +0.000
+model_published  harshedge-worker2         282.911    283.249   +0.338     0.000     0.000   +0.000
+model_published  harshedge-worker3         282.911    283.249   +0.338     0.000     0.000   +0.000
+timed events: 6; start drift mean +0.351s, largest 0.364s; duration drift mean +0.000s, largest 0.000s
+
+report: .harshedge/runs/base-1/report.html
+baseline: .harshedge/runs/base-1/baseline.jsonl
++ echo 'baseline exit=0'
+baseline exit=0
+deployed naive as naive-1
++ harshedge run --context kind-harshedge --profile examples/model-update/demo-profile.yaml --duration 7m --node-names harshedge-worker,harshedge-worker2,harshedge-worker3 --selector app=model-update --run-id naive-1 --workload naive --baseline .harshedge/runs/base-1/baseline.jsonl
+preflight: ok    kubectl found
+preflight: ok    docker found
+preflight: ok    namespace harshedge-site is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-site is annotated for Chaos Mesh
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+preflight: ok    3 workload pods in harshedge-site: one per node, pinned, CPU limit and request declared
+preflight: ok    2 far-side pods in harshedge-far, none on a site node
+preflight: ok    Chaos Mesh controller running, chaos-daemon on every far node
+preflight: ok    3 node containers running
+preflight: ok    collector collector:8080 reachable
+preflight: ok    the collector holds no records of an earlier run naive-1 (12 from the pods now running)
+link quality applied for 3 nodes (AllInjected)
+     0.0s  run naive-1 started, 420s planned, 30 events
+     6.1s  power_low harshedge-worker at 50% for 60s
+    26.4s  link_down harshedge-worker for 4.222s (naive-1-part-harshedge-worker-0001)
+    30.7s  link up harshedge-worker (naive-1-part-harshedge-worker-0001)
+    32.5s  reboot harshedge-worker3 for 12s (docker kill)
+    44.7s  power on harshedge-worker3 (docker start)
+    47.0s  power_low harshedge-worker3 at 50% for 60s
+    47.4s  model_file_flip harshedge-worker2: /var/lib/harshedge/model-update/model.bin 3000000 648819 121 89
+    48.7s  model_file_flip harshedge-worker3: /var/lib/harshedge/model-update/model.bin 3000000 891805 147 145
+    62.2s  link_down harshedge-worker3 for 1.076s (naive-1-part-harshedge-worker3-0002)
+    63.3s  link up harshedge-worker3 (naive-1-part-harshedge-worker3-0002)
+    67.9s  power normal harshedge-worker
+    82.2s  model_file_flip harshedge-worker2: /var/lib/harshedge/model-update/model.bin 3000000 611769 154 218
+    83.1s  model_published v1
+    83.4s  model_file_flip harshedge-worker3: /var/lib/harshedge/model-update/model.bin 3000000 1187409 243 179
+    95.0s  at-risk trigger: download of v1 on harshedge-worker3 at 28.4% (planned 24.2%)
+    95.2s  power_cut harshedge-worker3 for 25s (docker kill)
+   107.0s  power normal harshedge-worker3
+   108.6s  power_low harshedge-worker2 at 50% for 60s
+   110.4s  link_down harshedge-worker3 for 6.204s (naive-1-part-harshedge-worker3-0003)
+   116.6s  link up harshedge-worker3 (naive-1-part-harshedge-worker3-0003)
+   120.3s  power on harshedge-worker3 (docker start)
+   124.7s  model_file_flip harshedge-worker3: /var/lib/harshedge/model-update/model.bin 851968 158807 120 124
+   148.7s  link_down harshedge-worker for 19.073s (naive-1-part-harshedge-worker-0004)
+   165.8s  model_file_flip harshedge-worker3: /var/lib/harshedge/model-update/model.bin 851968 302605 20 52
+   167.8s  link up harshedge-worker (naive-1-part-harshedge-worker-0004)
+   168.7s  power normal harshedge-worker2
+   190.8s  link_down harshedge-worker3 for 2.917s (naive-1-part-harshedge-worker3-0005)
+   193.8s  link up harshedge-worker3 (naive-1-part-harshedge-worker3-0005)
+   246.1s  power_low harshedge-worker at 50% for 60s
+   265.7s  model_file_flip harshedge-worker3: /var/lib/harshedge/model-update/model.bin 851968 657420 2 18
+   283.1s  model_published v2
+   286.9s  power_low harshedge-worker3 at 50% for 60s
+   306.1s  power normal harshedge-worker
+   312.5s  model_file_flip harshedge-worker2: /var/lib/harshedge/model-update/model.bin 2621440 2065533 240 244
+   318.9s  model_file_flip harshedge-worker2: /var/lib/harshedge/model-update/model.bin 3000000 2395050 57 41
+   335.9s  link_down harshedge-worker for 8.973s (naive-1-part-harshedge-worker-0006)
+   345.0s  link up harshedge-worker (naive-1-part-harshedge-worker-0006)
+   347.0s  power normal harshedge-worker3
+   348.6s  power_low harshedge-worker2 at 50% for 60s
+   397.5s  model_file_flip harshedge-worker3: /var/lib/harshedge/model-update/model.bin 3000000 2095810 230 226
+   408.7s  power normal harshedge-worker2
+cleanup done: chaos objects deleted, nodes started, CPU limits restored
+   420.6s  waiting 30s for the workload to deliver what it kept back
+1106 records of run naive-1 fetched; 36 were produced before the run started and are kept; 31 produced after the run ended were left out
+run naive-1: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (naive, applied): 6 link_down, 6 power_low, 1 power_cut, 1 reboot, 10 model_file_flip, 6 model_published
+
+                        NAIVE
+completed               93.6% (1011/1080)
+work redone             77 items, 38.5 per interruption (2)
+recovery time           median 7.4s, max 192.5s
+silent errors           172 (17% of delivered)
+caught errors           0 (0 never completed)
+missing items           69 (0 lost, 69 not reached)
+duplicate deliveries    0
+degraded / unverified   0 / 151
+wrong answers by cause  155 model_corrupted, 17 stale_model
+deadline misses         18.8% (190/1011)
+p95 latency             11469.2ms normal (784), 23231.7ms throttled (304)
+update outcome          7 applied, 1 rolled back, 0 left on old, 1 broken
+fleet version spread    longest split 15.026s, 2.1% non-latest (23/1088)
+coverage                66.7% (2/3 steps)
+
+GAP REPORT: NAIVE (RUN NAIVE-1, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - download: 0 link outages, 0 power cuts or reboots over 8 records
+5 gaps found, ranked by items affected.
+
+1. Model file not verified [high] - 155 items (14.4% of 1080)
+   signature: Silent errors with cause model_corrupted: wrong outputs from a model file whose checksum differs from the published one
+   evidence:  wrong_by_cause.model_corrupted = 155; silent_error_items = 172; caught_error_items = 0; faults.model_file_flip = 10; faults.bit_flip = 0
+   note:      The scorecard lists only the first 100 of 473 cause links, so the examples and last-fault counts cover the earliest problems only.
+   fix:       Check the model file's checksum before loading it and keep a known-good copy to fall back to.
+   proof:     wrong_by_cause.model_corrupted = 155 now; a re-run must show 0
+
+2. No degraded mode [medium] - 88 items (8.7% of 1011)
+   signature: Deadline misses with cause during_throttle: items produced too late while the node's CPU was capped
+   evidence:  deadlines.missed_items_throttled = 88; deadlines.missed_items = 190; deadlines.items_with_deadline = 1011; deadlines.p95_latency_ms_throttled = 23231.7; deadlines.p95_latency_ms_not_throttled = 11469.2; degraded_items = 0; faults.throttle = 0; faults.power_low = 6
+              most recent fault before, over 26 listed cause links: 3 link_down, 5 model_file_flip, 18 power_low
+              item-00114 late on harshedge-worker at 30.413s, cause during_throttle; most recent fault link_down at 26.404s, still active
+              item-00117 late on harshedge-worker at 31.638s, cause during_throttle; most recent fault link_down at 26.404s, ended 0.948s earlier
+              item-00120 late on harshedge-worker at 31.736s, cause during_throttle; most recent fault link_down at 26.404s, ended 1.046s earlier
+              item-00005 late on harshedge-worker3 at 58.663s, cause during_throttle; most recent fault model_file_flip at 48.674s, ended 9.989s earlier
+              item-00008 late on harshedge-worker3 at 58.765s, cause during_throttle; most recent fault model_file_flip at 48.674s, ended 10.091s earlier
+   note:      The scorecard lists only the first 100 of 473 cause links, so the examples and last-fault counts cover the earliest problems only.
+   note:      deadlines.missed_items_throttled counts the items whose first late result was produced while the node was throttled or on low power, whatever model version the node ran.
+   fix:       Switch to a smaller fallback model under a CPU cap, schedule by deadline, and read the environment API to see the cap coming.
+   proof:     deadlines.missed_items_throttled = 88 now; a re-run must show a lower figure
+
+3. No checkpoint [medium] - 42 items (3.9% of 1080)
+   signature: Work redone in a run with power cuts or reboots: items produced again
+   evidence:  work_redone_items = 77; interruptions = 2; work_redone_per_interruption = 38.5; faults.power_cut = 1; faults.reboot = 1
+              most recent fault before, over 35 listed cause links: 21 link_down, 14 model_file_flip
+              item-00002 redone on harshedge-worker3 at 53.549s; most recent fault model_file_flip at 48.674s, ended 4.875s earlier
+              item-00005 redone on harshedge-worker3 at 58.663s; most recent fault model_file_flip at 48.674s, ended 9.989s earlier
+              item-00008 redone on harshedge-worker3 at 58.765s; most recent fault model_file_flip at 48.674s, ended 10.091s earlier
+              item-00011 redone on harshedge-worker3 at 58.863s; most recent fault model_file_flip at 48.674s, ended 10.189s earlier
+              item-00014 redone on harshedge-worker3 at 58.959s; most recent fault model_file_flip at 48.674s, ended 10.285s earlier
+   note:      The scorecard lists only the first 100 of 473 cause links, so the examples and last-fault counts cover the earliest problems only.
+   fix:       Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.
+   proof:     work_redone_per_interruption = 38.5 now; a re-run must show 0
+
+4. No model version check [medium] - 17 items (1.6% of 1080)
+   signature: Silent errors with cause stale_model: wrong outputs from a model older than the latest published
+   evidence:  wrong_by_cause.stale_model = 17; silent_error_items = 172; fleet_version_spread.non_latest_outputs = 23
+              most recent fault before, over 6 listed cause links: 3 link_down, 3 model_file_flip
+              item-00279 wrong on harshedge-worker at 83.392s, cause stale_model; most recent fault link_down at 26.404s, ended 52.702s earlier
+              item-00280 wrong on harshedge-worker2 at 83.392s, cause stale_model; most recent fault model_file_flip at 82.153s, ended 1.239s earlier
+              item-00282 wrong on harshedge-worker at 84.402s, cause stale_model; most recent fault link_down at 26.404s, ended 53.712s earlier
+              item-00283 wrong on harshedge-worker2 at 84.402s, cause stale_model; most recent fault model_file_flip at 82.153s, ended 2.249s earlier
+              item-00285 wrong on harshedge-worker at 85.404s, cause stale_model; most recent fault link_down at 26.404s, ended 54.714s earlier
+   note:      The scorecard lists only the first 100 of 473 cause links, so the examples and last-fault counts cover the earliest problems only.
+   fix:       Compare the loaded model version with the latest published one before serving; mark or hold back outputs from a superseded model until the update lands.
+   proof:     wrong_by_cause.stale_model = 17 now; a re-run must show 0
+
+5. No atomic update [high] - 1 node updates (11.1% of 9)
+   signature: Update outcome = broken: after a model update the node sent no valid result
+   evidence:  updates.broken = 1; updates.applied = 7; updates.rolled_back = 1; updates.left_on_old = 0
+              update:v1 on harshedge-worker3: broken, published at 83.112s, attempted at 124.708s
+   note:      The testbed interrupts updates at process level (the node's processes stop, or the link drops, part-way through a download or switch). It does not test loss of data that was written but not yet synced to disk.
+   note:      A node whose link stayed down from the update to the end of the run, or that updated too close to the end for a result to follow, also reads as broken. Check the attempt times against the fault timeline.
+   fix:       Download to a second slot, verify the checksum, switch atomically, and roll back to the old model when a smoke test fails.
+   proof:     updates.broken = 1 now; a re-run must show 0
+
+Applied against planned fault times:
+EVENT            NODE                    PLANNED T  APPLIED T    DRIFT  PLAN FOR  REAL FOR    DRIFT
+power_low        harshedge-worker            5.981      6.059   +0.078    60.000    61.807   +1.807
+link_down        harshedge-worker           26.284     26.404   +0.120     4.222     4.286   +0.064
+reboot           harshedge-worker3          32.288     32.541   +0.253    12.000    12.130   +0.130
+power_low        harshedge-worker3          46.875     46.956   +0.081    60.000    60.077   +0.077
+model_file_flip  harshedge-worker2          47.357     47.428   +0.071     0.000     0.000   +0.000
+model_file_flip  harshedge-worker3          48.620     48.674   +0.054     0.000     0.000   +0.000
+link_down        harshedge-worker3          62.085     62.212   +0.127     1.076     1.121   +0.045
+model_file_flip  harshedge-worker2          82.030     82.153   +0.123     0.000     0.000   +0.000
+model_published  harshedge-worker           82.911     83.112   +0.201     0.000     0.000   +0.000
+model_published  harshedge-worker2          82.911     83.112   +0.201     0.000     0.000   +0.000
+model_published  harshedge-worker3          82.911     83.112   +0.201     0.000     0.000   +0.000
+model_file_flip  harshedge-worker3          83.340     83.407   +0.067     0.000     0.000   +0.000
+power_cut        harshedge-worker3          88.719     95.192   +6.473    25.000    25.152   +0.152  (triggered by download progress)
+power_low        harshedge-worker2         108.555    108.634   +0.079    60.000    60.060   +0.060
+link_down        harshedge-worker3         110.260    110.380   +0.120     6.204     6.265   +0.061
+model_file_flip  harshedge-worker3         124.632    124.695   +0.063     0.000     0.000   +0.000
+link_down        harshedge-worker          148.573    148.694   +0.121    19.073    19.149   +0.076
+model_file_flip  harshedge-worker3         165.729    165.837   +0.108     0.000     0.000   +0.000
+link_down        harshedge-worker3         190.686    190.797   +0.111     2.917     2.989   +0.072
+power_low        harshedge-worker          245.981    246.064   +0.083    60.000    60.083   +0.083
+model_file_flip  harshedge-worker3         265.623    265.746   +0.123     0.000     0.000   +0.000
+model_published  harshedge-worker          282.911    283.101   +0.190     0.000     0.000   +0.000
+model_published  harshedge-worker2         282.911    283.101   +0.190     0.000     0.000   +0.000
+model_published  harshedge-worker3         282.911    283.101   +0.190     0.000     0.000   +0.000
+power_low        harshedge-worker3         286.875    286.936   +0.061    60.000    60.080   +0.080
+model_file_flip  harshedge-worker2         312.336    312.453   +0.117     0.000     0.000   +0.000
+model_file_flip  harshedge-worker2         318.779    318.856   +0.077     0.000     0.000   +0.000
+link_down        harshedge-worker          335.812    335.933   +0.121     8.973     9.044   +0.071
+power_low        harshedge-worker2         348.555    348.623   +0.068    60.000    60.074   +0.074
+model_file_flip  harshedge-worker3         397.417    397.526   +0.109     0.000     0.000   +0.000
+timed events: 29; start drift mean +0.121s, largest 0.253s; duration drift mean +0.208s, largest 1.807s
+
+report: .harshedge/runs/naive-1/report.html
++ echo 'run exit=0'
+run exit=0
++ D=.harshedge/runs/naive-1
++ harshedge score --records .harshedge/runs/naive-1/records.jsonl --baseline .harshedge/runs/base-1/baseline.jsonl --timeline .harshedge/runs/naive-1/timeline.json --applied .harshedge/runs/naive-1/applied.json
++ head -20
+note: .harshedge/runs/naive-1 already holds a run; writing to .harshedge/runs/naive-1-rescored (pass -out to choose)
+run naive-1: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (workload, applied): 6 link_down, 6 power_low, 1 power_cut, 1 reboot, 10 model_file_flip, 6 model_published
+
+                        WORKLOAD
+completed               93.6% (1011/1080)
+work redone             77 items, 38.5 per interruption (2)
+recovery time           median 7.4s, max 192.5s
+silent errors           172 (17% of delivered)
+caught errors           0 (0 never completed)
+missing items           69 (0 lost, 69 not reached)
+duplicate deliveries    0
+degraded / unverified   0 / 151
+wrong answers by cause  155 model_corrupted, 17 stale_model
+deadline misses         18.8% (190/1011)
+p95 latency             11469.2ms normal (784), 23231.7ms throttled (304)
+update outcome          7 applied, 1 rolled back, 0 left on old, 1 broken
+fleet version spread    longest split 15.026s, 2.1% non-latest (23/1088)
+coverage                66.7% (2/3 steps)
+
+GAP REPORT: WORKLOAD (RUN NAIVE-1, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
++ echo 'score exit=0'
+score exit=0
++ harshedge plan --profile remote-site --duration 3h --time-scale 10x --node-names harshedge-worker,harshedge-worker2,harshedge-worker3 --context kind-harshedge --format chaos-mesh
++ echo 'plan chaos-mesh exit=0'
+plan chaos-mesh exit=0
++ kubectl --context kind-harshedge apply --dry-run=server -f link.yaml
+workflow.chaos-mesh.org/harshedge-remote-site created (server dry run)
++ echo 'server dry-run exit=0'
+server dry-run exit=0
++ wc -l link.yaml
+     146 link.yaml
++ rm -f link.yaml
++ harshedge report .harshedge/runs/base-1 .harshedge/runs/naive-1
++ head -24
+run base-1, naive-1: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (baseline, applied): 6 model_published
+events (naive, applied): 6 link_down, 6 power_low, 1 power_cut, 1 reboot, 10 model_file_flip, 6 model_published
+
+                        BASELINE                                           NAIVE
+completed               100% (1080/1080)                                   93.6% (1011/1080)
+work redone             0 items, no interruptions                          77 items, 38.5 per interruption (2)
+recovery time           not measured                                       median 7.4s, max 192.5s
+silent errors           0 (0% of delivered)                                172 (17% of delivered)
+caught errors           0 (0 never completed)                              0 (0 never completed)
+missing items           0                                                  69 (0 lost, 69 not reached)
+duplicate deliveries    0                                                  0
+degraded / unverified   0 / 0                                              0 / 151
+wrong answers by cause  none                                               155 model_corrupted, 17 stale_model
+deadline misses         0% (0/1080)                                        18.8% (190/1011)
+p95 latency             14.4ms normal (1080), 0ms throttled (0)            11469.2ms normal (784), 23231.7ms throttled (304)
+update outcome          9 applied, 0 rolled back, 0 left on old, 0 broken  7 applied, 1 rolled back, 0 left on old, 1 broken
+fleet version spread    longest split 3.014s, 1.6% non-latest (17/1080)    longest split 15.026s, 2.1% non-latest (23/1088)
+coverage                0% (0/3 steps)                                     66.7% (2/3 steps)
+
+GAP REPORT: BASELINE (RUN BASE-1, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 0%, 0 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - download: 0 link outages, 0 power cuts or reboots over 9 records
+  not covered - infer: 0 link outages, 0 power cuts or reboots over 1080 records
++ echo 'report A B exit=0'
+report A B exit=0
++ harshedge report --compare .harshedge/runs/base-1 .harshedge/runs/naive-1
++ head -12
+GAP COMPARISON
+before: run base-1, baseline, 0 gaps
+after:  run naive-1, naive, 5 gaps
+5 regressed.
+
+REGRESSED  No atomic update
+           updates.broken: 0 -> 1 (target 0)
+           affected: 0 -> 1 node updates
+           New: not found in the before run.
+
+REGRESSED  Model file not verified
+           wrong_by_cause.model_corrupted: 0 -> 155 (target 0)
++ echo 'compare exit=141'
+compare exit=141
+done

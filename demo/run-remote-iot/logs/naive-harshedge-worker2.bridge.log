@@ -1,0 +1,37 @@
+riva-bridge: http://127.0.0.1:8585 -> http://collector.harshedge-far.svc:8080, run iot-v1-naive, cursor 147
+riva-bridge: riva: Get "http://127.0.0.1:8585/api/events?hours=24&limit=100000&type_prefix=otlp%3Atrace": dial tcp 127.0.0.1:8585: connect: connection refused (cursor stays at 147)
+riva-bridge: collector: Post "http://collector.harshedge-far.svc:8080/v1/results?dedup=1": context deadline exceeded (Client.Timeout exceeded while awaiting headers) (cursor stays at 147)
+riva-bridge: sent 1 records, cursor 148
+riva-bridge: sent 3 records, cursor 151
+riva-bridge: sent 1 records, cursor 152
+riva-bridge: sent 2 records, cursor 154
+riva-bridge: sent 2 records, cursor 156
+riva-bridge: sent 1 records, cursor 157
+riva-bridge: sent 3 records, cursor 160
+riva-bridge: sent 1 records, cursor 161
+riva-bridge: sent 2 records, cursor 163
+riva-bridge: sent 2 records, cursor 165
+riva-bridge: sent 1 records, cursor 166
+riva-bridge: sent 3 records, cursor 169
+riva-bridge: sent 1 records, cursor 170
+riva-bridge: sent 2 records, cursor 172
+riva-bridge: sent 3 records, cursor 175
+riva-bridge: sent 1 records, cursor 176
+riva-bridge: sent 2 records, cursor 178
+riva-bridge: sent 2 records, cursor 180
+riva-bridge: sent 3 records, cursor 183
+riva-bridge: sent 2 records, cursor 185
+riva-bridge: sent 2 records, cursor 187
+riva-bridge: sent 2 records, cursor 189
+riva-bridge: sent 2 records, cursor 191
+riva-bridge: sent 2 records, cursor 193
+riva-bridge: sent 2 records, cursor 195
+riva-bridge: sent 2 records, cursor 197
+riva-bridge: sent 2 records, cursor 199
+riva-bridge: sent 2 records, cursor 201
+riva-bridge: sent 2 records, cursor 203
+riva-bridge: sent 2 records, cursor 205
+riva-bridge: sent 2 records, cursor 207
+riva-bridge: sent 2 records, cursor 209
+riva-bridge: sent 2 records, cursor 211
+riva-bridge: sent 2 records, cursor 213

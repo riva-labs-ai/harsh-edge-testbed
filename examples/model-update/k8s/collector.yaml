@@ -1,0 +1,43 @@
+# Far side: the harshedge collector. ${COLLECTOR_IMAGE} must contain the
+# harshedge binary at /harshedge (the repo does not ship an image yet; see the
+# README for the throwaway build used in the smoke test). Records are appended
+# to /data/records.jsonl in an emptyDir: copy them out before deleting the pod.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: collector
+  namespace: ${FAR_NS}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: collector}}
+  template:
+    metadata:
+      labels: {app: collector, harshedge.io/role: far}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: ${FAR_NODE}}
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: collector
+          image: ${COLLECTOR_IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["/harshedge", "collector", "-listen", "0.0.0.0:8080", "-out", "/data/records.jsonl"]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 2}
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {cpu: 500m, memory: 64Mi}
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes:
+        - {name: data, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: collector
+  namespace: ${FAR_NS}
+spec:
+  selector: {app: collector}
+  ports: [{port: 8080, targetPort: 8080}]

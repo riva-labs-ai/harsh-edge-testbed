@@ -1,0 +1,6 @@
+k8s
+*.md
+*.sh
+test_example.py
+summarize.py
+__pycache__

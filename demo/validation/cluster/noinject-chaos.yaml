@@ -1,0 +1,9 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: ve-partition, namespace: ve-noinject}
+spec:
+  action: partition
+  mode: all
+  direction: both
+  selector: {namespaces: [ve-noinject], labelSelectors: {app: ve}}
+  target: {mode: all, selector: {namespaces: [ve-noinject], labelSelectors: {app: ve-b}}}

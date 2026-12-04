@@ -1,0 +1,1857 @@
+{
+  "id": "demo-rec1-naive",
+  "kind": "score",
+  "scorecards": [
+    {
+      "run_id": "demo-rec1-naive",
+      "profile": "model-update-demo",
+      "workload": "naive",
+      "baseline_items": 1080,
+      "records_received": 1111,
+      "update_records": 18,
+      "items_delivered": 1011,
+      "completed_pct": 93.6,
+      "interruptions": 2,
+      "work_redone_items": 81,
+      "work_redone_per_interruption": 40.5,
+      "recovery_median_s": 7.5,
+      "recovery_max_s": 192.6,
+      "recoveries_measured": 8,
+      "faults_with_no_result_after": 0,
+      "model_file_flips": {
+        "applied": 10,
+        "with_output_after": 10
+      },
+      "silent_error_items": 155,
+      "silent_error_pct_of_delivered": 15.3,
+      "caught_error_items": 0,
+      "failed_items": 0,
+      "degraded_items": 0,
+      "unverified_items": 0,
+      "missing_items": 69,
+      "missing_lost_items": 0,
+      "missing_not_reached_items": 69,
+      "duplicate_records": 1,
+      "unknown_items": 0,
+      "faults": {
+        "link_down": 6,
+        "model_file_flip": 10,
+        "model_published": 6,
+        "power_cut": 1,
+        "power_low": 6,
+        "reboot": 1
+      },
+      "fault_source": "applied",
+      "wrong_by_cause": {
+        "model_corrupted": 155
+      },
+      "deadlines": {
+        "items_with_deadline": 1011,
+        "missed_items": 184,
+        "missed_items_throttled": 88,
+        "missed_pct": 18.2,
+        "latency_samples_throttled": 301,
+        "latency_samples_not_throttled": 791,
+        "p95_latency_ms_throttled": 22582.1,
+        "p95_latency_ms_not_throttled": 10805.8
+      },
+      "updates": {
+        "applied": 8,
+        "rolled_back": 0,
+        "left_on_old": 0,
+        "broken": 1,
+        "outcomes": [
+          {
+            "version": "v0",
+            "node": "harshedge-worker",
+            "outcome": "applied",
+            "published_at_s": -13.665,
+            "attempted": true,
+            "attempt_at_s": -13.269
+          },
+          {
+            "version": "v0",
+            "node": "harshedge-worker2",
+            "outcome": "applied",
+            "published_at_s": -13.665,
+            "attempted": true,
+            "attempt_at_s": -13.439
+          },
+          {
+            "version": "v0",
+            "node": "harshedge-worker3",
+            "outcome": "applied",
+            "published_at_s": -13.665,
+            "attempted": true,
+            "attempt_at_s": 48.39
+          },
+          {
+            "version": "v1",
+            "node": "harshedge-worker",
+            "outcome": "applied",
+            "published_at_s": 83.074,
+            "attempted": true,
+            "attempt_at_s": 109.124
+          },
+          {
+            "version": "v1",
+            "node": "harshedge-worker2",
+            "outcome": "applied",
+            "published_at_s": 83.074,
+            "attempted": true,
+            "attempt_at_s": 118.964
+          },
+          {
+            "version": "v1",
+            "node": "harshedge-worker3",
+            "outcome": "broken",
+            "published_at_s": 83.074,
+            "attempted": true,
+            "attempt_at_s": 124.85
+          },
+          {
+            "version": "v2",
+            "node": "harshedge-worker",
+            "outcome": "applied",
+            "published_at_s": 283.105,
+            "attempted": true,
+            "attempt_at_s": 314.137
+          },
+          {
+            "version": "v2",
+            "node": "harshedge-worker2",
+            "outcome": "applied",
+            "published_at_s": 283.105,
+            "attempted": true,
+            "attempt_at_s": 311.957
+          },
+          {
+            "version": "v2",
+            "node": "harshedge-worker3",
+            "outcome": "applied",
+            "published_at_s": 283.105,
+            "attempted": true,
+            "attempt_at_s": 309.233
+          }
+        ]
+      },
+      "fleet_version_spread": {
+        "versions": [
+          "v0",
+          "v1",
+          "v2"
+        ],
+        "longest_split_s": 20.735,
+        "longest_split_start_s": 109.131,
+        "outputs_with_version": 1092,
+        "non_latest_outputs": 21,
+        "non_latest_pct": 1.9
+      },
+      "cause_links": {
+        "total": 455,
+        "by_problem": {
+          "duplicate": 1,
+          "late": 184,
+          "missing": 69,
+          "redone": 46,
+          "wrong": 155
+        },
+        "by_cause": {
+          "during_throttle": 88,
+          "model_corrupted": 155,
+          "other": 96
+        },
+        "by_fault": {
+          "link_down": 159,
+          "model_file_flip": 201,
+          "power_low": 95
+        },
+        "truncated": true,
+        "links": [
+          {
+            "item": "item-00123",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 30.802,
+            "cause": "during_throttle",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 0.122
+          },
+          {
+            "item": "item-00126",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 30.896,
+            "cause": "during_throttle",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 0.216
+          },
+          {
+            "item": "item-00129",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 30.994,
+            "cause": "during_throttle",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 0.314
+          },
+          {
+            "item": "item-00002",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 53.403,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 4.712
+          },
+          {
+            "item": "item-00005",
+            "problem": "late",
+            "node": "harshedge-worker3",
+            "at_s": 58.524,
+            "cause": "during_throttle",
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 9.833
+          },
+          {
+            "item": "item-00005",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 58.524,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 9.833
+          },
+          {
+            "item": "item-00008",
+            "problem": "late",
+            "node": "harshedge-worker3",
+            "at_s": 58.62,
+            "cause": "during_throttle",
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 9.929
+          },
+          {
+            "item": "item-00008",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 58.62,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 9.929
+          },
+          {
+            "item": "item-00011",
+            "problem": "late",
+            "node": "harshedge-worker3",
+            "at_s": 58.717,
+            "cause": "during_throttle",
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.026
+          },
+          {
+            "item": "item-00011",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 58.717,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.026
+          },
+          {
+            "item": "item-00014",
+            "problem": "late",
+            "node": "harshedge-worker3",
+            "at_s": 58.814,
+            "cause": "during_throttle",
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.123
+          },
+          {
+            "item": "item-00014",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 58.814,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.123
+          },
+          {
+            "item": "item-00017",
+            "problem": "late",
+            "node": "harshedge-worker3",
+            "at_s": 58.909,
+            "cause": "during_throttle",
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.218
+          },
+          {
+            "item": "item-00017",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 58.909,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.218
+          },
+          {
+            "item": "item-00020",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 59.404,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 10.713
+          },
+          {
+            "item": "item-00023",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 60.405,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 11.714
+          },
+          {
+            "item": "item-00026",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 61.409,
+            "fault": "model_file_flip",
+            "fault_at_s": 48.691,
+            "gap_s": 12.718
+          },
+          {
+            "item": "item-00029",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 62.401,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00032",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 63.622,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 0.282
+          },
+          {
+            "item": "item-00035",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 64.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 1.064
+          },
+          {
+            "item": "item-00038",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 65.408,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 2.068
+          },
+          {
+            "item": "item-00041",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 66.408,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 3.068
+          },
+          {
+            "item": "item-00044",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 67.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 4.064
+          },
+          {
+            "item": "item-00047",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 68.406,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 5.066
+          },
+          {
+            "item": "item-00050",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 69.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 6.064
+          },
+          {
+            "item": "item-00053",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 70.405,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 7.065
+          },
+          {
+            "item": "item-00056",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 71.405,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 8.065
+          },
+          {
+            "item": "item-00059",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 72.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 9.064
+          },
+          {
+            "item": "item-00062",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 73.405,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 10.065
+          },
+          {
+            "item": "item-00065",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 74.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 11.064
+          },
+          {
+            "item": "item-00068",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 75.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 12.064
+          },
+          {
+            "item": "item-00071",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 76.404,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 13.064
+          },
+          {
+            "item": "item-00074",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 77.405,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 14.065
+          },
+          {
+            "item": "item-00077",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 78.407,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 15.067
+          },
+          {
+            "item": "item-00080",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 79.405,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 16.065
+          },
+          {
+            "item": "item-00083",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 80.403,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 17.063
+          },
+          {
+            "item": "item-00086",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 81.406,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 18.066
+          },
+          {
+            "item": "item-00089",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 82.403,
+            "fault": "link_down",
+            "fault_at_s": 62.208,
+            "gap_s": 19.063
+          },
+          {
+            "item": "item-00092",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 83.401,
+            "fault": "model_file_flip",
+            "fault_at_s": 83.396,
+            "gap_s": 0.005
+          },
+          {
+            "item": "item-00095",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 84.404,
+            "fault": "model_file_flip",
+            "fault_at_s": 83.396,
+            "gap_s": 1.008
+          },
+          {
+            "item": "item-00098",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 85.404,
+            "fault": "model_file_flip",
+            "fault_at_s": 83.396,
+            "gap_s": 2.008
+          },
+          {
+            "item": "item-00101",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 86.406,
+            "fault": "model_file_flip",
+            "fault_at_s": 83.396,
+            "gap_s": 3.01
+          },
+          {
+            "item": "item-00104",
+            "problem": "redone",
+            "node": "harshedge-worker3",
+            "at_s": 87.405,
+            "fault": "model_file_flip",
+            "fault_at_s": 83.396,
+            "gap_s": 4.009
+          },
+          {
+            "item": "item-00294",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.131,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 78.451
+          },
+          {
+            "item": "item-00297",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.226,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 78.546
+          },
+          {
+            "item": "item-00300",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.323,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 78.643
+          },
+          {
+            "item": "item-00303",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.426,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 78.746
+          },
+          {
+            "item": "item-00306",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.526,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 78.846
+          },
+          {
+            "item": "item-00309",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.622,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 78.942
+          },
+          {
+            "item": "item-00312",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.723,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.043
+          },
+          {
+            "item": "item-00315",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.816,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.136
+          },
+          {
+            "item": "item-00318",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 109.916,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.236
+          },
+          {
+            "item": "item-00321",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.014,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.334
+          },
+          {
+            "item": "item-00324",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.107,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.427
+          },
+          {
+            "item": "item-00327",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.206,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.526
+          },
+          {
+            "item": "item-00330",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.307,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.627
+          },
+          {
+            "item": "item-00333",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.401,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.721
+          },
+          {
+            "item": "item-00336",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.632,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 79.952
+          },
+          {
+            "item": "item-00339",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.726,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.046
+          },
+          {
+            "item": "item-00342",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.823,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.143
+          },
+          {
+            "item": "item-00345",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 110.922,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.242
+          },
+          {
+            "item": "item-00348",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.024,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.344
+          },
+          {
+            "item": "item-00351",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.124,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.444
+          },
+          {
+            "item": "item-00354",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.219,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.539
+          },
+          {
+            "item": "item-00357",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.32,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.64
+          },
+          {
+            "item": "item-00360",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.407,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.727
+          },
+          {
+            "item": "item-00363",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.501,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.821
+          },
+          {
+            "item": "item-00366",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.603,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 80.923
+          },
+          {
+            "item": "item-00369",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.692,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 81.012
+          },
+          {
+            "item": "item-00372",
+            "problem": "late",
+            "node": "harshedge-worker",
+            "at_s": 111.789,
+            "cause": "other",
+            "fault": "link_down",
+            "fault_at_s": 26.396,
+            "gap_s": 81.109
+          },
+          {
+            "item": "item-00304",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 118.97,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00307",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.063,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00310",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.156,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00313",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.254,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00316",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.351,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00319",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.448,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00322",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.543,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00325",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.64,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00328",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.738,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00331",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.833,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00334",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 119.93,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00337",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.027,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00340",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.128,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00343",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.218,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00346",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.309,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00349",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.403,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00352",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.493,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00355",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.589,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00358",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.68,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00361",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.774,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00364",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.873,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00367",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 120.968,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00370",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.066,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00373",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.165,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00376",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.259,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00379",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.353,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00382",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.45,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00385",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.545,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00388",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.637,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          },
+          {
+            "item": "item-00391",
+            "problem": "late",
+            "node": "harshedge-worker2",
+            "at_s": 121.728,
+            "cause": "during_throttle",
+            "fault": "power_low",
+            "fault_at_s": 108.632,
+            "gap_s": 0
+          }
+        ]
+      },
+      "coverage": {
+        "phases": [
+          {
+            "phase": "download",
+            "records": 8,
+            "link_down_hits": 0,
+            "power_cut_or_reboot_hits": 0,
+            "covered": false
+          },
+          {
+            "phase": "infer",
+            "records": 1093,
+            "link_down_hits": 5,
+            "power_cut_or_reboot_hits": 2,
+            "covered": true
+          },
+          {
+            "phase": "load",
+            "records": 10,
+            "link_down_hits": 1,
+            "power_cut_or_reboot_hits": 2,
+            "covered": true
+          }
+        ],
+        "phases_covered": 2,
+        "covered_pct": 66.7
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "run_id": "demo-rec1-naive",
+      "profile": "model-update-demo",
+      "workload": "naive",
+      "fault_source": "applied",
+      "coverage": {
+        "verdict": "too_short",
+        "covered_pct": 66.7,
+        "threshold_pct": 100,
+        "phases": 3,
+        "phases_covered": 2,
+        "uncovered": [
+          {
+            "phase": "download",
+            "records": 8,
+            "link_down_hits": 0,
+            "power_cut_or_reboot_hits": 0,
+            "covered": false
+          }
+        ],
+        "message": "Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale."
+      },
+      "findings": [
+        {
+          "rank": 1,
+          "id": "model_not_verified",
+          "gap": "Model file not verified",
+          "signature": "Silent errors with cause model_corrupted: wrong outputs from a model file whose checksum differs from the published one",
+          "severity": "high",
+          "affected": 155,
+          "affected_unit": "items",
+          "affected_of": 1080,
+          "affected_pct": 14.4,
+          "evidence": {
+            "numbers": [
+              {
+                "name": "wrong_by_cause.model_corrupted",
+                "value": 155
+              },
+              {
+                "name": "silent_error_items",
+                "value": 155
+              },
+              {
+                "name": "caught_error_items",
+                "value": 0
+              },
+              {
+                "name": "faults.model_file_flip",
+                "value": 10
+              },
+              {
+                "name": "faults.bit_flip",
+                "value": 0
+              }
+            ],
+            "cause_links_listed": 0,
+            "notes": [
+              "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only."
+            ]
+          },
+          "fix": "Check the model file's checksum before loading it and keep a known-good copy to fall back to.",
+          "proof": {
+            "name": "wrong_by_cause.model_corrupted",
+            "value": 155
+          },
+          "proof_target": "0"
+        },
+        {
+          "rank": 2,
+          "id": "no_degraded_mode",
+          "gap": "No degraded mode",
+          "signature": "Deadline misses with cause during_throttle: items produced too late while the node's CPU was capped",
+          "severity": "medium",
+          "affected": 88,
+          "affected_unit": "items",
+          "affected_of": 1011,
+          "affected_pct": 8.7,
+          "evidence": {
+            "numbers": [
+              {
+                "name": "deadlines.missed_items_throttled",
+                "value": 88
+              },
+              {
+                "name": "deadlines.missed_items",
+                "value": 184
+              },
+              {
+                "name": "deadlines.items_with_deadline",
+                "value": 1011
+              },
+              {
+                "name": "deadlines.p95_latency_ms_throttled",
+                "value": 22582.1
+              },
+              {
+                "name": "deadlines.p95_latency_ms_not_throttled",
+                "value": 10805.8
+              },
+              {
+                "name": "degraded_items",
+                "value": 0
+              },
+              {
+                "name": "faults.throttle",
+                "value": 0
+              },
+              {
+                "name": "faults.power_low",
+                "value": 6
+              }
+            ],
+            "cause_links_listed": 38,
+            "last_faults": [
+              {
+                "name": "link_down",
+                "value": 3
+              },
+              {
+                "name": "model_file_flip",
+                "value": 5
+              },
+              {
+                "name": "power_low",
+                "value": 30
+              }
+            ],
+            "examples": [
+              {
+                "item": "item-00123",
+                "problem": "late",
+                "node": "harshedge-worker",
+                "at_s": 30.802,
+                "cause": "during_throttle",
+                "fault": "link_down",
+                "fault_at_s": 26.396,
+                "gap_s": 0.122
+              },
+              {
+                "item": "item-00126",
+                "problem": "late",
+                "node": "harshedge-worker",
+                "at_s": 30.896,
+                "cause": "during_throttle",
+                "fault": "link_down",
+                "fault_at_s": 26.396,
+                "gap_s": 0.216
+              },
+              {
+                "item": "item-00129",
+                "problem": "late",
+                "node": "harshedge-worker",
+                "at_s": 30.994,
+                "cause": "during_throttle",
+                "fault": "link_down",
+                "fault_at_s": 26.396,
+                "gap_s": 0.314
+              },
+              {
+                "item": "item-00005",
+                "problem": "late",
+                "node": "harshedge-worker3",
+                "at_s": 58.524,
+                "cause": "during_throttle",
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 9.833
+              },
+              {
+                "item": "item-00008",
+                "problem": "late",
+                "node": "harshedge-worker3",
+                "at_s": 58.62,
+                "cause": "during_throttle",
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 9.929
+              }
+            ],
+            "notes": [
+              "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.",
+              "deadlines.missed_items_throttled counts the items whose first late result was produced while the node was throttled or on low power, whatever model version the node ran."
+            ]
+          },
+          "fix": "Switch to a smaller fallback model under a CPU cap, schedule by deadline, and read the environment API to see the cap coming.",
+          "proof": {
+            "name": "deadlines.missed_items_throttled",
+            "value": 88
+          },
+          "proof_target": "lower"
+        },
+        {
+          "rank": 3,
+          "id": "no_checkpoint",
+          "gap": "No checkpoint",
+          "signature": "Work redone in a run with power cuts or reboots: items produced again",
+          "severity": "medium",
+          "affected": 46,
+          "affected_unit": "items",
+          "affected_of": 1080,
+          "affected_pct": 4.3,
+          "evidence": {
+            "numbers": [
+              {
+                "name": "work_redone_items",
+                "value": 81
+              },
+              {
+                "name": "interruptions",
+                "value": 2
+              },
+              {
+                "name": "work_redone_per_interruption",
+                "value": 40.5
+              },
+              {
+                "name": "faults.power_cut",
+                "value": 1
+              },
+              {
+                "name": "faults.reboot",
+                "value": 1
+              }
+            ],
+            "cause_links_listed": 35,
+            "last_faults": [
+              {
+                "name": "link_down",
+                "value": 21
+              },
+              {
+                "name": "model_file_flip",
+                "value": 14
+              }
+            ],
+            "examples": [
+              {
+                "item": "item-00002",
+                "problem": "redone",
+                "node": "harshedge-worker3",
+                "at_s": 53.403,
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 4.712
+              },
+              {
+                "item": "item-00005",
+                "problem": "redone",
+                "node": "harshedge-worker3",
+                "at_s": 58.524,
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 9.833
+              },
+              {
+                "item": "item-00008",
+                "problem": "redone",
+                "node": "harshedge-worker3",
+                "at_s": 58.62,
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 9.929
+              },
+              {
+                "item": "item-00011",
+                "problem": "redone",
+                "node": "harshedge-worker3",
+                "at_s": 58.717,
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 10.026
+              },
+              {
+                "item": "item-00014",
+                "problem": "redone",
+                "node": "harshedge-worker3",
+                "at_s": 58.814,
+                "fault": "model_file_flip",
+                "fault_at_s": 48.691,
+                "gap_s": 10.123
+              }
+            ],
+            "notes": [
+              "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only."
+            ]
+          },
+          "fix": "Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.",
+          "proof": {
+            "name": "work_redone_per_interruption",
+            "value": 40.5
+          },
+          "proof_target": "0"
+        },
+        {
+          "rank": 4,
+          "id": "no_atomic_update",
+          "gap": "No atomic update",
+          "signature": "Update outcome = broken: after a model update the node sent no valid result",
+          "severity": "high",
+          "affected": 1,
+          "affected_unit": "node updates",
+          "affected_of": 9,
+          "affected_pct": 11.1,
+          "evidence": {
+            "numbers": [
+              {
+                "name": "updates.broken",
+                "value": 1
+              },
+              {
+                "name": "updates.applied",
+                "value": 8
+              },
+              {
+                "name": "updates.rolled_back",
+                "value": 0
+              },
+              {
+                "name": "updates.left_on_old",
+                "value": 0
+              }
+            ],
+            "cause_links_listed": 0,
+            "updates": [
+              {
+                "version": "v1",
+                "node": "harshedge-worker3",
+                "outcome": "broken",
+                "published_at_s": 83.074,
+                "attempted": true,
+                "attempt_at_s": 124.85
+              }
+            ],
+            "notes": [
+              "The testbed interrupts updates at process level (the node's processes stop, or the link drops, part-way through a download or switch). It does not test loss of data that was written but not yet synced to disk.",
+              "A node whose link stayed down from the update to the end of the run, or that updated too close to the end for a result to follow, also reads as broken. Check the attempt times against the fault timeline."
+            ]
+          },
+          "fix": "Download to a second slot, verify the checksum, switch atomically, and roll back to the old model when a smoke test fails.",
+          "proof": {
+            "name": "updates.broken",
+            "value": 1
+          },
+          "proof_target": "0"
+        },
+        {
+          "rank": 5,
+          "id": "no_deduplication",
+          "gap": "Delivery without de-duplication",
+          "signature": "Duplicate deliveries: the same result (same item, node and production time) received more than once",
+          "severity": "low",
+          "affected": 1,
+          "affected_unit": "items",
+          "affected_of": 1080,
+          "affected_pct": 0.1,
+          "evidence": {
+            "numbers": [
+              {
+                "name": "duplicate_records",
+                "value": 1
+              },
+              {
+                "name": "faults.link_down",
+                "value": 6
+              },
+              {
+                "name": "interruptions",
+                "value": 2
+              }
+            ],
+            "cause_links_listed": 0,
+            "notes": [
+              "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only."
+            ]
+          },
+          "fix": "Give every result a stable item id and drop repeats on it at the receiver, so that a re-send after a lost acknowledgement is harmless.",
+          "proof": {
+            "name": "duplicate_records",
+            "value": 1
+          },
+          "proof_target": "0"
+        }
+      ]
+    }
+  ],
+  "drift": [
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker",
+      "planned_t_s": 5.981,
+      "applied_t_s": 6.057,
+      "start_drift_s": 0.076,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.892,
+      "duration_drift_s": 0.892
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker",
+      "planned_t_s": 26.284,
+      "applied_t_s": 26.396,
+      "start_drift_s": 0.112,
+      "planned_duration_s": 4.222,
+      "applied_duration_s": 4.284,
+      "duration_drift_s": 0.062
+    },
+    {
+      "kind": "reboot",
+      "node": "harshedge-worker3",
+      "planned_t_s": 32.288,
+      "applied_t_s": 32.535,
+      "start_drift_s": 0.247,
+      "planned_duration_s": 12,
+      "applied_duration_s": 12.161,
+      "duration_drift_s": 0.161
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker3",
+      "planned_t_s": 46.875,
+      "applied_t_s": 46.954,
+      "start_drift_s": 0.079,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.071,
+      "duration_drift_s": 0.071
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 47.357,
+      "applied_t_s": 47.433,
+      "start_drift_s": 0.076,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 48.62,
+      "applied_t_s": 48.691,
+      "start_drift_s": 0.071,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker3",
+      "planned_t_s": 62.085,
+      "applied_t_s": 62.208,
+      "start_drift_s": 0.123,
+      "planned_duration_s": 1.076,
+      "applied_duration_s": 1.132,
+      "duration_drift_s": 0.056
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 82.03,
+      "applied_t_s": 82.14,
+      "start_drift_s": 0.11,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker",
+      "planned_t_s": 82.911,
+      "applied_t_s": 83.074,
+      "start_drift_s": 0.163,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker2",
+      "planned_t_s": 82.911,
+      "applied_t_s": 83.074,
+      "start_drift_s": 0.163,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker3",
+      "planned_t_s": 82.911,
+      "applied_t_s": 83.074,
+      "start_drift_s": 0.163,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 83.34,
+      "applied_t_s": 83.396,
+      "start_drift_s": 0.056,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "power_cut",
+      "node": "harshedge-worker3",
+      "planned_t_s": 88.719,
+      "applied_t_s": 95.324,
+      "start_drift_s": 6.605,
+      "planned_duration_s": 25,
+      "applied_duration_s": 25.162,
+      "duration_drift_s": 0.162,
+      "triggered": true
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker2",
+      "planned_t_s": 108.555,
+      "applied_t_s": 108.632,
+      "start_drift_s": 0.077,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.071,
+      "duration_drift_s": 0.071
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker3",
+      "planned_t_s": 110.26,
+      "applied_t_s": 110.372,
+      "start_drift_s": 0.112,
+      "planned_duration_s": 6.204,
+      "applied_duration_s": 6.272,
+      "duration_drift_s": 0.068
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 124.632,
+      "applied_t_s": 124.698,
+      "start_drift_s": 0.066,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker",
+      "planned_t_s": 148.573,
+      "applied_t_s": 148.687,
+      "start_drift_s": 0.114,
+      "planned_duration_s": 19.073,
+      "applied_duration_s": 19.144,
+      "duration_drift_s": 0.071
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 165.729,
+      "applied_t_s": 165.851,
+      "start_drift_s": 0.122,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker3",
+      "planned_t_s": 190.686,
+      "applied_t_s": 190.801,
+      "start_drift_s": 0.115,
+      "planned_duration_s": 2.917,
+      "applied_duration_s": 2.984,
+      "duration_drift_s": 0.067
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker",
+      "planned_t_s": 245.981,
+      "applied_t_s": 246.058,
+      "start_drift_s": 0.077,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.075,
+      "duration_drift_s": 0.075
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 265.623,
+      "applied_t_s": 265.714,
+      "start_drift_s": 0.091,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker",
+      "planned_t_s": 282.911,
+      "applied_t_s": 283.105,
+      "start_drift_s": 0.194,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker2",
+      "planned_t_s": 282.911,
+      "applied_t_s": 283.105,
+      "start_drift_s": 0.194,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker3",
+      "planned_t_s": 282.911,
+      "applied_t_s": 283.105,
+      "start_drift_s": 0.194,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker3",
+      "planned_t_s": 286.875,
+      "applied_t_s": 286.955,
+      "start_drift_s": 0.08,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.067,
+      "duration_drift_s": 0.067
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 312.336,
+      "applied_t_s": 312.421,
+      "start_drift_s": 0.085,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 318.779,
+      "applied_t_s": 318.873,
+      "start_drift_s": 0.094,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker",
+      "planned_t_s": 335.812,
+      "applied_t_s": 335.917,
+      "start_drift_s": 0.105,
+      "planned_duration_s": 8.973,
+      "applied_duration_s": 9.041,
+      "duration_drift_s": 0.068
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker2",
+      "planned_t_s": 348.555,
+      "applied_t_s": 348.628,
+      "start_drift_s": 0.073,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.081,
+      "duration_drift_s": 0.081
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 397.417,
+      "applied_t_s": 397.524,
+      "start_drift_s": 0.107,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    }
+  ]
+}

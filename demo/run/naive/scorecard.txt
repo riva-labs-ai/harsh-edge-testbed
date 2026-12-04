@@ -1,0 +1,108 @@
+run demo-rec1-naive: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (naive, applied): 6 link_down, 6 power_low, 1 power_cut, 1 reboot, 10 model_file_flip, 6 model_published
+
+                        NAIVE
+completed               93.6% (1011/1080)
+work redone             81 items, 40.5 per interruption (2)
+recovery time           median 7.5s, max 192.6s
+silent errors           155 (15.3% of delivered)
+caught errors           0 (0 never completed)
+missing items           69 (0 lost, 69 not reached)
+duplicate deliveries    1
+wrong answers by cause  155 model_corrupted
+deadline misses         18.2% (184/1011)
+p95 latency             10805.8ms normal (791), 22582.1ms throttled (301)
+update outcome          8 applied, 0 rolled back, 0 left on old, 1 broken
+fleet version spread    longest split 20.735s, 1.9% non-latest (21/1092)
+coverage                66.7% (2/3 steps)
+
+GAP REPORT: NAIVE (RUN DEMO-REC1-NAIVE, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - download: 0 link outages, 0 power cuts or reboots over 8 records
+5 gaps found, ranked by items affected.
+
+1. Model file not verified [high] - 155 items (14.4% of 1080)
+   signature: Silent errors with cause model_corrupted: wrong outputs from a model file whose checksum differs from the published one
+   evidence:  wrong_by_cause.model_corrupted = 155; silent_error_items = 155; caught_error_items = 0; faults.model_file_flip = 10; faults.bit_flip = 0
+   note:      The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.
+   fix:       Check the model file's checksum before loading it and keep a known-good copy to fall back to.
+   proof:     wrong_by_cause.model_corrupted = 155 now; a re-run must show 0
+
+2. No degraded mode [medium] - 88 items (8.7% of 1011)
+   signature: Deadline misses with cause during_throttle: items produced too late while the node's CPU was capped
+   evidence:  deadlines.missed_items_throttled = 88; deadlines.missed_items = 184; deadlines.items_with_deadline = 1011; deadlines.p95_latency_ms_throttled = 22582.1; deadlines.p95_latency_ms_not_throttled = 10805.8; degraded_items = 0; faults.throttle = 0; faults.power_low = 6
+              most recent fault before, over 38 listed cause links: 3 link_down, 5 model_file_flip, 30 power_low
+              item-00123 late on harshedge-worker at 30.802s, cause during_throttle; most recent fault link_down at 26.396s, ended 0.122s earlier
+              item-00126 late on harshedge-worker at 30.896s, cause during_throttle; most recent fault link_down at 26.396s, ended 0.216s earlier
+              item-00129 late on harshedge-worker at 30.994s, cause during_throttle; most recent fault link_down at 26.396s, ended 0.314s earlier
+              item-00005 late on harshedge-worker3 at 58.524s, cause during_throttle; most recent fault model_file_flip at 48.691s, ended 9.833s earlier
+              item-00008 late on harshedge-worker3 at 58.62s, cause during_throttle; most recent fault model_file_flip at 48.691s, ended 9.929s earlier
+   note:      The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.
+   note:      deadlines.missed_items_throttled counts the items whose first late result was produced while the node was throttled or on low power, whatever model version the node ran.
+   fix:       Switch to a smaller fallback model under a CPU cap, schedule by deadline, and read the environment API to see the cap coming.
+   proof:     deadlines.missed_items_throttled = 88 now; a re-run must show a lower figure
+
+3. No checkpoint [medium] - 46 items (4.3% of 1080)
+   signature: Work redone in a run with power cuts or reboots: items produced again
+   evidence:  work_redone_items = 81; interruptions = 2; work_redone_per_interruption = 40.5; faults.power_cut = 1; faults.reboot = 1
+              most recent fault before, over 35 listed cause links: 21 link_down, 14 model_file_flip
+              item-00002 redone on harshedge-worker3 at 53.403s; most recent fault model_file_flip at 48.691s, ended 4.712s earlier
+              item-00005 redone on harshedge-worker3 at 58.524s; most recent fault model_file_flip at 48.691s, ended 9.833s earlier
+              item-00008 redone on harshedge-worker3 at 58.62s; most recent fault model_file_flip at 48.691s, ended 9.929s earlier
+              item-00011 redone on harshedge-worker3 at 58.717s; most recent fault model_file_flip at 48.691s, ended 10.026s earlier
+              item-00014 redone on harshedge-worker3 at 58.814s; most recent fault model_file_flip at 48.691s, ended 10.123s earlier
+   note:      The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.
+   fix:       Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.
+   proof:     work_redone_per_interruption = 40.5 now; a re-run must show 0
+
+4. No atomic update [high] - 1 node updates (11.1% of 9)
+   signature: Update outcome = broken: after a model update the node sent no valid result
+   evidence:  updates.broken = 1; updates.applied = 8; updates.rolled_back = 0; updates.left_on_old = 0
+              update:v1 on harshedge-worker3: broken, published at 83.074s, attempted at 124.85s
+   note:      The testbed interrupts updates at process level (the node's processes stop, or the link drops, part-way through a download or switch). It does not test loss of data that was written but not yet synced to disk.
+   note:      A node whose link stayed down from the update to the end of the run, or that updated too close to the end for a result to follow, also reads as broken. Check the attempt times against the fault timeline.
+   fix:       Download to a second slot, verify the checksum, switch atomically, and roll back to the old model when a smoke test fails.
+   proof:     updates.broken = 1 now; a re-run must show 0
+
+5. Delivery without de-duplication [low] - 1 items (0.1% of 1080)
+   signature: Duplicate deliveries: the same result (same item, node and production time) received more than once
+   evidence:  duplicate_records = 1; faults.link_down = 6; interruptions = 2
+   note:      The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.
+   fix:       Give every result a stable item id and drop repeats on it at the receiver, so that a re-send after a lost acknowledgement is harmless.
+   proof:     duplicate_records = 1 now; a re-run must show 0
+
+Applied against planned fault times:
+EVENT            NODE                    PLANNED T  APPLIED T    DRIFT  PLAN FOR  REAL FOR    DRIFT
+power_low        harshedge-worker            5.981      6.057   +0.076    60.000    60.892   +0.892
+link_down        harshedge-worker           26.284     26.396   +0.112     4.222     4.284   +0.062
+reboot           harshedge-worker3          32.288     32.535   +0.247    12.000    12.161   +0.161
+power_low        harshedge-worker3          46.875     46.954   +0.079    60.000    60.071   +0.071
+model_file_flip  harshedge-worker2          47.357     47.433   +0.076     0.000     0.000   +0.000
+model_file_flip  harshedge-worker3          48.620     48.691   +0.071     0.000     0.000   +0.000
+link_down        harshedge-worker3          62.085     62.208   +0.123     1.076     1.132   +0.056
+model_file_flip  harshedge-worker2          82.030     82.140   +0.110     0.000     0.000   +0.000
+model_published  harshedge-worker           82.911     83.074   +0.163     0.000     0.000   +0.000
+model_published  harshedge-worker2          82.911     83.074   +0.163     0.000     0.000   +0.000
+model_published  harshedge-worker3          82.911     83.074   +0.163     0.000     0.000   +0.000
+model_file_flip  harshedge-worker3          83.340     83.396   +0.056     0.000     0.000   +0.000
+power_cut        harshedge-worker3          88.719     95.324   +6.605    25.000    25.162   +0.162  (triggered by download progress)
+power_low        harshedge-worker2         108.555    108.632   +0.077    60.000    60.071   +0.071
+link_down        harshedge-worker3         110.260    110.372   +0.112     6.204     6.272   +0.068
+model_file_flip  harshedge-worker3         124.632    124.698   +0.066     0.000     0.000   +0.000
+link_down        harshedge-worker          148.573    148.687   +0.114    19.073    19.144   +0.071
+model_file_flip  harshedge-worker3         165.729    165.851   +0.122     0.000     0.000   +0.000
+link_down        harshedge-worker3         190.686    190.801   +0.115     2.917     2.984   +0.067
+power_low        harshedge-worker          245.981    246.058   +0.077    60.000    60.075   +0.075
+model_file_flip  harshedge-worker3         265.623    265.714   +0.091     0.000     0.000   +0.000
+model_published  harshedge-worker          282.911    283.105   +0.194     0.000     0.000   +0.000
+model_published  harshedge-worker2         282.911    283.105   +0.194     0.000     0.000   +0.000
+model_published  harshedge-worker3         282.911    283.105   +0.194     0.000     0.000   +0.000
+power_low        harshedge-worker3         286.875    286.955   +0.080    60.000    60.067   +0.067
+model_file_flip  harshedge-worker2         312.336    312.421   +0.085     0.000     0.000   +0.000
+model_file_flip  harshedge-worker2         318.779    318.873   +0.094     0.000     0.000   +0.000
+link_down        harshedge-worker          335.812    335.917   +0.105     8.973     9.041   +0.068
+power_low        harshedge-worker2         348.555    348.628   +0.073    60.000    60.081   +0.081
+model_file_flip  harshedge-worker3         397.417    397.524   +0.107     0.000     0.000   +0.000
+timed events: 29; start drift mean +0.115s, largest 0.247s; duration drift mean +0.139s, largest 0.892s
+
+report: demo/run/naive/report.html

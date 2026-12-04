@@ -1,0 +1,1082 @@
+{
+  "id": "20261204-104914-remote-site",
+  "created_at": "2026-12-04T10:49:14Z",
+  "kind": "simulate",
+  "note": "Synthetic workload, simulated without a cluster. The naive variant keeps its position and unsent results in memory and never checks its model file. The resilient variant checkpoints after every item, keeps unsent results on disk and verifies the model checksum before each item.",
+  "workloads": [
+    {
+      "variant": "naive",
+      "items": 233280,
+      "work_s": 2,
+      "checkpoint_cost_s": 0.1,
+      "reload_s": 20,
+      "flip_hits_output_pct": 30
+    },
+    {
+      "variant": "resilient",
+      "items": 233280,
+      "work_s": 2,
+      "checkpoint_cost_s": 0.1,
+      "reload_s": 20,
+      "flip_hits_output_pct": 30
+    }
+  ],
+  "scorecards": [
+    {
+      "run_id": "20261204-104914-remote-site",
+      "profile": "remote-site",
+      "workload": "naive",
+      "baseline_items": 233280,
+      "records_received": 256103,
+      "items_delivered": 92149,
+      "completed_pct": 39.5,
+      "interruptions": 19,
+      "work_redone_items": 163954,
+      "work_redone_per_interruption": 8629.2,
+      "recovery_median_s": 1.8,
+      "recovery_max_s": 2689.2,
+      "recoveries_measured": 55,
+      "faults_with_no_result_after": 0,
+      "silent_error_items": 0,
+      "silent_error_pct_of_delivered": 0,
+      "caught_error_items": 0,
+      "failed_items": 0,
+      "degraded_items": 0,
+      "unverified_items": 0,
+      "missing_items": 141131,
+      "missing_lost_items": 0,
+      "missing_not_reached_items": 141131,
+      "duplicate_records": 0,
+      "unknown_items": 0,
+      "faults": {
+        "bit_flip": 1,
+        "link_down": 36,
+        "power_cut": 15,
+        "power_low": 9,
+        "reboot": 4,
+        "throttle": 232
+      },
+      "fault_source": "applied",
+      "deadlines": {
+        "items_with_deadline": 0,
+        "missed_items": 0,
+        "missed_items_throttled": 0,
+        "missed_pct": 0,
+        "latency_samples_throttled": 146663,
+        "latency_samples_not_throttled": 109440,
+        "p95_latency_ms_throttled": 6000,
+        "p95_latency_ms_not_throttled": 3000
+      },
+      "fleet_version_spread": {
+        "versions": [
+          "v1"
+        ],
+        "longest_split_s": 0,
+        "longest_split_start_s": 0,
+        "outputs_with_version": 256103,
+        "non_latest_outputs": 0,
+        "non_latest_pct": 0
+      },
+      "cause_links": {
+        "total": 198585,
+        "by_problem": {
+          "missing": 141131,
+          "redone": 57454
+        },
+        "by_fault": {
+          "bit_flip": 372,
+          "link_down": 12436,
+          "power_cut": 1921,
+          "power_low": 4815,
+          "reboot": 4374,
+          "throttle": 174667
+        },
+        "truncated": true,
+        "links": [
+          {
+            "item": "item-00001",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5644,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 2.497
+          },
+          {
+            "item": "item-00004",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5646,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 4.497
+          },
+          {
+            "item": "item-00007",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5648,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 6.497
+          },
+          {
+            "item": "item-00010",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5650,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 8.497
+          },
+          {
+            "item": "item-00013",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5652,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 10.497
+          },
+          {
+            "item": "item-00016",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5654,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 12.497
+          },
+          {
+            "item": "item-00019",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5656,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 14.497
+          },
+          {
+            "item": "item-00022",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5658,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 16.497
+          },
+          {
+            "item": "item-00025",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5660,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 18.497
+          },
+          {
+            "item": "item-00028",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5662,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 20.497
+          },
+          {
+            "item": "item-00031",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5664,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 22.497
+          },
+          {
+            "item": "item-00034",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5666,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 24.497
+          },
+          {
+            "item": "item-00037",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5668,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 26.497
+          },
+          {
+            "item": "item-00040",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5670,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 28.497
+          },
+          {
+            "item": "item-00043",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5672,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 30.497
+          },
+          {
+            "item": "item-00046",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5674,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 32.497
+          },
+          {
+            "item": "item-00049",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5676,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 34.497
+          },
+          {
+            "item": "item-00052",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5678,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 36.497
+          },
+          {
+            "item": "item-00055",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5680,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 38.497
+          },
+          {
+            "item": "item-00058",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5682,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 40.497
+          },
+          {
+            "item": "item-00061",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5684,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 42.497
+          },
+          {
+            "item": "item-00064",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5686,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 44.497
+          },
+          {
+            "item": "item-00067",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5688,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 46.497
+          },
+          {
+            "item": "item-00070",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5690,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 48.497
+          },
+          {
+            "item": "item-00073",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5692,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 50.497
+          },
+          {
+            "item": "item-00076",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5694,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 52.497
+          },
+          {
+            "item": "item-00079",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5696,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 54.497
+          },
+          {
+            "item": "item-00082",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5698,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 56.497
+          },
+          {
+            "item": "item-00085",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5700,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 58.497
+          },
+          {
+            "item": "item-00088",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5702,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 60.497
+          },
+          {
+            "item": "item-00091",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5704,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 62.497
+          },
+          {
+            "item": "item-00094",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5706,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 64.497
+          },
+          {
+            "item": "item-00097",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5708,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 66.497
+          },
+          {
+            "item": "item-00100",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5710,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 68.497
+          },
+          {
+            "item": "item-00103",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5712,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 70.497
+          },
+          {
+            "item": "item-00106",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5714,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 72.497
+          },
+          {
+            "item": "item-00109",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5716,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 74.497
+          },
+          {
+            "item": "item-00112",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5718,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 76.497
+          },
+          {
+            "item": "item-00115",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5720,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 78.497
+          },
+          {
+            "item": "item-00118",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5722,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 80.497
+          },
+          {
+            "item": "item-00121",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5724,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 82.497
+          },
+          {
+            "item": "item-00124",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5726,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 84.497
+          },
+          {
+            "item": "item-00127",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5728,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 86.497
+          },
+          {
+            "item": "item-00130",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5730,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 88.497
+          },
+          {
+            "item": "item-00133",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5732,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 90.497
+          },
+          {
+            "item": "item-00136",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5734,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 92.497
+          },
+          {
+            "item": "item-00139",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5736,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 94.497
+          },
+          {
+            "item": "item-00142",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5738,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 96.497
+          },
+          {
+            "item": "item-00145",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5740,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 98.497
+          },
+          {
+            "item": "item-00148",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5742,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 100.497
+          },
+          {
+            "item": "item-00151",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5744,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 102.497
+          },
+          {
+            "item": "item-00154",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5746,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 104.497
+          },
+          {
+            "item": "item-00157",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5748,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 106.497
+          },
+          {
+            "item": "item-00160",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5750,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 108.497
+          },
+          {
+            "item": "item-00163",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5752,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 110.497
+          },
+          {
+            "item": "item-00166",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5754,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 112.497
+          },
+          {
+            "item": "item-00169",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5756,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 114.497
+          },
+          {
+            "item": "item-00172",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5758,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 116.497
+          },
+          {
+            "item": "item-00175",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5760,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 118.497
+          },
+          {
+            "item": "item-00178",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5762,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 120.497
+          },
+          {
+            "item": "item-00181",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5764,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 122.497
+          },
+          {
+            "item": "item-00184",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5766,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 124.497
+          },
+          {
+            "item": "item-00187",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5768,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 126.497
+          },
+          {
+            "item": "item-00190",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5770,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 128.497
+          },
+          {
+            "item": "item-00193",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5772,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 130.497
+          },
+          {
+            "item": "item-00196",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5774,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 132.497
+          },
+          {
+            "item": "item-00199",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5776,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 134.497
+          },
+          {
+            "item": "item-00202",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5778,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 136.497
+          },
+          {
+            "item": "item-00205",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5780,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 138.497
+          },
+          {
+            "item": "item-00208",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5782,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 140.497
+          },
+          {
+            "item": "item-00211",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5784,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 142.497
+          },
+          {
+            "item": "item-00214",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5786,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 144.497
+          },
+          {
+            "item": "item-00217",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5788,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 146.497
+          },
+          {
+            "item": "item-00220",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5790,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 148.497
+          },
+          {
+            "item": "item-00223",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5792,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 150.497
+          },
+          {
+            "item": "item-00226",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5794,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 152.497
+          },
+          {
+            "item": "item-00229",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5796,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 154.497
+          },
+          {
+            "item": "item-00232",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5798,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 156.497
+          },
+          {
+            "item": "item-00235",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5800,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 158.497
+          },
+          {
+            "item": "item-00238",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5802,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 160.497
+          },
+          {
+            "item": "item-00241",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5804,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 162.497
+          },
+          {
+            "item": "item-00244",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5806,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 164.497
+          },
+          {
+            "item": "item-00247",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5808,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 166.497
+          },
+          {
+            "item": "item-00250",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5810,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 168.497
+          },
+          {
+            "item": "item-00253",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5812,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 170.497
+          },
+          {
+            "item": "item-00256",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5814,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 172.497
+          },
+          {
+            "item": "item-00259",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5816,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 174.497
+          },
+          {
+            "item": "item-00262",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5818,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 176.497
+          },
+          {
+            "item": "item-00265",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5820,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 178.497
+          },
+          {
+            "item": "item-00268",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5822,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 180.497
+          },
+          {
+            "item": "item-00271",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5824,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 182.497
+          },
+          {
+            "item": "item-00274",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5826,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 184.497
+          },
+          {
+            "item": "item-00277",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5828,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 186.497
+          },
+          {
+            "item": "item-00280",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5830,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 188.497
+          },
+          {
+            "item": "item-00283",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5832,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 190.497
+          },
+          {
+            "item": "item-00286",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5834,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 192.497
+          },
+          {
+            "item": "item-00289",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5836,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 194.497
+          },
+          {
+            "item": "item-00292",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5838,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 196.497
+          },
+          {
+            "item": "item-00295",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5840,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 198.497
+          },
+          {
+            "item": "item-00298",
+            "problem": "redone",
+            "node": "node-2",
+            "at_s": 5842,
+            "fault": "power_cut",
+            "fault_at_s": 5041.503,
+            "gap_s": 200.497
+          }
+        ]
+      },
+      "coverage": {
+        "phases": [
+          {
+            "phase": "infer",
+            "records": 256103,
+            "link_down_hits": 36,
+            "power_cut_or_reboot_hits": 19,
+            "covered": true
+          }
+        ],
+        "phases_covered": 1,
+        "covered_pct": 100
+      }
+    },
+    {
+      "run_id": "20261204-104914-remote-site",
+      "profile": "remote-site",
+      "workload": "resilient",
+      "baseline_items": 233280,
+      "records_received": 233280,
+      "items_delivered": 233280,
+      "completed_pct": 100,
+      "interruptions": 19,
+      "work_redone_items": 0,
+      "work_redone_per_interruption": 0,
+      "recovery_median_s": 1.8,
+      "recovery_max_s": 2689.2,
+      "recoveries_measured": 55,
+      "faults_with_no_result_after": 0,
+      "silent_error_items": 0,
+      "silent_error_pct_of_delivered": 0,
+      "caught_error_items": 0,
+      "failed_items": 0,
+      "degraded_items": 0,
+      "unverified_items": 0,
+      "missing_items": 0,
+      "missing_lost_items": 0,
+      "missing_not_reached_items": 0,
+      "duplicate_records": 0,
+      "unknown_items": 0,
+      "faults": {
+        "bit_flip": 1,
+        "link_down": 36,
+        "power_cut": 15,
+        "power_low": 9,
+        "reboot": 4,
+        "throttle": 209
+      },
+      "fault_source": "applied",
+      "deadlines": {
+        "items_with_deadline": 0,
+        "missed_items": 0,
+        "missed_items_throttled": 0,
+        "missed_pct": 0,
+        "latency_samples_throttled": 137612,
+        "latency_samples_not_throttled": 95668,
+        "p95_latency_ms_throttled": 6000,
+        "p95_latency_ms_not_throttled": 3000
+      },
+      "fleet_version_spread": {
+        "versions": [
+          "v1"
+        ],
+        "longest_split_s": 0,
+        "longest_split_start_s": 0,
+        "outputs_with_version": 233280,
+        "non_latest_outputs": 0,
+        "non_latest_pct": 0
+      },
+      "coverage": {
+        "phases": [
+          {
+            "phase": "infer",
+            "records": 233280,
+            "link_down_hits": 36,
+            "power_cut_or_reboot_hits": 19,
+            "covered": true
+          }
+        ],
+        "phases_covered": 1,
+        "covered_pct": 100
+      }
+    }
+  ]
+}

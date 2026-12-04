@@ -1,0 +1,555 @@
+{
+  "id": "demo-rec1-resilient",
+  "kind": "score",
+  "scorecards": [
+    {
+      "run_id": "demo-rec1-resilient",
+      "profile": "model-update-demo",
+      "workload": "resilient",
+      "baseline_items": 1080,
+      "records_received": 1100,
+      "update_records": 20,
+      "items_delivered": 1080,
+      "completed_pct": 100,
+      "interruptions": 2,
+      "work_redone_items": 0,
+      "work_redone_per_interruption": 0,
+      "recovery_median_s": 4.9,
+      "recovery_max_s": 32.4,
+      "recoveries_measured": 8,
+      "faults_with_no_result_after": 0,
+      "model_file_flips": {
+        "applied": 10,
+        "with_output_after": 10
+      },
+      "silent_error_items": 0,
+      "silent_error_pct_of_delivered": 0,
+      "caught_error_items": 0,
+      "failed_items": 0,
+      "degraded_items": 0,
+      "unverified_items": 0,
+      "missing_items": 0,
+      "missing_lost_items": 0,
+      "missing_not_reached_items": 0,
+      "duplicate_records": 0,
+      "unknown_items": 0,
+      "faults": {
+        "link_down": 6,
+        "model_file_flip": 10,
+        "model_published": 6,
+        "power_cut": 1,
+        "power_low": 6,
+        "reboot": 1
+      },
+      "fault_source": "applied",
+      "deadlines": {
+        "items_with_deadline": 1080,
+        "missed_items": 0,
+        "missed_items_throttled": 0,
+        "missed_pct": 0,
+        "latency_samples_throttled": 285,
+        "latency_samples_not_throttled": 795,
+        "p95_latency_ms_throttled": 12.6,
+        "p95_latency_ms_not_throttled": 13.7
+      },
+      "updates": {
+        "applied": 8,
+        "rolled_back": 1,
+        "left_on_old": 0,
+        "broken": 0,
+        "outcomes": [
+          {
+            "version": "v0",
+            "node": "harshedge-worker",
+            "outcome": "applied",
+            "published_at_s": -13.816,
+            "attempted": true,
+            "attempt_at_s": -13.156
+          },
+          {
+            "version": "v0",
+            "node": "harshedge-worker2",
+            "outcome": "applied",
+            "published_at_s": -13.816,
+            "attempted": true,
+            "attempt_at_s": -13.319
+          },
+          {
+            "version": "v0",
+            "node": "harshedge-worker3",
+            "outcome": "rolled_back",
+            "published_at_s": -13.816,
+            "attempted": true,
+            "attempt_at_s": 122.002
+          },
+          {
+            "version": "v1",
+            "node": "harshedge-worker",
+            "outcome": "applied",
+            "published_at_s": 83.234,
+            "attempted": true,
+            "attempt_at_s": 118.352
+          },
+          {
+            "version": "v1",
+            "node": "harshedge-worker2",
+            "outcome": "applied",
+            "published_at_s": 83.234,
+            "attempted": true,
+            "attempt_at_s": 108.646
+          },
+          {
+            "version": "v1",
+            "node": "harshedge-worker3",
+            "outcome": "applied",
+            "published_at_s": 83.234,
+            "attempted": true,
+            "attempt_at_s": 148.909
+          },
+          {
+            "version": "v2",
+            "node": "harshedge-worker",
+            "outcome": "applied",
+            "published_at_s": 283.101,
+            "attempted": true,
+            "attempt_at_s": 310.403
+          },
+          {
+            "version": "v2",
+            "node": "harshedge-worker2",
+            "outcome": "applied",
+            "published_at_s": 283.101,
+            "attempted": true,
+            "attempt_at_s": 312.308
+          },
+          {
+            "version": "v2",
+            "node": "harshedge-worker3",
+            "outcome": "applied",
+            "published_at_s": 283.101,
+            "attempted": true,
+            "attempt_at_s": 311.822
+          }
+        ]
+      },
+      "fleet_version_spread": {
+        "versions": [
+          "v0",
+          "v1",
+          "v2"
+        ],
+        "longest_split_s": 40.076,
+        "longest_split_start_s": 108.877,
+        "outputs_with_version": 1080,
+        "non_latest_outputs": 153,
+        "non_latest_pct": 14.2
+      },
+      "coverage": {
+        "phases": [
+          {
+            "phase": "download",
+            "records": 9,
+            "link_down_hits": 0,
+            "power_cut_or_reboot_hits": 0,
+            "covered": false
+          },
+          {
+            "phase": "infer",
+            "records": 1080,
+            "link_down_hits": 5,
+            "power_cut_or_reboot_hits": 2,
+            "covered": true
+          },
+          {
+            "phase": "load",
+            "records": 11,
+            "link_down_hits": 1,
+            "power_cut_or_reboot_hits": 2,
+            "covered": true
+          }
+        ],
+        "phases_covered": 2,
+        "covered_pct": 66.7
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "run_id": "demo-rec1-resilient",
+      "profile": "model-update-demo",
+      "workload": "resilient",
+      "fault_source": "applied",
+      "coverage": {
+        "verdict": "too_short",
+        "covered_pct": 66.7,
+        "threshold_pct": 100,
+        "phases": 3,
+        "phases_covered": 2,
+        "uncovered": [
+          {
+            "phase": "download",
+            "records": 9,
+            "link_down_hits": 0,
+            "power_cut_or_reboot_hits": 0,
+            "covered": false
+          }
+        ],
+        "message": "Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale."
+      },
+      "findings": [
+        {
+          "rank": 1,
+          "id": "fleet_version_spread",
+          "gap": "No resume or staged rollout",
+          "signature": "Fleet version spread high: more than 10% of outputs came from a model older than the latest published",
+          "severity": "high",
+          "affected": 153,
+          "affected_unit": "outputs",
+          "affected_of": 1080,
+          "affected_pct": 14.2,
+          "evidence": {
+            "numbers": [
+              {
+                "name": "fleet_version_spread.non_latest_pct",
+                "value": 14.2
+              },
+              {
+                "name": "fleet_version_spread.non_latest_outputs",
+                "value": 153
+              },
+              {
+                "name": "fleet_version_spread.outputs_with_version",
+                "value": 1080
+              },
+              {
+                "name": "fleet_version_spread.longest_split_s",
+                "value": 40.076
+              },
+              {
+                "name": "fleet_version_spread.longest_split_start_s",
+                "value": 108.877
+              },
+              {
+                "name": "updates.left_on_old",
+                "value": 0
+              }
+            ],
+            "cause_links_listed": 0,
+            "notes": [
+              "Versions seen: [v0 v1 v2]. Threshold: non-latest outputs above 10%."
+            ]
+          },
+          "fix": "Make downloads resumable, have every node report its model version, and roll out in stages.",
+          "proof": {
+            "name": "fleet_version_spread.non_latest_pct",
+            "value": 14.2
+          },
+          "proof_target": "lower"
+        }
+      ]
+    }
+  ],
+  "drift": [
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker",
+      "planned_t_s": 5.981,
+      "applied_t_s": 6.046,
+      "start_drift_s": 0.065,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.87,
+      "duration_drift_s": 0.87
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker",
+      "planned_t_s": 26.284,
+      "applied_t_s": 26.404,
+      "start_drift_s": 0.12,
+      "planned_duration_s": 4.222,
+      "applied_duration_s": 4.289,
+      "duration_drift_s": 0.067
+    },
+    {
+      "kind": "reboot",
+      "node": "harshedge-worker3",
+      "planned_t_s": 32.288,
+      "applied_t_s": 32.514,
+      "start_drift_s": 0.226,
+      "planned_duration_s": 12,
+      "applied_duration_s": 12.143,
+      "duration_drift_s": 0.143
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker3",
+      "planned_t_s": 46.875,
+      "applied_t_s": 46.946,
+      "start_drift_s": 0.071,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.069,
+      "duration_drift_s": 0.069
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 47.357,
+      "applied_t_s": 47.447,
+      "start_drift_s": 0.09,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 48.62,
+      "applied_t_s": 48.684,
+      "start_drift_s": 0.064,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker3",
+      "planned_t_s": 62.085,
+      "applied_t_s": 62.185,
+      "start_drift_s": 0.1,
+      "planned_duration_s": 1.076,
+      "applied_duration_s": 1.113,
+      "duration_drift_s": 0.037
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 82.03,
+      "applied_t_s": 82.122,
+      "start_drift_s": 0.092,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker",
+      "planned_t_s": 82.911,
+      "applied_t_s": 83.234,
+      "start_drift_s": 0.323,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker2",
+      "planned_t_s": 82.911,
+      "applied_t_s": 83.234,
+      "start_drift_s": 0.323,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker3",
+      "planned_t_s": 82.911,
+      "applied_t_s": 83.234,
+      "start_drift_s": 0.323,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 83.34,
+      "applied_t_s": 83.39,
+      "start_drift_s": 0.05,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "power_cut",
+      "node": "harshedge-worker3",
+      "planned_t_s": 88.719,
+      "applied_t_s": 92.484,
+      "start_drift_s": 3.765,
+      "planned_duration_s": 25,
+      "applied_duration_s": 25.174,
+      "duration_drift_s": 0.174,
+      "triggered": true
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker2",
+      "planned_t_s": 108.555,
+      "applied_t_s": 108.633,
+      "start_drift_s": 0.078,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.083,
+      "duration_drift_s": 0.083
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker3",
+      "planned_t_s": 110.26,
+      "applied_t_s": 110.353,
+      "start_drift_s": 0.093,
+      "planned_duration_s": 6.204,
+      "applied_duration_s": 6.27,
+      "duration_drift_s": 0.066
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 124.632,
+      "applied_t_s": 124.72,
+      "start_drift_s": 0.088,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker",
+      "planned_t_s": 148.573,
+      "applied_t_s": 148.692,
+      "start_drift_s": 0.119,
+      "planned_duration_s": 19.073,
+      "applied_duration_s": 19.147,
+      "duration_drift_s": 0.074
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 165.729,
+      "applied_t_s": 165.819,
+      "start_drift_s": 0.09,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker3",
+      "planned_t_s": 190.686,
+      "applied_t_s": 190.804,
+      "start_drift_s": 0.118,
+      "planned_duration_s": 2.917,
+      "applied_duration_s": 2.98,
+      "duration_drift_s": 0.063
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker",
+      "planned_t_s": 245.981,
+      "applied_t_s": 246.051,
+      "start_drift_s": 0.07,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.065,
+      "duration_drift_s": 0.065
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 265.623,
+      "applied_t_s": 265.731,
+      "start_drift_s": 0.108,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker",
+      "planned_t_s": 282.911,
+      "applied_t_s": 283.101,
+      "start_drift_s": 0.19,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker2",
+      "planned_t_s": 282.911,
+      "applied_t_s": 283.101,
+      "start_drift_s": 0.19,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_published",
+      "node": "harshedge-worker3",
+      "planned_t_s": 282.911,
+      "applied_t_s": 283.101,
+      "start_drift_s": 0.19,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker3",
+      "planned_t_s": 286.875,
+      "applied_t_s": 286.954,
+      "start_drift_s": 0.079,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.07,
+      "duration_drift_s": 0.07
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 312.336,
+      "applied_t_s": 312.438,
+      "start_drift_s": 0.102,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker2",
+      "planned_t_s": 318.779,
+      "applied_t_s": 318.855,
+      "start_drift_s": 0.076,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    },
+    {
+      "kind": "link_down",
+      "node": "harshedge-worker",
+      "planned_t_s": 335.812,
+      "applied_t_s": 335.919,
+      "start_drift_s": 0.107,
+      "planned_duration_s": 8.973,
+      "applied_duration_s": 9.039,
+      "duration_drift_s": 0.066
+    },
+    {
+      "kind": "power_low",
+      "node": "harshedge-worker2",
+      "planned_t_s": 348.555,
+      "applied_t_s": 348.626,
+      "start_drift_s": 0.071,
+      "planned_duration_s": 60,
+      "applied_duration_s": 60.083,
+      "duration_drift_s": 0.083
+    },
+    {
+      "kind": "model_file_flip",
+      "node": "harshedge-worker3",
+      "planned_t_s": 397.417,
+      "applied_t_s": 397.524,
+      "start_drift_s": 0.107,
+      "planned_duration_s": 0,
+      "applied_duration_s": 0,
+      "duration_drift_s": 0
+    }
+  ]
+}

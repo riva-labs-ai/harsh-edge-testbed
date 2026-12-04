@@ -1,0 +1,62 @@
+$SCRATCH/readme-base2.sh: line 8: deploy: command not found
++ harshedge baseline --context kind-harshedge --profile examples/model-update/demo-profile.yaml --duration 7m --node-names harshedge-worker,harshedge-worker2,harshedge-worker3 --selector app=model-update --run-id base-2 --reference-cmd 'kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/expected.py --nodes harshedge-worker,harshedge-worker2,harshedge-worker3 --items 1080'
+preflight: ok    kubectl found
+preflight: ok    namespace harshedge-site is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-site is annotated for Chaos Mesh
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+preflight: ok    3 workload pods in harshedge-site: one per node, pinned, CPU limit and request declared
+preflight: ok    2 far-side pods in harshedge-far, none on a site node
+preflight: ok    collector collector:8080 reachable
+preflight: ok    the collector holds no records of an earlier run base-2 (0 from the pods now running)
+     0.0s  run base-2 started, 420s planned, 30 events
+    83.2s  skipped model_published on harshedge-worker planned at 82.911s: publish failed: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 1 --size 3000000 --seed 21: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v1.bin is already published"
+}
+command terminated with exit code 1
+    83.2s  skipped model_published on harshedge-worker2 planned at 82.911s: publish failed: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 1 --size 3000000 --seed 21: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v1.bin is already published"
+}
+command terminated with exit code 1
+    83.2s  skipped model_published on harshedge-worker3 planned at 82.911s: publish failed: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 1 --size 3000000 --seed 21: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v1.bin is already published"
+}
+command terminated with exit code 1
+    83.2s  PROBLEM model version 1 could not be published: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 1 --size 3000000 --seed 21: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v1.bin is already published"
+}
+command terminated with exit code 1
+   283.2s  skipped model_published on harshedge-worker planned at 282.911s: publish failed: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 2 --size 3000000 --seed 22: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v2.bin is already published"
+}
+command terminated with exit code 1
+   283.2s  skipped model_published on harshedge-worker2 planned at 282.911s: publish failed: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 2 --size 3000000 --seed 22: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v2.bin is already published"
+}
+command terminated with exit code 1
+   283.2s  skipped model_published on harshedge-worker3 planned at 282.911s: publish failed: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 2 --size 3000000 --seed 22: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v2.bin is already published"
+}
+command terminated with exit code 1
+   283.2s  PROBLEM model version 2 could not be published: kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/publish.py --version 2 --size 3000000 --seed 22: exit status 1: publish failed: HTTP 409 {
+ "error": "model-v2.bin is already published"
+}
+command terminated with exit code 1
+cleanup done: chaos objects deleted, nodes started, CPU limits restored
+   420.2s  waiting 30s for the workload to deliver what it kept back
+0 records of run base-2 fetched
+error: no baseline was written: the collector holds no records of run "base-2" that were produced during the run: does the run field of the workload's records match -run-id?
++ echo 'baseline exit=1'
+baseline exit=1
++ D=.harshedge/runs/naive-1
+++ dirname $SCRATCH/readme-base2.sh
++ harshedge score --records .harshedge/runs/naive-1/records.jsonl --baseline .harshedge/runs/base-2/baseline.jsonl --timeline .harshedge/runs/naive-1/timeline.json --applied .harshedge/runs/naive-1/applied.json --out $SCRATCH/naive-1-vs-base-2
+++ dirname $SCRATCH/readme-base2.sh
+error: open .harshedge/runs/base-2/baseline.jsonl: no such file or directory
++ echo 'score exit=1'
+score exit=1
+++ dirname $SCRATCH/readme-base2.sh
++ sed -n 1,20p $SCRATCH/score2.txt
++ echo done
+done
+finished

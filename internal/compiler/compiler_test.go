@@ -46,8 +46,12 @@ func TestSeedChangesTimeline(t *testing.T) {
 	}
 }
 
+// The at-risk fault is a fleet-wide guarantee and is tested on its own, so it
+// is switched off here.
 func TestAddingNodeKeepsExistingNodes(t *testing.T) {
 	p := load(t, "drone-fleet")
+	p.Model.UpdateAtRisk = false
+	p.Model.UpdatesPerDay = 24
 	pick := func(tl *Timeline) []Event {
 		var out []Event
 		for _, e := range tl.Events {
@@ -84,8 +88,8 @@ func TestEventsInBoundsAndSorted(t *testing.T) {
 			if e.T < 0 || e.End() > tl.RunDurationS+0.002 || e.Dur < 0 {
 				t.Fatalf("%s: event out of bounds: %+v", name, e)
 			}
-			if e.Kind != BitFlip && e.Dur == 0 {
-				t.Fatalf("%s: zero-length %s", name, e.Kind)
+			if IsInstant(e.Kind) != (e.Dur == 0) {
+				t.Fatalf("%s: %s with duration %v", name, e.Kind, e.Dur)
 			}
 		}
 	}
@@ -118,7 +122,7 @@ func TestLongRunStatistics(t *testing.T) {
 		switch e.Kind {
 		case LinkDown:
 			down += e.Dur
-		case BitFlip:
+		case BitFlip, ModelFileFlip:
 			flips++
 		}
 	}

@@ -1,0 +1,53 @@
+{
+ "profile": "remote-site",
+ "seed": 42,
+ "time_scale": 1,
+ "env_duration_s": 21600,
+ "run_duration_s": 21600,
+ "nodes": [
+  "node-1",
+  "node-2",
+  "node-3"
+ ],
+ "normal_budget_pct": 100,
+ "link_up": {
+  "delay_ms": 600,
+  "jitter_ms": 80,
+  "loss_pct": 1,
+  "bandwidth_kbps": 2000
+ },
+ "heat": {
+  "ambient_c": 45,
+  "rise_c_per_s": 0.03,
+  "cool_per_s": 0.0006,
+  "throttle_at_c": 85,
+  "resume_at_c": 78,
+  "throttle_cap_pct": 40
+ },
+ "events": [
+  {
+   "t_s": 2879.233,
+   "duration_s": 9423.994,
+   "node": "node-3",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 5041.503,
+   "duration_s": 600,
+   "node": "node-2",
+   "kind": "power_cut"
+  },
+  {
+   "t_s": 9637.285,
+   "duration_s": 4721.479,
+   "node": "node-1",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 17382.431,
+   "duration_s": 4217.569,
+   "node": "node-1",
+   "kind": "link_down"
+  }
+ ]
+}

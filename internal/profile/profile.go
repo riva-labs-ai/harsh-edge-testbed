@@ -24,6 +24,9 @@ type Profile struct {
 	Power       Power      `json:"power"`
 	Heat        Heat       `json:"heat"`
 	Corruption  Corruption `json:"corruption"`
+	// Model is optional. A nil Model means the profile says nothing about a
+	// model artifact and the compiler emits no model events.
+	Model *Model `json:"model,omitempty"`
 }
 
 // Link describes connectivity. Mode "windows" gives one contact window per
@@ -51,6 +54,17 @@ type LinkQuality struct {
 	JitterMs      float64 `json:"jitter_ms"`
 	LossPct       float64 `json:"loss_pct"`
 	BandwidthKbps float64 `json:"bandwidth_kbps"`
+	// EffectiveKbps is optional: the throughput a real TCP download is
+	// expected to reach over the shaped link. bandwidth_kbps is only the
+	// shaper's rate limit; with delay and loss a single TCP stream gets less.
+	// Measured on the kind cluster for a 2000 kbit/s link with 600 ms delay,
+	// 80 ms jitter and 1% loss: 530 to 750 kbit/s (cubic, pod MTU 1500),
+	// about a third of the rate limit; without the loss, 1727 kbit/s. When
+	// set it is used in place of bandwidth_kbps to compute the model download
+	// time, and it shapes nothing. Measure it on the shaped link rather than
+	// guess, and measure at pod MTU 1500: with the 65535-byte MTU of a kind
+	// pod network a lost packet costs far fewer bytes and loss barely shows.
+	EffectiveKbps float64 `json:"effective_kbps,omitempty"`
 }
 
 // Power describes the compute budget. A cycle lowers the budget for part of
@@ -82,6 +96,54 @@ type Corruption struct {
 	BitFlipsPerNodeHour float64 `json:"bit_flips_per_node_hour,omitempty"`
 	RebootsPerNodeHour  float64 `json:"reboots_per_node_hour,omitempty"`
 	RebootDownS         float64 `json:"reboot_down_s,omitempty"`
+	// ModelFileSharePct is the share of bit flips, 0 to 100, aimed at the
+	// model file instead of other stored data. It does not change how many
+	// flips there are or when they happen.
+	ModelFileSharePct float64 `json:"model_file_share_pct,omitempty"`
+}
+
+// Model endpoints.
+const (
+	EndpointLocal  = "local"  // the model runs on the node
+	EndpointRemote = "remote" // the model is served over the link
+)
+
+// Model describes the model artifact a node serves and how it is updated.
+type Model struct {
+	// SizeMB is the artifact size. With the link rate it gives the download time.
+	SizeMB float64 `json:"size_mb"`
+	// UpdatesPerDay is how often a new version is published, per day of
+	// environment time. 0 means the model is never updated.
+	UpdatesPerDay float64 `json:"updates_per_day"`
+	// UpdateAtRisk asks the compiler to make sure at least one download per
+	// run is hit by a power cut or a link drop.
+	UpdateAtRisk bool `json:"update_at_risk"`
+	// Endpoint is "local" (the default) or "remote".
+	Endpoint string `json:"endpoint"`
+	// AcceleratorCapFollowsCPU makes throttling and the power budget cap the
+	// accelerator too, where a node has one.
+	AcceleratorCapFollowsCPU bool `json:"accelerator_cap_follows_cpu"`
+}
+
+// DownloadKbps is the rate used to compute download times: effective_kbps
+// when it is set, bandwidth_kbps otherwise.
+func (q LinkQuality) DownloadKbps() float64 {
+	if q.EffectiveKbps > 0 {
+		return q.EffectiveKbps
+	}
+	return q.BandwidthKbps
+}
+
+// ModelDownloadS is the time one model download needs with the link up the
+// whole time: size_mb * 8000 / DownloadKbps. It is in real seconds and is not
+// divided by time_scale, because a real download cannot be compressed. It is
+// 0 when the profile has no model or no link rate.
+func (p *Profile) ModelDownloadS() float64 {
+	rate := p.Link.Up.DownloadKbps()
+	if p.Model == nil || rate <= 0 {
+		return 0
+	}
+	return p.Model.SizeMB * 8000 / rate
 }
 
 // Parse reads a profile from YAML, applies defaults and validates it.
@@ -109,6 +171,9 @@ func Parse(data []byte) (*Profile, error) {
 	}
 	if p.Link.Mode == "" {
 		p.Link.Mode = "none"
+	}
+	if p.Model != nil && p.Model.Endpoint == "" {
+		p.Model.Endpoint = EndpointLocal
 	}
 	if err := p.Validate(); err != nil {
 		return nil, err
@@ -148,6 +213,16 @@ func (p *Profile) Validate() error {
 	if p.Link.FleetOutagesPerHour < 0 || (p.Link.FleetOutagesPerHour > 0 && p.Link.FleetOutageS <= 0) {
 		bad("link: fleet outages need fleet_outage_s above 0")
 	}
+	up := p.Link.Up
+	if up.DelayMs < 0 || up.JitterMs < 0 || up.BandwidthKbps < 0 {
+		bad("link: up.delay_ms, up.jitter_ms and up.bandwidth_kbps must be at least 0")
+	}
+	if up.LossPct < 0 || up.LossPct > 100 {
+		bad("link: up.loss_pct must be between 0 and 100")
+	}
+	if up.EffectiveKbps < 0 || (up.BandwidthKbps > 0 && up.EffectiveKbps > up.BandwidthKbps) {
+		bad("link: up.effective_kbps must be at least 0 and no higher than up.bandwidth_kbps")
+	}
 	pw := p.Power
 	if pw.NormalBudgetPct <= 0 || pw.NormalBudgetPct > 100 {
 		bad("power: normal_budget_pct must be in (0, 100]")
@@ -179,6 +254,29 @@ func (p *Profile) Validate() error {
 	c := p.Corruption
 	if c.BitFlipsPerNodeHour < 0 || c.RebootsPerNodeHour < 0 || (c.RebootsPerNodeHour > 0 && c.RebootDownS <= 0) {
 		bad("corruption: rates must be at least 0 and reboots need reboot_down_s above 0")
+	}
+	if c.ModelFileSharePct < 0 || c.ModelFileSharePct > 100 {
+		bad("corruption: model_file_share_pct must be between 0 and 100")
+	}
+	if c.ModelFileSharePct > 0 && p.Model == nil {
+		bad("corruption: model_file_share_pct above 0 needs a model section: without one there is no model file to aim a bit flip at")
+	}
+	if m := p.Model; m != nil {
+		if m.SizeMB <= 0 {
+			bad("model: size_mb must be above 0")
+		}
+		if m.UpdatesPerDay < 0 {
+			bad("model: updates_per_day must be at least 0")
+		}
+		if m.UpdatesPerDay > 0 && up.DownloadKbps() <= 0 {
+			bad("model: updates need link up.bandwidth_kbps or up.effective_kbps above 0 to compute the download time")
+		}
+		if m.UpdateAtRisk && m.UpdatesPerDay <= 0 {
+			bad("model: update_at_risk needs updates_per_day above 0")
+		}
+		if m.Endpoint != EndpointLocal && m.Endpoint != EndpointRemote {
+			bad("model: unknown endpoint %q (use local or remote)", m.Endpoint)
+		}
 	}
 	if len(errs) > 0 {
 		return fmt.Errorf("invalid profile %q: %s", p.Name, strings.Join(errs, "; "))

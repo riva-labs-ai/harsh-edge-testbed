@@ -1,0 +1,94 @@
+deployed naive as base-2
++ harshedge baseline --context kind-harshedge --profile examples/model-update/demo-profile.yaml --duration 7m --node-names harshedge-worker,harshedge-worker2,harshedge-worker3 --selector app=model-update --run-id base-2 --reference-cmd 'kubectl --context kind-harshedge -n harshedge-far exec deploy/modelserver -c modelserver -- python /app/expected.py --nodes harshedge-worker,harshedge-worker2,harshedge-worker3 --items 1080'
+preflight: ok    kubectl found
+preflight: ok    namespace harshedge-site is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-site is annotated for Chaos Mesh
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+preflight: ok    3 workload pods in harshedge-site: one per node, pinned, CPU limit and request declared
+preflight: ok    2 far-side pods in harshedge-far, none on a site node
+preflight: ok    collector collector:8080 reachable
+preflight: ok    the collector holds no records of an earlier run base-2 (12 from the pods now running)
+     0.0s  run base-2 started, 420s planned, 30 events
+    83.3s  model_published v1
+   283.3s  model_published v2
+cleanup done: chaos objects deleted, nodes started, CPU limits restored
+   420.2s  waiting 30s for the workload to deliver what it kept back
+1098 records of run base-2 fetched; 12 were produced before the run started and are kept
+3240 reference records added to the baseline
+run base-2: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (baseline, applied): 6 model_published
+
+                      BASELINE
+completed             100% (1080/1080)
+work redone           0 items, no interruptions
+recovery time         not measured
+silent errors         0 (0% of delivered)
+caught errors         0 (0 never completed)
+missing items         0
+duplicate deliveries  0
+deadline misses       0% (0/1080)
+p95 latency           12.6ms normal (1080), 0ms throttled (0)
+update outcome        9 applied, 0 rolled back, 0 left on old, 0 broken
+fleet version spread  longest split 2.001s, 2.1% non-latest (23/1080)
+coverage              0% (0/3 steps)
+
+GAP REPORT: BASELINE (RUN BASE-2, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 0%, 0 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - download: 0 link outages, 0 power cuts or reboots over 9 records
+  not covered - infer: 0 link outages, 0 power cuts or reboots over 1080 records
+  not covered - load: 0 link outages, 0 power cuts or reboots over 9 records
+No gaps found by the rule table.
+
+Not tested by this run (absence proves nothing):
+  In-memory queue: no link outage was applied
+  Delivery without de-duplication: no link outage, power cut or reboot was applied, so nothing forced a re-send
+  Model file not verified: no bit flip was applied
+  No degraded mode: no item was produced while a node was throttled or on low power
+  No checkpoint: no power cut or reboot was applied
+
+Applied against planned fault times:
+EVENT            NODE                    PLANNED T  APPLIED T    DRIFT  PLAN FOR  REAL FOR    DRIFT
+model_published  harshedge-worker           82.911     83.291   +0.380     0.000     0.000   +0.000
+model_published  harshedge-worker2          82.911     83.291   +0.380     0.000     0.000   +0.000
+model_published  harshedge-worker3          82.911     83.291   +0.380     0.000     0.000   +0.000
+model_published  harshedge-worker          282.911    283.288   +0.377     0.000     0.000   +0.000
+model_published  harshedge-worker2         282.911    283.288   +0.377     0.000     0.000   +0.000
+model_published  harshedge-worker3         282.911    283.288   +0.377     0.000     0.000   +0.000
+timed events: 6; start drift mean +0.379s, largest 0.380s; duration drift mean +0.000s, largest 0.000s
+
+report: .harshedge/runs/base-2/report.html
+baseline: .harshedge/runs/base-2/baseline.jsonl
++ echo 'baseline exit=0'
+baseline exit=0
++ D=.harshedge/runs/naive-1
+++ dirname $SCRATCH/readme-base2.sh
++ harshedge score --records .harshedge/runs/naive-1/records.jsonl --baseline .harshedge/runs/base-2/baseline.jsonl --timeline .harshedge/runs/naive-1/timeline.json --applied .harshedge/runs/naive-1/applied.json --out $SCRATCH/naive-1-vs-base-2
+++ dirname $SCRATCH/readme-base2.sh
++ echo 'score exit=0'
+score exit=0
+++ dirname $SCRATCH/readme-base2.sh
++ sed -n 1,20p $SCRATCH/score2.txt
+run naive-1: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (workload, applied): 6 link_down, 6 power_low, 1 power_cut, 1 reboot, 10 model_file_flip, 6 model_published
+
+                        WORKLOAD
+completed               93.6% (1011/1080)
+work redone             77 items, 38.5 per interruption (2)
+recovery time           median 7.4s, max 192.5s
+silent errors           155 (15.3% of delivered)
+caught errors           0 (0 never completed)
+missing items           69 (0 lost, 69 not reached)
+duplicate deliveries    0
+wrong answers by cause  155 model_corrupted
+deadline misses         18.8% (190/1011)
+p95 latency             11469.2ms normal (784), 23231.7ms throttled (304)
+update outcome          7 applied, 1 rolled back, 0 left on old, 1 broken
+fleet version spread    longest split 15.026s, 2.1% non-latest (23/1088)
+coverage                66.7% (2/3 steps)
+
+GAP REPORT: WORKLOAD (RUN NAIVE-1, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
++ echo done
+done
+finished

@@ -57,3 +57,16 @@ func TestRejectsUnsupported(t *testing.T) {
 		}
 	}
 }
+
+// Only the lowercase words true and false are booleans. Other spellings stay
+// strings, so a typed field that expects a boolean rejects them.
+func TestBooleans(t *testing.T) {
+	got, err := Parse([]byte("a: true\nb: false   # comment\nc: True\nd: yes\ne: \"true\"\nf: 'false'\ng: 1\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]any{"a": true, "b": false, "c": "True", "d": "yes", "e": "true", "f": "false", "g": 1.0}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %#v", got)
+	}
+}

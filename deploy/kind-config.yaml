@@ -1,0 +1,10 @@
+# One control plane (far side: collector, model server, Chaos Mesh controller;
+# never power-cut) and three workers (the simulated site nodes).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: harshedge
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker

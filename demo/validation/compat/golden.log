@@ -1,0 +1,4 @@
+=== RUN   TestProfilesWithoutModelMatchGolden
+--- PASS: TestProfilesWithoutModelMatchGolden (0.01s)
+PASS
+ok  	github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler	0.182s

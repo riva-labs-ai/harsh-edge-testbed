@@ -1,0 +1,5 @@
+namespace/harshedge-site unchanged
+namespace/harshedge-far unchanged
+deployment.apps/collector unchanged
+service/collector unchanged
+deployment "collector" successfully rolled out

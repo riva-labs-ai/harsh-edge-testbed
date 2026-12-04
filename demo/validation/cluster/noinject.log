@@ -1,0 +1,29 @@
+namespace/ve-noinject created
+pod/a created
+pod/b created
+pod/a condition met
+pod/b condition met
+--- 1. namespace WITHOUT the annotation: {"kubectl.kubernetes.io/last-applied-configuration":"{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"annotations\":{},\"name\":\"ve-noinject\"}}\n"}
+networkchaos.chaos-mesh.org/ve-partition created
+conditions: Selected=False AllInjected=False AllRecovered=False Paused=False 
+Failed            Failed to select targets: no pod is selected
+FinalizerInited   Finalizer has been inited
+Started           Experiment has started
+Updated           Successfully update desiredPhase of resource
+Updated           Successfully update finalizer of resource
+podnetworkchaos objects in the namespace:        0
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 0.089/0.164/0.255 ms
+networkchaos.chaos-mesh.org "ve-partition" deleted from ve-noinject namespace
+--- 2. control: annotate the namespace, create the same object again
+namespace/ve-noinject annotated
+networkchaos.chaos-mesh.org/ve-partition created
+conditions: Selected=True AllInjected=True AllRecovered=False Paused=False 
+ping: sendto: Operation not permitted
+command terminated with exit code 1
+PING 10.244.4.9 (10.244.4.9): 56 data bytes
+networkchaos.chaos-mesh.org "ve-partition" deleted from ve-noinject namespace
+--- 3. after deleting the object
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.093/0.256/0.430 ms
+namespace "ve-noinject" deleted

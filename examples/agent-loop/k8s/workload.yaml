@@ -1,0 +1,71 @@
+# One pod for one simulated node: the agent, its Riva, and the bridge that
+# forwards Riva's spans to the collector. Render and apply once per site node.
+# Pinned to the node, state on a hostPath, a CPU limit and a small request on
+# every container, no blanket tolerations (the deployment rules of the spec).
+#
+# Riva's database is on the hostPath (HOME), so the spans it stored survive a
+# power cut; so does the bridge's cursor.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ${NAME}-${NODE}
+  namespace: ${SITE_NS}
+  labels: {app: ${NAME}, harshedge.io/variant: ${VARIANT}}
+spec:
+  replicas: 1
+  serviceName: ${NAME}
+  selector: {matchLabels: {app: ${NAME}, harshedge.io/node: ${NODE}}}
+  template:
+    metadata:
+      labels: {app: ${NAME}, harshedge.io/node: ${NODE}, harshedge.io/role: site, harshedge.io/variant: ${VARIANT}}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: ${NODE}}
+      terminationGracePeriodSeconds: 2
+      initContainers:
+        - name: set-mtu
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["ip", "link", "set", "dev", "eth0", "mtu", "1500"]
+          securityContext: {capabilities: {add: ["NET_ADMIN"]}}
+      containers:
+        - name: agent
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/agent.py"]
+          env:
+            - {name: VARIANT, value: "${VARIANT}"}
+            - {name: RUN_ID, value: "${RUN_ID}"}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+            - {name: NODES, value: "${NODES}"}
+            - {name: TASKS_TOTAL, value: "${TASKS_TOTAL}"}
+            - {name: STEP_S, value: "${STEP_S}"}
+            - {name: ENDPOINT_URL, value: "http://endpoint.${FAR_NS}.svc:8000"}
+            - {name: RIVA_URL, value: "http://127.0.0.1:8585"}
+            - {name: STATE_DIR, value: /var/lib/harshedge/${NAME}/agent}
+          resources:
+            requests: {cpu: 20m, memory: 24Mi}
+            limits: {cpu: 500m, memory: 96Mi}
+          volumeMounts: [{name: state, mountPath: /var/lib/harshedge/${NAME}}]
+        - name: riva
+          image: ${RIVA_IMAGE}
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: HOME, value: /var/lib/harshedge/${NAME}/riva-home}
+          resources:
+            requests: {cpu: 20m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts: [{name: state, mountPath: /var/lib/harshedge/${NAME}}]
+        - name: bridge
+          image: ${COLLECTOR_IMAGE}
+          imagePullPolicy: IfNotPresent
+          args: ["riva-bridge", "-riva", "http://127.0.0.1:8585",
+                 "-collector", "http://collector.${FAR_NS}.svc:8080",
+                 "-run", "${RUN_ID}", "-state", "/var/lib/harshedge/${NAME}/bridge.cursor", "-interval", "2s"]
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {cpu: 250m, memory: 64Mi}
+          volumeMounts: [{name: state, mountPath: /var/lib/harshedge/${NAME}}]
+      volumes:
+        - name: state
+          hostPath: {path: /var/lib/harshedge/${NAME}, type: DirectoryOrCreate}

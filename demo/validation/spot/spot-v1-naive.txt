@@ -1,0 +1,45 @@
+run e2e-v1-naive: 597 observer rows in 420s (0.47 per node per second)
+
+PARTITION (link_down): site pod -> far pod ping, site-local peer ping, DNS, sampled inside the outage (0.5 s margin; the probe itself runs up to ~1 s after the row time)
+  harshedge-worker      26.4s for   4.3s: samples 1  far ok/fail 0/1  peer ok/fail 1/0  dns ok/fail 1/0  | other nodes far ok/fail 2/0
+  harshedge-worker3     62.2s for   1.1s: samples 0  far ok/fail 0/0  peer ok/fail 0/0  dns ok/fail 0/0  | other nodes far ok/fail 0/0
+  harshedge-worker3    110.4s for   6.3s: samples 0  far ok/fail 0/0  peer ok/fail 0/0  dns ok/fail 0/0  | other nodes far ok/fail 4/0
+  harshedge-worker     148.7s for  19.1s: samples 7  far ok/fail 0/7  peer ok/fail 7/0  dns ok/fail 7/0  | other nodes far ok/fail 14/0
+  harshedge-worker3    190.8s for   3.0s: samples 0  far ok/fail 0/0  peer ok/fail 0/0  dns ok/fail 0/0  | other nodes far ok/fail 0/0
+  harshedge-worker     335.9s for   9.0s: samples 3  far ok/fail 0/3  peer ok/fail 3/0  dns ok/fail 3/0  | other nodes far ok/fail 6/0
+  total inside outages: {'FAR_OK': 0, 'FAR_FAIL': 11, 'PEER_OK': 11, 'PEER_FAIL': 0, 'DNS_OK': 11, 'DNS_FAIL': 0, 'other_FAR_OK': 26, 'other_FAR_FAIL': 0}
+  outside outages (3 s margin): {'FAR_OK': 543, 'FAR_FAIL': 1, 'PEER_OK': 544, 'PEER_FAIL': 0, 'DNS_OK': 544, 'DNS_FAIL': 0}
+
+LINK QUALITY: ping RTT site pod -> far pod while the link is up; download rate from the workload's progress file
+  RTT during the run: n=557 min 0.030 median 41.249 p95 45.653 max 47.804 ms
+  harshedge-worker   download v1 from   86.4s: 65536 -> 2621440 bytes in  21.4s =   956.4 kbit/s
+  harshedge-worker   download v2 from  285.5s: 196608 -> 2818048 bytes in  21.9s =   956.0 kbit/s
+  harshedge-worker2  download v1 from   86.2s: 0 -> 2621440 bytes in  22.0s =   951.9 kbit/s
+  harshedge-worker2  download v2 from  283.2s: 0 -> 2883584 bytes in  24.2s =   951.9 kbit/s
+  harshedge-worker3  download v1 from   88.6s: 65536 -> 786432 bytes in   6.0s =   956.1 kbit/s
+  harshedge-worker3  download v2 from  285.3s: 65536 -> 2162688 bytes in  17.5s =   957.3 kbit/s
+
+POWER CUT / REBOOT: docker inspect .State.Running of the node container, pod restart count
+  reboot    harshedge-worker3 at 32.5s for 12.1s: samples inside 6, container not running in 6; other nodes running in 12/12; container running again at 46.1s; pod restarts 0 -> 1, pod answering exec again at 56.5s (11.9s after power on)
+  power_cut harshedge-worker3 at 95.0s for 25.1s: samples inside 12, container not running in 12; other nodes running in 24/24; container running again at 120.7s; pod restarts 1 -> 2, pod answering exec again at 133.1s (13.0s after power on)
+
+CPU CAP (power_low): pod spec limits.cpu and the container's cgroup cpu.max, sampled inside the interval
+  harshedge-worker      6.0s for 60.7s at 50%: spec {'250m': 26}  cgroup cpu.max {'25000 100000': 26}
+  harshedge-worker3    46.9s for 60.1s at 50%: spec {'250m': 21}  cgroup cpu.max {'no exec': 1, '25000 100000': 20}
+  harshedge-worker2   108.6s for 60.1s at 50%: spec {'250m': 24}  cgroup cpu.max {'25000 100000': 24}
+  harshedge-worker    246.0s for 60.1s at 50%: spec {'250m': 29}  cgroup cpu.max {'25000 100000': 29}
+  harshedge-worker3   287.0s for 60.1s at 50%: spec {'250m': 28}  cgroup cpu.max {'25000 100000': 28}
+  harshedge-worker2   348.6s for 60.1s at 50%: spec {'250m': 29}  cgroup cpu.max {'25000 100000': 29}
+  outside power_low (2 s margin): spec {'500m': 403}  cgroup cpu.max {'50000 100000': 393, '25000 100000': 10}
+
+MODEL FILE FLIP: sha256 (first 16 hex) of the files on the node, last sample before and first after each flip
+  harshedge-worker2    47.5s byte 648819 bit 5 of 3000000: before (46.1s) {'model.bin': '709d44d1e56163c7'} after (48.0s) {'model.bin': '8111c0c6cc8860b5'} -> changed: ['model.bin']
+  harshedge-worker3    48.7s byte 891805 bit 1 of 3000000: before (48.0s) {'model.bin': '709d44d1e56163c7'} after (56.5s) {'model.bin': '14afe4ff059b873e'} -> changed: ['model.bin']
+  harshedge-worker2    82.1s byte 611769 bit 6 of 3000000: before (80.5s) {'model.bin': '8111c0c6cc8860b5'} after (82.5s) {'model.bin': '2e9ace36332a52c5'} -> changed: ['model.bin']
+  harshedge-worker3    83.4s byte 1187409 bit 6 of 3000000: before (82.5s) {'model.bin': '14afe4ff059b873e'} after (84.5s) {'model.bin': 'f29a3476f923308b'} -> changed: ['model.bin']
+  harshedge-worker3   124.7s byte 146591 bit 2 of 786432: before (122.7s) {'model.bin': 'b2dbc473885fbe18'} after (124.7s) {'model.bin': '32af6850c553a771'} -> changed: ['model.bin']  (a download was writing the file at the time)
+  harshedge-worker3   165.8s byte 279327 bit 5 of 786432: before (163.8s) {'model.bin': '32af6850c553a771'} after (166.3s) {'model.bin': '8c7cf98309677a59'} -> changed: ['model.bin']
+  harshedge-worker3   265.7s byte 606850 bit 4 of 786432: before (265.6s) {'model.bin': '8c7cf98309677a59'} after (267.6s) {'model.bin': '1b3b428e18123d79'} -> changed: ['model.bin']
+  harshedge-worker2   312.4s byte 2363815 bit 2 of 3000000: before (311.8s) {'model.bin': '3ba902922e3e55a7'} after (313.8s) {'model.bin': 'c891f8e0eb74fad2'} -> changed: ['model.bin']
+  harshedge-worker2   318.9s byte 2395050 bit 4 of 3000000: before (317.8s) {'model.bin': 'c891f8e0eb74fad2'} after (319.8s) {'model.bin': 'e6668b29844016ff'} -> changed: ['model.bin']
+  harshedge-worker3   397.5s byte 2095810 bit 2 of 3000000: before (396.0s) {'model.bin': '3ba902922e3e55a7'} after (398.0s) {'model.bin': '450d8b4bd8b62540'} -> changed: ['model.bin']

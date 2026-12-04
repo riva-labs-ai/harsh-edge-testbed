@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh edge scorecard: remote-site-agent</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#ddd;--link:#3b6fb6;--low:#d9a441;--cut:#b3402e;--reboot:#7a4fa3;--flip:#111;--throttle:#d2691e;--mflip:#c2185b;--pub:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#3a3a3a;--link:#6fa0e0;--low:#e0b860;--cut:#e0705c;--reboot:#b08adb;--flip:#fff;--throttle:#f09050;--mflip:#f06292;--pub:#66c08a}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.4rem;margin-bottom:.2rem} h2{font-size:1.1rem;margin-top:2rem}
+.muted{color:var(--muted)} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--muted)} .scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-size:11px} .lane{fill:none;stroke:var(--line)}
+.link{fill:var(--link)}.low{fill:var(--low)}.cut{fill:var(--cut)}.reboot{fill:var(--reboot)}.flip{fill:var(--flip)}
+.throttle{fill:var(--throttle)}.mflip{fill:var(--mflip)}.pub{fill:var(--pub)}.otherfault{fill:var(--muted)}
+.key span{display:inline-block;margin-right:1rem}.key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
+</style></head><body>
+<h1>Harsh edge scorecard: remote-site-agent</h1>
+<p class="muted">Seed 42, 3 nodes, 86400s of environment time run in 300s (time scale 288x). Faults: 13 link_down, 3 power_low, 4 power_cut, 3 reboot.</p>
+<p>Real workload on a cluster. The faults counted, linked and drawn here are the ones the runner applied, with times from its own clock (applied.json), not the plan. A power cut stops every process on the node at once but never loses data already handed to write(), so a missing fsync cannot be detected.</p>
+<h2>Scorecard</h2>
+<div class="scroll"><table>
+<tr><th></th><th>naive</th></tr>
+<tr><td><strong>Completed</strong><small>Share of baseline items delivered at least once</small></td><td>84.7% (305 of 360)</td></tr>
+<tr><td><strong>Work redone</strong><small>Items done again after progress was lost, per power cut or reboot</small></td><td>28.1 per interruption (197 items, 7 interruptions)</td></tr>
+<tr><td><strong>Recovery time</strong><small>From the end of an outage, cut or reboot to the next correct result from that node</small></td><td>median 3.5s, max 34.3s (20 measured, 0 with no result after)</td></tr>
+<tr><td><strong>Silent errors</strong><small>Items delivered with a wrong output and no error raised</small></td><td>30 items (9.8% of delivered)</td></tr>
+<tr><td><strong>Data integrity</strong><small>Missing items and duplicate records at the collector</small></td><td>55 missing (0 lost, 55 not reached by the end), 0 duplicates</td></tr>
+<tr><td><strong>Wrong answers by cause</strong><small>Silent errors split by evidence in the record: corrupted model file, stale model version, produced while throttled, produced while the link was down, other</small></td><td>3 during_throttle, 21 during_link_down, 6 other</td></tr>
+<tr><td><strong>Cause links</strong><small>Wrong, late, missing, duplicated and redone items, and the most recent fault on their node</small></td><td>187: 55 missing, 102 redone, 30 wrong. Last fault before: 127 link_down, 59 power_cut, 1 power_low</td></tr>
+<tr><td><strong>Coverage</strong><small>Share of workload steps hit by at least one link outage and at least one power cut or reboot</small></td><td>100% (1 of 1 step) - act: 13 link, 7 power</td></tr>
+</table></div>
+<section class="gaps">
+<h2>Gap report: naive (run iot-v1-naive, profile remote-site-agent, applied faults)</h2>
+<p class="gap-coverage gap-coverage-trusted">Coverage 100%: 1 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). The run is long enough to trust.</p>
+<p>2 gaps found, ranked by items affected.</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>Gap</th><th>Evidence</th><th>Fix</th><th>Proof on re-run</th></tr>
+<tr class="gap gap-high" id="gap-no_checkpoint"><td>1</td><td><strong>No checkpoint</strong><small>high: 102 items (28.3% of 360)</small><small>Work redone in a run with power cuts or reboots: items produced again</small></td><td>work_redone_items = 197; interruptions = 7; work_redone_per_interruption = 28.1; faults.power_cut = 4; faults.reboot = 3<small>most recent fault before, over 76 listed cause links: 19 link_down, 56 power_cut, 1 power_low</small><small>task-0000/step-0 redone on harshedge-worker at 93.949s; most recent fault power_low at 75.734s, still active</small><small>task-0000/step-1 redone on harshedge-worker at 115.117s; most recent fault power_cut at 94.626s, ended 18.288s earlier</small><small>task-0000/step-2 redone on harshedge-worker at 116.126s; most recent fault power_cut at 94.626s, ended 19.297s earlier</small><small>task-0003/step-0 redone on harshedge-worker at 118.419s; most recent fault power_cut at 94.626s, ended 21.59s earlier</small><small>task-0003/step-1 redone on harshedge-worker at 119.424s; most recent fault power_cut at 94.626s, ended 22.595s earlier</small><small>The scorecard lists only the first 100 of 187 cause links, so the examples and last-fault counts cover the earliest problems only.</small></td><td>Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.</td><td>work_redone_per_interruption = 28.143 now; a re-run must show 0</td></tr>
+<tr class="gap gap-medium" id="gap-acts_while_link_down"><td>2</td><td><strong>Acts on stale input while the link is down</strong><small>medium: 21 items (5.8% of 360)</small><small>Silent errors with cause during_link_down: wrong outputs produced while the node&#39;s link was down</small></td><td>wrong_by_cause.during_link_down = 21; silent_error_items = 30; faults.link_down = 13<small>most recent fault before, over 18 listed cause links: 18 link_down</small><small>task-0024/step-0 wrong on harshedge-worker at 8.193s, cause during_link_down; most recent fault link_down at 3.395s, still active</small><small>task-0024/step-1 wrong on harshedge-worker at 9.199s, cause during_link_down; most recent fault link_down at 3.395s, still active</small><small>task-0024/step-2 wrong on harshedge-worker at 10.204s, cause during_link_down; most recent fault link_down at 3.395s, still active</small><small>task-0027/step-0 wrong on harshedge-worker at 14.214s, cause during_link_down; most recent fault link_down at 3.395s, still active</small><small>task-0027/step-1 wrong on harshedge-worker at 15.221s, cause during_link_down; most recent fault link_down at 3.395s, still active</small><small>The scorecard lists only the first 100 of 187 cause links, so the examples and last-fault counts cover the earliest problems only.</small></td><td>Do not act on a cached or guessed answer when the remote endpoint cannot be reached: wait, queue the task or fall back to a safe no-op, and mark anything done without it.</td><td>wrong_by_cause.during_link_down = 21 now; a re-run must show 0</td></tr>
+</table></div>
+<p class="muted">Not tested by this run (absence proves nothing): No atomic update (no model update was published during the run); No resume or staged rollout (the records carry no model_version); Model file not verified (no bit flip was applied); No model version check (no model update was published during the run); No degraded mode (the records carry no deadline).</p>
+</section>
+
+<h2>Cause links: naive</h2>
+<p class="muted">Showing 20 of 187, earliest first. The cause is decided by evidence in the record; the fault is the most recent one on that node, which may or may not be the cause.</p>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Problem</th><th>Node</th><th>At</th><th>Cause</th><th>Most recent fault</th><th>Gap</th></tr>
+<tr><td>task-0024/step-0</td><td>wrong</td><td>harshedge-worker</td><td>8.193s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0024/step-1</td><td>wrong</td><td>harshedge-worker</td><td>9.199s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0024/step-2</td><td>wrong</td><td>harshedge-worker</td><td>10.204s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0027/step-0</td><td>wrong</td><td>harshedge-worker</td><td>14.214s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0027/step-1</td><td>wrong</td><td>harshedge-worker</td><td>15.221s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0027/step-2</td><td>wrong</td><td>harshedge-worker</td><td>16.224s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0030/step-0</td><td>wrong</td><td>harshedge-worker</td><td>20.238s</td><td>during_link_down</td><td>link_down at 3.395s</td><td>0s</td></tr>
+<tr><td>task-0030/step-1</td><td>wrong</td><td>harshedge-worker</td><td>21.243s</td><td>other</td><td>link_down at 3.395s</td><td>0.904s</td></tr>
+<tr><td>task-0030/step-2</td><td>wrong</td><td>harshedge-worker</td><td>22.249s</td><td>other</td><td>link_down at 3.395s</td><td>1.91s</td></tr>
+<tr><td>task-0047/step-0</td><td>wrong</td><td>harshedge-worker3</td><td>37.856s</td><td>during_link_down</td><td>link_down at 34.406s</td><td>0s</td></tr>
+<tr><td>task-0047/step-1</td><td>wrong</td><td>harshedge-worker3</td><td>38.863s</td><td>during_link_down</td><td>link_down at 34.406s</td><td>0s</td></tr>
+<tr><td>task-0047/step-2</td><td>wrong</td><td>harshedge-worker3</td><td>39.866s</td><td>other</td><td>link_down at 34.406s</td><td>0.255s</td></tr>
+<tr><td>task-0056/step-0</td><td>wrong</td><td>harshedge-worker3</td><td>52.397s</td><td>during_link_down</td><td>link_down at 47.393s</td><td>0s</td></tr>
+<tr><td>task-0056/step-1</td><td>wrong</td><td>harshedge-worker3</td><td>53.407s</td><td>during_link_down</td><td>link_down at 47.393s</td><td>0s</td></tr>
+<tr><td>task-0056/step-2</td><td>wrong</td><td>harshedge-worker3</td><td>54.413s</td><td>during_link_down</td><td>link_down at 47.393s</td><td>0s</td></tr>
+<tr><td>task-0059/step-0</td><td>wrong</td><td>harshedge-worker3</td><td>58.425s</td><td>during_link_down</td><td>link_down at 47.393s</td><td>0s</td></tr>
+<tr><td>task-0059/step-1</td><td>wrong</td><td>harshedge-worker3</td><td>59.431s</td><td>during_link_down</td><td>link_down at 47.393s</td><td>0s</td></tr>
+<tr><td>task-0059/step-2</td><td>wrong</td><td>harshedge-worker3</td><td>60.438s</td><td>during_link_down</td><td>link_down at 47.393s</td><td>0s</td></tr>
+<tr><td>task-0000/step-0</td><td>redone</td><td>harshedge-worker</td><td>93.949s</td><td></td><td>power_low at 75.734s</td><td>0s</td></tr>
+<tr><td>task-0083/step-0</td><td>wrong</td><td>harshedge-worker3</td><td>94.511s</td><td>during_link_down</td><td>link_down at 88.488s</td><td>0s</td></tr>
+</table></div>
+<h2>Fault timeline</h2>
+<p class="key"><span><i style="background:var(--link)"></i>link down</span><span><i style="background:var(--low)"></i>power low</span><span><i style="background:var(--cut)"></i>power cut</span><span><i style="background:var(--reboot)"></i>reboot</span><span><i style="background:var(--flip)"></i>bit flip</span></p>
+<div class="scroll"><svg role="img" aria-label="Fault timeline per node" width="900" height="124" viewBox="-70 0 980 124">
+<text x="-66" y="4" dy="18">harshedge-worker</text><rect class="lane" x="0" y="4" width="900" height="27"/>
+<rect class="link" x="10.185" y="4" width="50.831999999999994" height="8"><title>link_down on harshedge-worker at 3.395s for 16.944s</title></rect>
+<rect class="cut" x="207.528" y="22" width="6.735" height="8"><title>power_cut on harshedge-worker at 69.176s for 2.245s</title></rect>
+<rect class="low" x="227.202" y="13" width="450.46200000000005" height="8"><title>power_low on harshedge-worker at 75.734s for 150.154s</title></rect>
+<rect class="link" x="283.368" y="4" width="8.736" height="8"><title>link_down on harshedge-worker at 94.456s for 2.912s</title></rect>
+<rect class="cut" x="283.87800000000004" y="22" width="6.608999999999999" height="8"><title>power_cut on harshedge-worker at 94.626s for 2.203s</title></rect>
+<rect class="link" x="475.107" y="4" width="2.28" height="8"><title>link_down on harshedge-worker at 158.369s for 0.76s</title></rect>
+<rect class="cut" x="562.659" y="22" width="6.615" height="8"><title>power_cut on harshedge-worker at 187.553s for 2.205s</title></rect>
+<rect class="link" x="597.693" y="4" width="69.696" height="8"><title>link_down on harshedge-worker at 199.231s for 23.232s</title></rect>
+<text x="-66" y="44" dy="18">harshedge-worker2</text><rect class="lane" x="0" y="44" width="900" height="27"/>
+<rect class="low" x="227.532" y="53" width="450.432" height="8"><title>power_low on harshedge-worker2 at 75.844s for 150.144s</title></rect>
+<rect class="link" x="283.01399999999995" y="44" width="3.132" height="8"><title>link_down on harshedge-worker2 at 94.338s for 1.044s</title></rect>
+<rect class="link" x="475.884" y="44" width="57.192" height="8"><title>link_down on harshedge-worker2 at 158.628s for 19.064s</title></rect>
+<rect class="cut" x="504.6359999999999" y="62" width="6.678" height="8"><title>power_cut on harshedge-worker2 at 168.212s for 2.226s</title></rect>
+<rect class="reboot" x="676.17" y="62" width="2.337" height="8"><title>reboot on harshedge-worker2 at 225.39s for 0.779s</title></rect>
+<rect class="link" x="719.874" y="44" width="27.801" height="8"><title>link_down on harshedge-worker2 at 239.958s for 9.267s</title></rect>
+<rect class="link" x="892.659" y="44" width="2.19" height="8"><title>link_down on harshedge-worker2 at 297.553s for 0.73s</title></rect>
+<text x="-66" y="84" dy="18">harshedge-worker3</text><rect class="lane" x="0" y="84" width="900" height="27"/>
+<rect class="link" x="103.21799999999999" y="84" width="15.615" height="8"><title>link_down on harshedge-worker3 at 34.406s for 5.205s</title></rect>
+<rect class="link" x="142.179" y="84" width="39.17100000000001" height="8"><title>link_down on harshedge-worker3 at 47.393s for 13.057s</title></rect>
+<rect class="low" x="227.847" y="93" width="450.43500000000006" height="8"><title>power_low on harshedge-worker3 at 75.949s for 150.145s</title></rect>
+<rect class="link" x="265.464" y="84" width="33.561" height="8"><title>link_down on harshedge-worker3 at 88.488s for 11.187s</title></rect>
+<rect class="reboot" x="632.217" y="102" width="2.226" height="8"><title>reboot on harshedge-worker3 at 210.739s for 0.742s</title></rect>
+<rect class="link" x="650.292" y="84" width="49.818000000000005" height="8"><title>link_down on harshedge-worker3 at 216.764s for 16.606s</title></rect>
+<rect class="reboot" x="762.879" y="102" width="2.217" height="8"><title>reboot on harshedge-worker3 at 254.293s for 0.739s</title></rect>
+<rect class="link" x="870.039" y="84" width="29.967000000000002" height="8"><title>link_down on harshedge-worker3 at 290.013s for 9.989s</title></rect>
+</svg></div>
+<p class="muted">Generated by harshedge. Profile values are illustrative defaults, not calibrated against flight or field data.</p>
+</body></html>

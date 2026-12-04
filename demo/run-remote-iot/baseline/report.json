@@ -1,0 +1,121 @@
+{
+  "id": "iot-v1-baseline",
+  "kind": "cluster",
+  "scorecards": [
+    {
+      "run_id": "iot-v1-baseline",
+      "profile": "remote-site-agent",
+      "workload": "baseline",
+      "baseline_items": 360,
+      "records_received": 360,
+      "items_delivered": 360,
+      "completed_pct": 100,
+      "interruptions": 0,
+      "work_redone_items": 0,
+      "work_redone_per_interruption": 0,
+      "recovery_median_s": 0,
+      "recovery_max_s": 0,
+      "recoveries_measured": 0,
+      "faults_with_no_result_after": 0,
+      "silent_error_items": 0,
+      "silent_error_pct_of_delivered": 0,
+      "caught_error_items": 0,
+      "failed_items": 0,
+      "degraded_items": 0,
+      "unverified_items": 0,
+      "missing_items": 0,
+      "missing_lost_items": 0,
+      "missing_not_reached_items": 0,
+      "duplicate_records": 0,
+      "unknown_items": 0,
+      "faults": {},
+      "fault_source": "applied",
+      "coverage": {
+        "phases": [
+          {
+            "phase": "act",
+            "records": 360,
+            "link_down_hits": 0,
+            "power_cut_or_reboot_hits": 0,
+            "covered": false
+          }
+        ],
+        "phases_covered": 0,
+        "covered_pct": 0
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "run_id": "iot-v1-baseline",
+      "profile": "remote-site-agent",
+      "workload": "baseline",
+      "fault_source": "applied",
+      "coverage": {
+        "verdict": "too_short",
+        "covered_pct": 0,
+        "threshold_pct": 100,
+        "phases": 1,
+        "phases_covered": 0,
+        "uncovered": [
+          {
+            "phase": "act",
+            "records": 360,
+            "link_down_hits": 0,
+            "power_cut_or_reboot_hits": 0,
+            "covered": false
+          }
+        ],
+        "message": "Run too short to trust: coverage 0%, 0 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale."
+      },
+      "findings": [],
+      "untested": [
+        {
+          "id": "no_atomic_update",
+          "gap": "No atomic update",
+          "reason": "no model update was published during the run"
+        },
+        {
+          "id": "fleet_version_spread",
+          "gap": "No resume or staged rollout",
+          "reason": "the records carry no model_version"
+        },
+        {
+          "id": "in_memory_queue",
+          "gap": "In-memory queue",
+          "reason": "no link outage was applied"
+        },
+        {
+          "id": "no_deduplication",
+          "gap": "Delivery without de-duplication",
+          "reason": "no link outage, power cut or reboot was applied, so nothing forced a re-send"
+        },
+        {
+          "id": "model_not_verified",
+          "gap": "Model file not verified",
+          "reason": "no bit flip was applied"
+        },
+        {
+          "id": "no_version_check",
+          "gap": "No model version check",
+          "reason": "no model update was published during the run"
+        },
+        {
+          "id": "no_degraded_mode",
+          "gap": "No degraded mode",
+          "reason": "the records carry no deadline"
+        },
+        {
+          "id": "acts_while_link_down",
+          "gap": "Acts on stale input while the link is down",
+          "reason": "no link outage was applied"
+        },
+        {
+          "id": "no_checkpoint",
+          "gap": "No checkpoint",
+          "reason": "no power cut or reboot was applied"
+        }
+      ]
+    }
+  ]
+}

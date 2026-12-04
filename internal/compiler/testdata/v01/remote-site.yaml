@@ -1,0 +1,33 @@
+# Illustrative defaults, not calibrated against field data.
+name: remote-site
+description: IoT gateway at a remote industrial site. Long backhaul outages, brownouts, a hot enclosure.
+time_scale: 1
+seed: 42
+link:
+  mode: random
+  mean_up_s: 14400
+  mean_down_s: 3600
+  up:
+    delay_ms: 600         # satellite backhaul
+    jitter_ms: 80
+    loss_pct: 1
+    bandwidth_kbps: 2000
+power:
+  normal_budget_pct: 100
+  cycle_period_s: 86400   # solar day
+  cycle_low_s: 43200
+  low_budget_pct: 60
+  phase_spread: 0
+  cuts_per_node_hour: 0.1 # brownouts
+  cut_down_s: 600
+heat:
+  ambient_c: 45
+  rise_c_per_s: 0.03
+  cool_per_s: 0.0006
+  throttle_at_c: 85
+  resume_at_c: 78
+  throttle_cap_pct: 40
+corruption:
+  bit_flips_per_node_hour: 0.01
+  reboots_per_node_hour: 0.02
+  reboot_down_s: 180

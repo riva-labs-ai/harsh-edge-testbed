@@ -1,0 +1,45 @@
+CLUSTER=harshedge deploy/cluster-up.sh
+Creating cluster "harshedge" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 10s 💚
+Set kubectl context to "kind-harshedge"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-harshedge
+
+Have a nice day! 👋
+node/harshedge-control-plane condition met
+node/harshedge-worker condition met
+node/harshedge-worker2 condition met
+node/harshedge-worker3 condition met
+Release "chaos-mesh" does not exist. Installing it now.
+NAME: chaos-mesh
+LAST DEPLOYED: Thu Dec  3 02:25:09 2026
+NAMESPACE: chaos-mesh
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+1. Make sure chaos-mesh components are running
+   kubectl get pods --namespace chaos-mesh -l app.kubernetes.io/instance=chaos-mesh
+deployment "chaos-controller-manager" successfully rolled out
+daemon set "chaos-daemon" successfully rolled out
+cluster harshedge is up (context kind-harshedge), Chaos Mesh 2.8.9 installed, netem available
+make cluster-up  5.97s user 3.13s system 14% cpu 1:02.78 total
+cluster-up exit 0

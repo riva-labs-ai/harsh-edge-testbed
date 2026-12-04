@@ -1,0 +1,32 @@
+# Illustrative defaults, not calibrated against flight data.
+name: orbit-leo
+description: Low Earth orbit compute node. Short ground passes, eclipse power cuts, heat build-up, bit flips.
+time_scale: 1
+seed: 42
+link:
+  mode: windows
+  period_s: 5700        # one orbit, about 95 minutes
+  window_s: 480         # one ground pass per orbit
+  jitter_s: 120
+  up:
+    delay_ms: 40
+    jitter_ms: 10
+    loss_pct: 0.5
+    bandwidth_kbps: 20000
+power:
+  normal_budget_pct: 100
+  cycle_period_s: 5700
+  cycle_low_s: 2100     # eclipse
+  low_budget_pct: 30
+  phase_spread: 0.1     # nodes share nearly the same orbit phase
+heat:
+  ambient_c: 35
+  rise_c_per_s: 0.05    # at 100% CPU
+  cool_per_s: 0.0008    # fraction of the gap to ambient shed per second
+  throttle_at_c: 85
+  resume_at_c: 75
+  throttle_cap_pct: 50
+corruption:
+  bit_flips_per_node_hour: 0.5
+  reboots_per_node_hour: 0.05
+  reboot_down_s: 120

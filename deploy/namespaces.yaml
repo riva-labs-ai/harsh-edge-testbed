@@ -1,0 +1,22 @@
+# The two namespaces of a run.
+#
+#   site  the workload pods, one per simulated node
+#   far   everything on the other end of the link: collector, model server
+#
+# Both need the label harshedge.io/allow=true ("harshedge run" refuses any
+# namespace without it) and the Chaos Mesh opt-in annotation (the cluster is
+# installed with enableFilterNamespace, so chaos applies only where a
+# namespace asks for it).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: harshedge-site
+  labels: {harshedge.io/allow: "true"}
+  annotations: {chaos-mesh.org/inject: enabled}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: harshedge-far
+  labels: {harshedge.io/allow: "true"}
+  annotations: {chaos-mesh.org/inject: enabled}

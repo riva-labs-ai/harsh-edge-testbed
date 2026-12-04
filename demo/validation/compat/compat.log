@@ -1,0 +1,16 @@
+== harshedge-old
+one record, all 0.1 fields: 202
+two records, one per line, the first without node and ts: 202
+a JSON array (never part of the contract): 400
+stored:
+{"run":"old","item":"item-1","output_hash":"abc","node":"n1","ts":"2026-01-01T00:00:00Z","received_at":"2026-12-03T13:16:47.035143Z"}
+{"run":"old","item":"item-2","output_hash":"abc","ts":"2026-12-03T13:16:47.043501Z","received_at":"2026-12-03T13:16:47.043501Z"}
+{"run":"old","item":"item-3","output_hash":"def","node":"n1","ts":"2026-01-01T00:00:00Z","received_at":"2026-12-03T13:16:47.043522Z"}
+== harshedge-cur
+one record, all 0.1 fields: 202
+two records, one per line, the first without node and ts: 202
+a JSON array (never part of the contract): 400
+stored:
+{"run":"old","item":"item-1","output_hash":"abc","node":"n1","ts":"2026-01-01T00:00:00Z","received_at":"2026-12-03T13:16:48.078129Z"}
+{"run":"old","item":"item-2","output_hash":"abc","ts":"2026-12-03T13:16:48.088801Z","received_at":"2026-12-03T13:16:48.088801Z","ts_missing":true}
+{"run":"old","item":"item-3","output_hash":"def","node":"n1","ts":"2026-01-01T00:00:00Z","received_at":"2026-12-03T13:16:48.088824Z"}

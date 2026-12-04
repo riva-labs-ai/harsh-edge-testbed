@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh edge scorecard: remote-site</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#ddd;--link:#3b6fb6;--low:#d9a441;--cut:#b3402e;--reboot:#7a4fa3;--flip:#111;--throttle:#d2691e;--mflip:#c2185b;--pub:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#3a3a3a;--link:#6fa0e0;--low:#e0b860;--cut:#e0705c;--reboot:#b08adb;--flip:#fff;--throttle:#f09050;--mflip:#f06292;--pub:#66c08a}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.4rem;margin-bottom:.2rem} h2{font-size:1.1rem;margin-top:2rem}
+.muted{color:var(--muted)} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--muted)} .scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-size:11px} .lane{fill:none;stroke:var(--line)}
+.link{fill:var(--link)}.low{fill:var(--low)}.cut{fill:var(--cut)}.reboot{fill:var(--reboot)}.flip{fill:var(--flip)}
+.throttle{fill:var(--throttle)}.mflip{fill:var(--mflip)}.pub{fill:var(--pub)}.otherfault{fill:var(--muted)}
+.key span{display:inline-block;margin-right:1rem}.key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
+</style></head><body>
+<h1>Harsh edge scorecard: remote-site</h1>
+<p class="muted">Seed 42, 3 nodes, 259200s of environment time run in 259200s (time scale 1x). Faults: 36 link_down, 9 power_low, 15 power_cut, 4 reboot, 1 bit_flip, 9 model_published.</p>
+<p>Synthetic workload, simulated without a cluster. The naive variant keeps its position and unsent results in memory and never checks its model file. The resilient variant checkpoints after every item, keeps unsent results on disk and verifies the model checksum before each item.</p>
+<h2>Scorecard</h2>
+<div class="scroll"><table>
+<tr><th></th><th>naive</th><th>resilient</th></tr>
+<tr><td><strong>Completed</strong><small>Share of baseline items delivered at least once</small></td><td>39.5% (92149 of 233280)</td><td>100% (233280 of 233280)</td></tr>
+<tr><td><strong>Work redone</strong><small>Items done again after progress was lost, per power cut or reboot</small></td><td>8629.2 per interruption (163954 items, 19 interruptions)</td><td>0 per interruption (0 items, 19 interruptions)</td></tr>
+<tr><td><strong>Recovery time</strong><small>From the end of an outage, cut or reboot to the next correct result from that node</small></td><td>median 1.8s, max 2689.2s (55 measured, 0 with no result after)</td><td>median 1.8s, max 2689.2s (55 measured, 0 with no result after)</td></tr>
+<tr><td><strong>Silent errors</strong><small>Items delivered with a wrong output and no error raised</small></td><td>0 items (0% of delivered)</td><td>0 items (0% of delivered)</td></tr>
+<tr><td><strong>Data integrity</strong><small>Missing items and duplicate records at the collector</small></td><td>141131 missing (0 lost, 141131 not reached by the end), 0 duplicates</td><td>0 missing, 0 duplicates</td></tr>
+<tr><td><strong>Deadline misses</strong><small>Share of items with latency above their deadline, and p95 latency while throttled or on low power against the rest</small></td><td>no deadlines set; p95 6000ms throttled, 3000ms otherwise</td><td>no deadlines set; p95 6000ms throttled, 3000ms otherwise</td></tr>
+<tr><td><strong>Fleet version spread</strong><small>Longest time two nodes reported different model versions, and share of outputs from a version that was not the latest</small></td><td>longest split 0s; 0% non-latest (0 of 256103); versions v1</td><td>longest split 0s; 0% non-latest (0 of 233280); versions v1</td></tr>
+<tr><td><strong>Cause links</strong><small>Wrong, late, missing, duplicated and redone items, and the most recent fault on their node</small></td><td>198585: 141131 missing, 57454 redone. Last fault before: 372 bit_flip, 12436 link_down, 1921 power_cut, 4815 power_low, 4374 reboot, 174667 throttle</td><td>none</td></tr>
+<tr><td><strong>Coverage</strong><small>Share of workload steps hit by at least one link outage and at least one power cut or reboot</small></td><td>100% (1 of 1 step) - infer: 36 link, 19 power</td><td>100% (1 of 1 step) - infer: 36 link, 19 power</td></tr>
+</table></div>
+<section class="gaps">
+<h2>Gap report: naive (run 20261204-104914-remote-site, profile remote-site, applied faults)</h2>
+<p class="gap-coverage gap-coverage-trusted">Coverage 100%: 1 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). The run is long enough to trust.</p>
+<p>1 gap found, ranked by items affected.</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>Gap</th><th>Evidence</th><th>Fix</th><th>Proof on re-run</th></tr>
+<tr class="gap gap-high" id="gap-no_checkpoint"><td>1</td><td><strong>No checkpoint</strong><small>high: 57454 items (24.6% of 233280)</small><small>Work redone in a run with power cuts or reboots: items produced again</small></td><td>work_redone_items = 163954; interruptions = 19; work_redone_per_interruption = 8629.2; faults.power_cut = 15; faults.reboot = 4<small>most recent fault before, over 100 listed cause links: 100 power_cut</small><small>item-00001 redone on node-2 at 5644s; most recent fault power_cut at 5041.503s, ended 2.497s earlier</small><small>item-00004 redone on node-2 at 5646s; most recent fault power_cut at 5041.503s, ended 4.497s earlier</small><small>item-00007 redone on node-2 at 5648s; most recent fault power_cut at 5041.503s, ended 6.497s earlier</small><small>item-00010 redone on node-2 at 5650s; most recent fault power_cut at 5041.503s, ended 8.497s earlier</small><small>item-00013 redone on node-2 at 5652s; most recent fault power_cut at 5041.503s, ended 10.497s earlier</small><small>The scorecard lists only the first 100 of 198585 cause links, so the examples and last-fault counts cover the earliest problems only.</small></td><td>Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.</td><td>work_redone_per_interruption = 8629.158 now; a re-run must show 0</td></tr>
+</table></div>
+<p class="muted">Not tested by this run (absence proves nothing): No atomic update (no model update was published during the run); No resume or staged rollout (no model update was published during the run); Model file not verified (no bit flip changed a model file); No model version check (no model update was published during the run); No degraded mode (the records carry no deadline).</p>
+</section>
+<section class="gaps">
+<h2>Gap report: resilient (run 20261204-104914-remote-site, profile remote-site, applied faults)</h2>
+<p class="gap-coverage gap-coverage-trusted">Coverage 100%: 1 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). The run is long enough to trust.</p>
+<p>No gaps found by the rule table.</p>
+<p class="muted">Not tested by this run (absence proves nothing): No atomic update (no model update was published during the run); No resume or staged rollout (no model update was published during the run); Model file not verified (no bit flip changed a model file); No model version check (no model update was published during the run); No degraded mode (the records carry no deadline).</p>
+</section>
+
+<h2>Cause links: naive</h2>
+<p class="muted">Showing 20 of 198585, earliest first. The cause is decided by evidence in the record; the fault is the most recent one on that node, which may or may not be the cause.</p>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Problem</th><th>Node</th><th>At</th><th>Cause</th><th>Most recent fault</th><th>Gap</th></tr>
+<tr><td>item-00001</td><td>redone</td><td>node-2</td><td>5644s</td><td></td><td>power_cut at 5041.503s</td><td>2.497s</td></tr>
+<tr><td>item-00004</td><td>redone</td><td>node-2</td><td>5646s</td><td></td><td>power_cut at 5041.503s</td><td>4.497s</td></tr>
+<tr><td>item-00007</td><td>redone</td><td>node-2</td><td>5648s</td><td></td><td>power_cut at 5041.503s</td><td>6.497s</td></tr>
+<tr><td>item-00010</td><td>redone</td><td>node-2</td><td>5650s</td><td></td><td>power_cut at 5041.503s</td><td>8.497s</td></tr>
+<tr><td>item-00013</td><td>redone</td><td>node-2</td><td>5652s</td><td></td><td>power_cut at 5041.503s</td><td>10.497s</td></tr>
+<tr><td>item-00016</td><td>redone</td><td>node-2</td><td>5654s</td><td></td><td>power_cut at 5041.503s</td><td>12.497s</td></tr>
+<tr><td>item-00019</td><td>redone</td><td>node-2</td><td>5656s</td><td></td><td>power_cut at 5041.503s</td><td>14.497s</td></tr>
+<tr><td>item-00022</td><td>redone</td><td>node-2</td><td>5658s</td><td></td><td>power_cut at 5041.503s</td><td>16.497s</td></tr>
+<tr><td>item-00025</td><td>redone</td><td>node-2</td><td>5660s</td><td></td><td>power_cut at 5041.503s</td><td>18.497s</td></tr>
+<tr><td>item-00028</td><td>redone</td><td>node-2</td><td>5662s</td><td></td><td>power_cut at 5041.503s</td><td>20.497s</td></tr>
+<tr><td>item-00031</td><td>redone</td><td>node-2</td><td>5664s</td><td></td><td>power_cut at 5041.503s</td><td>22.497s</td></tr>
+<tr><td>item-00034</td><td>redone</td><td>node-2</td><td>5666s</td><td></td><td>power_cut at 5041.503s</td><td>24.497s</td></tr>
+<tr><td>item-00037</td><td>redone</td><td>node-2</td><td>5668s</td><td></td><td>power_cut at 5041.503s</td><td>26.497s</td></tr>
+<tr><td>item-00040</td><td>redone</td><td>node-2</td><td>5670s</td><td></td><td>power_cut at 5041.503s</td><td>28.497s</td></tr>
+<tr><td>item-00043</td><td>redone</td><td>node-2</td><td>5672s</td><td></td><td>power_cut at 5041.503s</td><td>30.497s</td></tr>
+<tr><td>item-00046</td><td>redone</td><td>node-2</td><td>5674s</td><td></td><td>power_cut at 5041.503s</td><td>32.497s</td></tr>
+<tr><td>item-00049</td><td>redone</td><td>node-2</td><td>5676s</td><td></td><td>power_cut at 5041.503s</td><td>34.497s</td></tr>
+<tr><td>item-00052</td><td>redone</td><td>node-2</td><td>5678s</td><td></td><td>power_cut at 5041.503s</td><td>36.497s</td></tr>
+<tr><td>item-00055</td><td>redone</td><td>node-2</td><td>5680s</td><td></td><td>power_cut at 5041.503s</td><td>38.497s</td></tr>
+<tr><td>item-00058</td><td>redone</td><td>node-2</td><td>5682s</td><td></td><td>power_cut at 5041.503s</td><td>40.497s</td></tr>
+</table></div>
+<h2>Fault timeline</h2>
+<p class="key"><span><i style="background:var(--link)"></i>link down</span><span><i style="background:var(--low)"></i>power low</span><span><i style="background:var(--cut)"></i>power cut</span><span><i style="background:var(--reboot)"></i>reboot</span><span><i style="background:var(--flip)"></i>bit flip</span><span><i style="background:var(--pub)"></i>model published</span></p>
+<div class="scroll"><svg role="img" aria-label="Fault timeline per node" width="900" height="124" viewBox="-70 0 980 124">
+<text x="-66" y="4" dy="18">node-1</text><rect class="lane" x="0" y="4" width="900" height="27"/>
+<rect class="link" x="33.462795138888886" y="4" width="16.394024305555558" height="8"><title>link_down on node-1 at 9637.285s for 4721.479s</title></rect>
+<rect class="link" x="60.35566319444445" y="4" width="15.231024305555554" height="8"><title>link_down on node-1 at 17382.431s for 4386.535s</title></rect>
+<rect class="low" x="75.6045173611111" y="13" width="150" height="8"><title>power_low on node-1 at 21774.101s for 43200s</title></rect>
+<rect class="link" x="98.89446180555555" y="4" width="7.19289236111111" height="8"><title>link_down on node-1 at 28481.605s for 2071.553s</title></rect>
+<rect class="pub" x="252.29335763888884" y="4" width="2" height="27"><title>model_published on node-1 at 72660.487s for 0s</title></rect>
+<rect class="link" x="295.44447569444446" y="4" width="4.189684027777778" height="8"><title>link_down on node-1 at 85088.009s for 1206.629s</title></rect>
+<rect class="link" x="309.2786805555555" y="4" width="22.488753472222225" height="8"><title>link_down on node-1 at 89072.26s for 6476.761s</title></rect>
+<rect class="link" x="353.55664583333333" y="4" width="2.465548611111111" height="8"><title>link_down on node-1 at 101824.314s for 710.078s</title></rect>
+<rect class="link" x="375.0452743055556" y="4" width="25.68376388888889" height="8"><title>link_down on node-1 at 108013.039s for 7396.924s</title></rect>
+<rect class="low" x="375.6045173611111" y="13" width="150" height="8"><title>power_low on node-1 at 108174.101s for 43200s</title></rect>
+<rect class="cut" x="457.2216631944445" y="22" width="2.083333333333333" height="8"><title>power_cut on node-1 at 131679.839s for 600s</title></rect>
+<rect class="link" x="461.2442222222222" y="4" width="12.008059027777776" height="8"><title>link_down on node-1 at 132838.336s for 3458.321s</title></rect>
+<rect class="reboot" x="472.01244444444444" y="22" width="1" height="8"><title>reboot on node-1 at 135939.584s for 180s</title></rect>
+<rect class="reboot" x="481.46274652777777" y="22" width="1" height="8"><title>reboot on node-1 at 138661.271s for 180s</title></rect>
+<rect class="flip" x="543.7436736111111" y="4" width="2" height="27"><title>bit_flip on node-1 at 156598.178s for 0s</title></rect>
+<rect class="pub" x="552.2933576388889" y="4" width="2" height="27"><title>model_published on node-1 at 159060.487s for 0s</title></rect>
+<rect class="link" x="642.3255277777779" y="4" width="24.75722916666667" height="8"><title>link_down on node-1 at 184989.752s for 7130.082s</title></rect>
+<rect class="low" x="675.6045173611111" y="13" width="150" height="8"><title>power_low on node-1 at 194574.101s for 43200s</title></rect>
+<rect class="cut" x="677.4938263888889" y="22" width="2.083333333333333" height="8"><title>power_cut on node-1 at 195118.222s for 600s</title></rect>
+<rect class="link" x="732.6322465277777" y="4" width="12.629312500000001" height="8"><title>link_down on node-1 at 210998.087s for 3637.242s</title></rect>
+<rect class="link" x="771.6703611111111" y="4" width="1.9252708333333333" height="8"><title>link_down on node-1 at 222241.064s for 554.478s</title></rect>
+<rect class="link" x="807.3089618055556" y="4" width="1.0598055555555554" height="8"><title>link_down on node-1 at 232504.981s for 305.224s</title></rect>
+<rect class="link" x="811.0921597222222" y="4" width="9.129118055555555" height="8"><title>link_down on node-1 at 233594.542s for 2629.186s</title></rect>
+<rect class="pub" x="852.2933576388889" y="4" width="2" height="27"><title>model_published on node-1 at 245460.487s for 0s</title></rect>
+<text x="-66" y="44" dy="18">node-2</text><rect class="lane" x="0" y="44" width="900" height="27"/>
+<rect class="cut" x="17.50521875" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 5041.503s for 600s</title></rect>
+<rect class="low" x="75.6045173611111" y="53" width="150" height="8"><title>power_low on node-2 at 21774.101s for 43200s</title></rect>
+<rect class="link" x="92.86865972222222" y="44" width="1" height="8"><title>link_down on node-2 at 26746.174s for 80.801s</title></rect>
+<rect class="link" x="168.99641319444441" y="44" width="1" height="8"><title>link_down on node-2 at 48670.967s for 260.126s</title></rect>
+<rect class="pub" x="252.29335763888884" y="44" width="2" height="27"><title>model_published on node-2 at 72660.487s for 0s</title></rect>
+<rect class="link" x="317.0586979166667" y="44" width="20.06909027777778" height="8"><title>link_down on node-2 at 91312.905s for 5779.898s</title></rect>
+<rect class="cut" x="325.7112604166666" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 93804.843s for 600s</title></rect>
+<rect class="cut" x="357.07479166666667" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 102837.54s for 600s</title></rect>
+<rect class="cut" x="372.06587847222227" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 107154.973s for 600s</title></rect>
+<rect class="low" x="375.6045173611111" y="53" width="150" height="8"><title>power_low on node-2 at 108174.101s for 43200s</title></rect>
+<rect class="link" x="385.6161388888889" y="44" width="12.990149305555557" height="8"><title>link_down on node-2 at 111057.448s for 3741.163s</title></rect>
+<rect class="link" x="400.725375" y="44" width="7.984423611111112" height="8"><title>link_down on node-2 at 115408.908s for 2299.514s</title></rect>
+<rect class="cut" x="401.11425347222223" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 115520.905s for 600s</title></rect>
+<rect class="link" x="451.1623576388889" y="44" width="13.891548611111112" height="8"><title>link_down on node-2 at 129934.759s for 4000.766s</title></rect>
+<rect class="cut" x="475.6947118055556" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 137000.077s for 600s</title></rect>
+<rect class="link" x="482.52522222222217" y="44" width="26.790368055555554" height="8"><title>link_down on node-2 at 138967.264s for 7715.626s</title></rect>
+<rect class="cut" x="549.6144895833332" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 158288.973s for 600s</title></rect>
+<rect class="pub" x="552.2933576388889" y="44" width="2" height="27"><title>model_published on node-2 at 159060.487s for 0s</title></rect>
+<rect class="link" x="570.6522118055556" y="44" width="1" height="8"><title>link_down on node-2 at 164347.837s for 183.664s</title></rect>
+<rect class="link" x="572.2380034722222" y="44" width="8.161618055555554" height="8"><title>link_down on node-2 at 164804.545s for 2350.546s</title></rect>
+<rect class="link" x="581.0020729166667" y="44" width="16.411145833333332" height="8"><title>link_down on node-2 at 167328.597s for 4726.41s</title></rect>
+<rect class="link" x="638.2989305555556" y="44" width="2.5555729166666667" height="8"><title>link_down on node-2 at 183830.092s for 736.005s</title></rect>
+<rect class="link" x="671.8752013888889" y="44" width="2.1443576388888888" height="8"><title>link_down on node-2 at 193500.058s for 617.575s</title></rect>
+<rect class="low" x="675.6045173611111" y="53" width="150" height="8"><title>power_low on node-2 at 194574.101s for 43200s</title></rect>
+<rect class="cut" x="730.2257222222222" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 210305.008s for 600s</title></rect>
+<rect class="link" x="759.2599236111112" y="44" width="13.060996527777776" height="8"><title>link_down on node-2 at 218666.858s for 3761.567s</title></rect>
+<rect class="cut" x="807.0745659722222" y="62" width="2.083333333333333" height="8"><title>power_cut on node-2 at 232437.475s for 600s</title></rect>
+<rect class="pub" x="852.2933576388889" y="44" width="2" height="27"><title>model_published on node-2 at 245460.487s for 0s</title></rect>
+<text x="-66" y="84" dy="18">node-3</text><rect class="lane" x="0" y="84" width="900" height="27"/>
+<rect class="link" x="9.997336805555555" y="84" width="32.72220138888889" height="8"><title>link_down on node-3 at 2879.233s for 9423.994s</title></rect>
+<rect class="low" x="75.6045173611111" y="93" width="150" height="8"><title>power_low on node-3 at 21774.101s for 43200s</title></rect>
+<rect class="link" x="101.61136458333333" y="84" width="1" height="8"><title>link_down on node-3 at 29264.073s for 68.016s</title></rect>
+<rect class="reboot" x="123.49676736111113" y="102" width="1" height="8"><title>reboot on node-3 at 35567.069s for 180s</title></rect>
+<rect class="link" x="126.49075694444446" y="84" width="16.990173611111114" height="8"><title>link_down on node-3 at 36429.338s for 4893.17s</title></rect>
+<rect class="link" x="188.82382291666667" y="84" width="9.228947916666666" height="8"><title>link_down on node-3 at 54381.261s for 2657.937s</title></rect>
+<rect class="link" x="204.77850694444444" y="84" width="6.0047291666666665" height="8"><title>link_down on node-3 at 58976.21s for 1729.362s</title></rect>
+<rect class="link" x="211.15955208333332" y="84" width="11.394197916666668" height="8"><title>link_down on node-3 at 60813.951s for 3281.529s</title></rect>
+<rect class="pub" x="252.29335763888884" y="84" width="2" height="27"><title>model_published on node-3 at 72660.487s for 0s</title></rect>
+<rect class="link" x="261.05047916666666" y="84" width="12.228458333333332" height="8"><title>link_down on node-3 at 75182.538s for 3521.796s</title></rect>
+<rect class="cut" x="300.4335451388889" y="102" width="2.083333333333333" height="8"><title>power_cut on node-3 at 86524.861s for 600s</title></rect>
+<rect class="link" x="333.7186527777777" y="84" width="4.310104166666666" height="8"><title>link_down on node-3 at 96110.972s for 1241.31s</title></rect>
+<rect class="cut" x="367.78723958333336" y="102" width="2.083333333333333" height="8"><title>power_cut on node-3 at 105922.725s for 600s</title></rect>
+<rect class="low" x="375.6045173611111" y="93" width="150" height="8"><title>power_low on node-3 at 108174.101s for 43200s</title></rect>
+<rect class="link" x="401.53488541666667" y="84" width="21.20273611111111" height="8"><title>link_down on node-3 at 115642.047s for 6106.388s</title></rect>
+<rect class="cut" x="469.2466111111111" y="102" width="2.083333333333333" height="8"><title>power_cut on node-3 at 135143.024s for 600s</title></rect>
+<rect class="cut" x="504.4550763888889" y="102" width="2.083333333333333" height="8"><title>power_cut on node-3 at 145283.062s for 600s</title></rect>
+<rect class="pub" x="552.2933576388889" y="84" width="2" height="27"><title>model_published on node-3 at 159060.487s for 0s</title></rect>
+<rect class="low" x="675.6045173611111" y="93" width="150" height="8"><title>power_low on node-3 at 194574.101s for 43200s</title></rect>
+<rect class="reboot" x="693.5284166666667" y="102" width="1" height="8"><title>reboot on node-3 at 199736.184s for 180s</title></rect>
+<rect class="link" x="777.4951597222223" y="84" width="1.9136631944444444" height="8"><title>link_down on node-3 at 223918.606s for 551.135s</title></rect>
+<rect class="pub" x="852.2933576388889" y="84" width="2" height="27"><title>model_published on node-3 at 245460.487s for 0s</title></rect>
+</svg></div>
+<p class="muted">Generated by harshedge. Profile values are illustrative defaults, not calibrated against flight or field data.</p>
+</body></html>

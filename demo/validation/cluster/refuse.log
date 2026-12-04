@@ -1,0 +1,16 @@
++(eval):2> $SCRATCH/harshedge-cur run -profile examples/model-update/demo-profile.yaml -duration 7m -node-names harshedge-worker,harshedge-worker2,harshedge-worker3 -context kind-harshedge -site-namespace default -selector 'app=model-update' -run-id ve-refuse -out $SCRATCH/e2/refuse-run
+preflight: ok    kubectl found
+preflight: ok    docker found
+preflight: FAIL  namespace default does not carry the label harshedge.io/allow=true: refusing to act on it
+preflight: FAIL  namespace default lacks the annotation chaos-mesh.org/inject=enabled: Chaos Mesh would accept link faults and apply none
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+error: preflight failed, nothing was changed:
+  - namespace default does not carry the label harshedge.io/allow=true: refusing to act on it
+  - namespace default lacks the annotation chaos-mesh.org/inject=enabled: Chaos Mesh would accept link faults and apply none
++(eval):2> echo 'exit 1'
+exit 1
++(eval):2> ls -G $SCRATCH/e2/refuse-run
+ls: $SCRATCH/e2/refuse-run: No such file or directory
++(eval):2> kubectl --context kind-harshedge get networkchaos -A
+No resources found

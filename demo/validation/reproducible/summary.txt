@@ -1,0 +1,18 @@
+orbit-leo plan -format json x10: 1 distinct sha256 (bd0d4b2754c2e266...)
+drone-fleet plan -format json x10: 1 distinct sha256 (bc9b768ab07e072c...)
+remote-site plan -format json x10: 1 distinct sha256 (e7c86b0a4e0c9d0e...)
+orbit-leo distinct scorecards+gaps (ids/times stripped): 1 {'829f3ee1dd86': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} distinct naive record files: 4
+    naive {'completed': None, 'expected': None, 'silent_errors': None, 'caught_errors': None, 'missing': None, 'work_redone': None, 'duplicates': None, 'faults': {'bit_flip': 2, 'link_down': 7, 'model_file_flip': 1, 'power_low': 4, 'throttle': 3}}
+    resilient {'completed': None, 'expected': None, 'silent_errors': None, 'caught_errors': None, 'missing': None, 'work_redone': None, 'duplicates': None, 'faults': {'bit_flip': 2, 'link_down': 7, 'model_file_flip': 1, 'power_low': 4, 'throttle': 3}}
+    gaps naive []
+    gaps resilient []
+drone-fleet distinct scorecards+gaps (ids/times stripped): 1 {'487661b00559': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} distinct naive record files: 4
+    naive {'completed': None, 'expected': None, 'silent_errors': None, 'caught_errors': None, 'missing': None, 'work_redone': None, 'duplicates': None, 'faults': {'link_down': 35, 'power_cut': 6, 'reboot': 1, 'throttle': 16}}
+    resilient {'completed': None, 'expected': None, 'silent_errors': None, 'caught_errors': None, 'missing': None, 'work_redone': None, 'duplicates': None, 'faults': {'link_down': 35, 'power_cut': 6, 'reboot': 1, 'throttle': 15}}
+    gaps naive [('no_checkpoint', 'high', 909)]
+    gaps resilient []
+remote-site distinct scorecards+gaps (ids/times stripped): 1 {'b0414134f0f4': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} distinct naive record files: 4
+    naive {'completed': None, 'expected': None, 'silent_errors': None, 'caught_errors': None, 'missing': None, 'work_redone': None, 'duplicates': None, 'faults': {'link_down': 1, 'power_cut': 1, 'throttle': 6}}
+    resilient {'completed': None, 'expected': None, 'silent_errors': None, 'caught_errors': None, 'missing': None, 'work_redone': None, 'duplicates': None, 'faults': {'link_down': 1, 'power_cut': 1, 'throttle': 6}}
+    gaps naive [('no_checkpoint', 'high', 779)]
+    gaps resilient []

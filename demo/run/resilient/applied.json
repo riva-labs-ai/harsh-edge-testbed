@@ -1,0 +1,485 @@
+{
+  "run_id": "demo-rec1-resilient",
+  "profile": "model-update-demo",
+  "seed": 20,
+  "started_at": "2026-12-03T13:54:36.826858Z",
+  "ended_at": "2026-12-03T14:01:36.829408Z",
+  "planned_duration_s": 420,
+  "duration_s": 420.001,
+  "heat_source": "off",
+  "events": [
+    {
+      "t_s": 6.046,
+      "duration_s": 60.87,
+      "node": "harshedge-worker",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 50,
+        "cmd_s": 0.065,
+        "planned_duration_s": 60,
+        "planned_t_s": 5.981
+      }
+    },
+    {
+      "t_s": 26.404,
+      "duration_s": 4.289,
+      "node": "harshedge-worker",
+      "kind": "link_down",
+      "params": {
+        "cmd_s": 0.119,
+        "planned_duration_s": 4.222,
+        "planned_t_s": 26.284
+      }
+    },
+    {
+      "t_s": 32.514,
+      "duration_s": 12.143,
+      "node": "harshedge-worker3",
+      "kind": "reboot",
+      "params": {
+        "cmd_s": 0.224,
+        "planned_duration_s": 12,
+        "planned_t_s": 32.288
+      }
+    },
+    {
+      "t_s": 46.946,
+      "duration_s": 60.069,
+      "node": "harshedge-worker3",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 50,
+        "cmd_s": 0.069,
+        "planned_duration_s": 60,
+        "planned_t_s": 46.875
+      }
+    },
+    {
+      "t_s": 47.447,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 5,
+        "byte_offset": 648819,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 47.357
+      }
+    },
+    {
+      "t_s": 48.684,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 1,
+        "byte_offset": 891805,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 48.62
+      }
+    },
+    {
+      "t_s": 62.185,
+      "duration_s": 1.113,
+      "node": "harshedge-worker3",
+      "kind": "link_down",
+      "params": {
+        "cmd_s": 0.098,
+        "planned_duration_s": 1.076,
+        "planned_t_s": 62.085
+      }
+    },
+    {
+      "t_s": 82.122,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 6,
+        "byte_offset": 611769,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.03
+      }
+    },
+    {
+      "t_s": 83.234,
+      "duration_s": 0,
+      "node": "harshedge-worker",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.693,
+        "cmd_s": 0.323,
+        "download_completes": 1,
+        "download_end_s": 106.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.911,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 83.234,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.246,
+        "cmd_s": 0.323,
+        "download_completes": 1,
+        "download_end_s": 106.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.911,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 83.234,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_published",
+      "params": {
+        "at_risk": 1,
+        "at_risk_at_s": 88.719,
+        "at_risk_down_s": 25,
+        "at_risk_fraction": 0.242,
+        "at_risk_power_cut": 1,
+        "cmd_s": 0.323,
+        "download_completes": 1,
+        "download_end_s": 106.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.911,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 83.39,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 6,
+        "byte_offset": 1187409,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 83.34
+      }
+    },
+    {
+      "t_s": 92.484,
+      "duration_s": 25.174,
+      "node": "harshedge-worker3",
+      "kind": "power_cut",
+      "params": {
+        "at_risk": 1,
+        "cmd_s": 0.164,
+        "observed_fraction": 0.305835,
+        "planned_duration_s": 25,
+        "planned_t_s": 88.719,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 108.633,
+      "duration_s": 60.083,
+      "node": "harshedge-worker2",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 50,
+        "cmd_s": 0.077,
+        "planned_duration_s": 60,
+        "planned_t_s": 108.555
+      }
+    },
+    {
+      "t_s": 110.353,
+      "duration_s": 6.27,
+      "node": "harshedge-worker3",
+      "kind": "link_down",
+      "params": {
+        "cmd_s": 0.092,
+        "planned_duration_s": 6.204,
+        "planned_t_s": 110.26
+      }
+    },
+    {
+      "t_s": 124.72,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 2,
+        "byte_offset": 559201,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 124.632
+      }
+    },
+    {
+      "t_s": 148.692,
+      "duration_s": 19.147,
+      "node": "harshedge-worker",
+      "kind": "link_down",
+      "params": {
+        "cmd_s": 0.118,
+        "planned_duration_s": 19.073,
+        "planned_t_s": 148.573
+      }
+    },
+    {
+      "t_s": 165.819,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 5,
+        "byte_offset": 1065550,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 165.729
+      }
+    },
+    {
+      "t_s": 190.804,
+      "duration_s": 2.98,
+      "node": "harshedge-worker3",
+      "kind": "link_down",
+      "params": {
+        "cmd_s": 0.116,
+        "planned_duration_s": 2.917,
+        "planned_t_s": 190.686
+      }
+    },
+    {
+      "t_s": 246.051,
+      "duration_s": 60.065,
+      "node": "harshedge-worker",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 50,
+        "cmd_s": 0.068,
+        "planned_duration_s": 60,
+        "planned_t_s": 245.981
+      }
+    },
+    {
+      "t_s": 265.731,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 4,
+        "byte_offset": 2314949,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 265.623
+      }
+    },
+    {
+      "t_s": 283.101,
+      "duration_s": 0,
+      "node": "harshedge-worker",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.433,
+        "cmd_s": 0.188,
+        "download_completes": 1,
+        "download_end_s": 306.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 282.911,
+        "version": 2
+      }
+    },
+    {
+      "t_s": 283.101,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.78,
+        "cmd_s": 0.188,
+        "download_completes": 1,
+        "download_end_s": 306.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 282.911,
+        "version": 2
+      }
+    },
+    {
+      "t_s": 283.101,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.759,
+        "cmd_s": 0.188,
+        "download_completes": 1,
+        "download_end_s": 306.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 282.911,
+        "version": 2
+      }
+    },
+    {
+      "t_s": 286.954,
+      "duration_s": 60.07,
+      "node": "harshedge-worker3",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 50,
+        "cmd_s": 0.077,
+        "planned_duration_s": 60,
+        "planned_t_s": 286.875
+      }
+    },
+    {
+      "t_s": 312.438,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 2,
+        "byte_offset": 2363815,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 312.336
+      }
+    },
+    {
+      "t_s": 318.855,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 4,
+        "byte_offset": 2395050,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 318.779
+      }
+    },
+    {
+      "t_s": 335.919,
+      "duration_s": 9.039,
+      "node": "harshedge-worker",
+      "kind": "link_down",
+      "params": {
+        "cmd_s": 0.105,
+        "planned_duration_s": 8.973,
+        "planned_t_s": 335.812
+      }
+    },
+    {
+      "t_s": 348.626,
+      "duration_s": 60.083,
+      "node": "harshedge-worker2",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 50,
+        "cmd_s": 0.069,
+        "planned_duration_s": 60,
+        "planned_t_s": 348.555
+      }
+    },
+    {
+      "t_s": 397.524,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_file_flip",
+      "params": {
+        "bit": 2,
+        "byte_offset": 2095810,
+        "file_size": 3000000,
+        "planned_duration_s": 0,
+        "planned_t_s": 397.417
+      }
+    }
+  ],
+  "skipped": [],
+  "checks": [
+    {
+      "at_s": 0,
+      "object": "demo-rec1-resilient-lq-harshedge-worker",
+      "what": "rtt",
+      "ok": true,
+      "detail": "round trip 38.4 ms to harshedge-worker, configured one-way delay 40 ms"
+    },
+    {
+      "at_s": 0,
+      "object": "demo-rec1-resilient-lq-harshedge-worker2",
+      "what": "rtt",
+      "ok": true,
+      "detail": "round trip 39.9 ms to harshedge-worker2, configured one-way delay 40 ms"
+    },
+    {
+      "at_s": 0,
+      "object": "demo-rec1-resilient-lq-harshedge-worker3",
+      "what": "rtt",
+      "ok": true,
+      "detail": "round trip 40.6 ms to harshedge-worker3, configured one-way delay 40 ms"
+    },
+    {
+      "at_s": 27.138,
+      "object": "demo-rec1-resilient-part-harshedge-worker-0001",
+      "what": "all_injected",
+      "ok": true,
+      "detail": "seen 0.7s after it was applied"
+    },
+    {
+      "at_s": 63.247,
+      "object": "demo-rec1-resilient-part-harshedge-worker3-0002",
+      "what": "all_injected",
+      "ok": true,
+      "detail": "seen 1.1s after it was applied"
+    },
+    {
+      "at_s": 66.856,
+      "object": "demo-rec1-resilient-lq-harshedge-worker3",
+      "what": "rtt",
+      "ok": true,
+      "detail": "round trip 43.4 ms to harshedge-worker3, configured one-way delay 40 ms"
+    },
+    {
+      "at_s": 111.416,
+      "object": "demo-rec1-resilient-part-harshedge-worker3-0003",
+      "what": "all_injected",
+      "ok": true,
+      "detail": "seen 1.1s after it was applied"
+    },
+    {
+      "at_s": 139.852,
+      "object": "demo-rec1-resilient-lq-harshedge-worker3",
+      "what": "rtt",
+      "ok": true,
+      "detail": "round trip 38.9 ms to harshedge-worker3, configured one-way delay 40 ms"
+    },
+    {
+      "at_s": 149.921,
+      "object": "demo-rec1-resilient-part-harshedge-worker-0004",
+      "what": "all_injected",
+      "ok": true,
+      "detail": "seen 1.2s after it was applied"
+    },
+    {
+      "at_s": 191.991,
+      "object": "demo-rec1-resilient-part-harshedge-worker3-0005",
+      "what": "all_injected",
+      "ok": true,
+      "detail": "seen 1.2s after it was applied"
+    },
+    {
+      "at_s": 336.224,
+      "object": "demo-rec1-resilient-part-harshedge-worker-0006",
+      "what": "all_injected",
+      "ok": true,
+      "detail": "seen 0.3s after it was applied"
+    }
+  ]
+}

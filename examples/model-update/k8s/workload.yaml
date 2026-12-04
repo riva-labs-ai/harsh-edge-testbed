@@ -1,0 +1,61 @@
+# One workload pod for one simulated node. Render and apply this once per site
+# node (NODE=...). Follows D1: pinned to the node, state on a hostPath under
+# /var/lib/harshedge, a CPU limit (the baseline that budget percent refers
+# to, D4) and a small CPU request, no blanket tolerations.
+#
+# A StatefulSet with one replica: after a node power cut the same pod is
+# restarted in place, and it cannot be rescheduled to another node.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ${NAME}-${NODE}
+  namespace: ${SITE_NS}
+  labels: {app: ${NAME}, harshedge.io/variant: ${VARIANT}}
+spec:
+  replicas: 1
+  serviceName: ${NAME}
+  selector: {matchLabels: {app: ${NAME}, harshedge.io/node: ${NODE}}}
+  template:
+    metadata:
+      labels: {app: ${NAME}, harshedge.io/node: ${NODE}, harshedge.io/role: site, harshedge.io/variant: ${VARIANT}}
+      annotations:
+        # For "harshedge run", paths on the node's file system. model-path is
+        # a glob: the newest match is the model file in use (model.bin for
+        # naive, the active slot for resilient). progress-path is where the
+        # workload reports its download, for the at-risk trigger.
+        harshedge.io/model-path: /var/lib/harshedge/${NAME}/*.bin
+        harshedge.io/progress-path: /var/lib/harshedge/${NAME}/progress.json
+    spec:
+      nodeSelector: {kubernetes.io/hostname: ${NODE}}
+      terminationGracePeriodSeconds: 2
+      initContainers:
+        # Runs again after every node restart (the pod sandbox is new), so the
+        # MTU is 1500 after a power cut too (D8).
+        - name: set-mtu
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["ip", "link", "set", "dev", "eth0", "mtu", "1500"]
+          securityContext: {capabilities: {add: ["NET_ADMIN"]}}
+      containers:
+        - name: workload
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/workload.py"]
+          env:
+            - {name: VARIANT, value: "${VARIANT}"}
+            - {name: RUN_ID, value: "${RUN_ID}"}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+            - {name: NODES, value: "${NODES}"}
+            - {name: ITEMS_TOTAL, value: "${ITEMS_TOTAL}"}
+            - {name: COLLECTOR_URL, value: "http://collector.${FAR_NS}.svc:8080"}
+            - {name: MODEL_URL, value: "http://modelserver.${FAR_NS}.svc:8000"}
+            - {name: STATE_DIR, value: /var/lib/harshedge/${NAME}}
+          ports: [{containerPort: 8081, name: progress}]
+          resources:
+            requests: {cpu: 50m, memory: 48Mi}
+            limits: {cpu: ${CPU_LIMIT}, memory: ${MEMORY_LIMIT}}
+          volumeMounts: [{name: state, mountPath: /var/lib/harshedge/${NAME}}]
+      volumes:
+        - name: state
+          hostPath: {path: /var/lib/harshedge/${NAME}, type: DirectoryOrCreate}
