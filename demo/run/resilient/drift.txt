@@ -1,0 +1,38 @@
+run demo-rec1-resilient finished; no -baseline given, so it was not scored.
+
+Applied against planned fault times:
+EVENT            NODE                    PLANNED T  APPLIED T    DRIFT  PLAN FOR  REAL FOR    DRIFT
+power_low        harshedge-worker            5.981      6.046   +0.065    60.000    60.870   +0.870
+link_down        harshedge-worker           26.284     26.404   +0.120     4.222     4.289   +0.067
+reboot           harshedge-worker3          32.288     32.514   +0.226    12.000    12.143   +0.143
+power_low        harshedge-worker3          46.875     46.946   +0.071    60.000    60.069   +0.069
+model_file_flip  harshedge-worker2          47.357     47.447   +0.090     0.000     0.000   +0.000
+model_file_flip  harshedge-worker3          48.620     48.684   +0.064     0.000     0.000   +0.000
+link_down        harshedge-worker3          62.085     62.185   +0.100     1.076     1.113   +0.037
+model_file_flip  harshedge-worker2          82.030     82.122   +0.092     0.000     0.000   +0.000
+model_published  harshedge-worker           82.911     83.234   +0.323     0.000     0.000   +0.000
+model_published  harshedge-worker2          82.911     83.234   +0.323     0.000     0.000   +0.000
+model_published  harshedge-worker3          82.911     83.234   +0.323     0.000     0.000   +0.000
+model_file_flip  harshedge-worker3          83.340     83.390   +0.050     0.000     0.000   +0.000
+power_cut        harshedge-worker3          88.719     92.484   +3.765    25.000    25.174   +0.174  (triggered by download progress)
+power_low        harshedge-worker2         108.555    108.633   +0.078    60.000    60.083   +0.083
+link_down        harshedge-worker3         110.260    110.353   +0.093     6.204     6.270   +0.066
+model_file_flip  harshedge-worker3         124.632    124.720   +0.088     0.000     0.000   +0.000
+link_down        harshedge-worker          148.573    148.692   +0.119    19.073    19.147   +0.074
+model_file_flip  harshedge-worker3         165.729    165.819   +0.090     0.000     0.000   +0.000
+link_down        harshedge-worker3         190.686    190.804   +0.118     2.917     2.980   +0.063
+power_low        harshedge-worker          245.981    246.051   +0.070    60.000    60.065   +0.065
+model_file_flip  harshedge-worker3         265.623    265.731   +0.108     0.000     0.000   +0.000
+model_published  harshedge-worker          282.911    283.101   +0.190     0.000     0.000   +0.000
+model_published  harshedge-worker2         282.911    283.101   +0.190     0.000     0.000   +0.000
+model_published  harshedge-worker3         282.911    283.101   +0.190     0.000     0.000   +0.000
+power_low        harshedge-worker3         286.875    286.954   +0.079    60.000    60.070   +0.070
+model_file_flip  harshedge-worker2         312.336    312.438   +0.102     0.000     0.000   +0.000
+model_file_flip  harshedge-worker2         318.779    318.855   +0.076     0.000     0.000   +0.000
+link_down        harshedge-worker          335.812    335.919   +0.107     8.973     9.039   +0.066
+power_low        harshedge-worker2         348.555    348.626   +0.071    60.000    60.083   +0.083
+model_file_flip  harshedge-worker3         397.417    397.524   +0.107     0.000     0.000   +0.000
+timed events: 29; start drift mean +0.128s, largest 0.323s; duration drift mean +0.135s, largest 0.870s
+
+records: demo/run/resilient/records.jsonl
+applied: demo/run/resilient/applied.json

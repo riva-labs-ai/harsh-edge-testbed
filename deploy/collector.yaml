@@ -1,0 +1,59 @@
+# Far side: the harshedge collector.
+#
+# It is labelled harshedge.io/role=far, so link faults are enforced on it, and
+# pinned to the control-plane node, which is never power-cut: it must not
+# restart during a run. Records are appended to /data/records.jsonl in an
+# emptyDir and kept for as long as the pod lives. "harshedge run" fetches them
+# with GET /v1/records?run=<id> through the API server; by hand:
+#
+#   kubectl -n harshedge-far get --raw \
+#     "/api/v1/namespaces/harshedge-far/services/http:collector:8080/proxy/v1/records?run=<id>"
+#
+# Image: "make images" builds harshedge/collector:0.2 and loads it into kind.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: collector
+  namespace: harshedge-far
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: collector}}
+  template:
+    metadata:
+      labels: {app: collector, harshedge.io/role: far}
+    spec:
+      nodeSelector: {node-role.kubernetes.io/control-plane: ""}
+      tolerations:  # only the control-plane taint
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      terminationGracePeriodSeconds: 2
+      initContainers:
+        # kind's pod network has MTU 65535. Loss and rate shaping are only
+        # realistic with 1500 on both ends of the link.
+        - name: set-mtu
+          image: harshedge/collector:0.2
+          imagePullPolicy: IfNotPresent
+          command: ["ip", "link", "set", "dev", "eth0", "mtu", "1500"]
+          securityContext: {capabilities: {add: ["NET_ADMIN"]}}
+      containers:
+        - name: collector
+          image: harshedge/collector:0.2
+          imagePullPolicy: IfNotPresent
+          args: ["collector", "-listen", "0.0.0.0:8080", "-out", "/data/records.jsonl"]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 2}
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {cpu: 500m, memory: 96Mi}
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes:
+        - {name: data, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: collector
+  namespace: harshedge-far
+spec:
+  selector: {app: collector}
+  ports: [{port: 8080, targetPort: 8080}]

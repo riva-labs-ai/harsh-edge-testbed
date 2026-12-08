@@ -1,0 +1,10 @@
+# Riva (https://github.com/riva-labs-ai/riva), the trace store of this example:
+# the agent pushes one OTLP span per action to it, and "harshedge riva-bridge"
+# reads them back. Installed from PyPI at a pinned version; slim, not alpine,
+# because psutil ships wheels for glibc only.
+FROM python:3.11-slim
+RUN pip install --no-cache-dir riva==0.5.0
+ENV PYTHONUNBUFFERED=1 RIVA_NO_TELEMETRY=1
+# The pod sets HOME to a hostPath, so Riva's database (~/.config/riva/riva.db)
+# outlives a power cut.
+CMD ["riva", "web", "--host", "127.0.0.1", "--port", "8585", "start", "--foreground"]

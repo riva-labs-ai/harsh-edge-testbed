@@ -1,0 +1,60 @@
+statefulset.apps "agent-loop-harshedge-worker" deleted from harshedge-site namespace
+statefulset.apps "agent-loop-harshedge-worker2" deleted from harshedge-site namespace
+statefulset.apps "agent-loop-harshedge-worker3" deleted from harshedge-site namespace
+pod/agent-loop-harshedge-worker-0 condition met
+pod/agent-loop-harshedge-worker2-0 condition met
+pod/agent-loop-harshedge-worker3-0 condition met
+statefulset.apps/agent-loop-harshedge-worker created
+statefulset.apps/agent-loop-harshedge-worker2 created
+statefulset.apps/agent-loop-harshedge-worker3 created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+preflight: ok    kubectl found
+preflight: ok    namespace harshedge-site is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-site is annotated for Chaos Mesh
+preflight: ok    namespace harshedge-far is labelled harshedge.io/allow=true
+preflight: ok    namespace harshedge-far is annotated for Chaos Mesh
+preflight: ok    3 workload pods in harshedge-site: one per node, pinned, CPU limit and request declared
+preflight: ok    3 far-side pods in harshedge-far, none on a site node
+preflight: ok    collector collector:8080 reachable
+preflight: ok    the collector holds no records of an earlier run iot-v1-baseline (0 from the pods now running)
+     0.0s  run iot-v1-baseline started, 300s planned, 23 events
+cleanup done: chaos objects deleted, nodes started, CPU limits restored
+   300.2s  waiting 30s for the workload to deliver what it kept back
+360 records of run iot-v1-baseline fetched
+run iot-v1-baseline: profile remote-site-agent, seed 42, 3 nodes, 86400s of environment time in a 300s run (288x)
+events (baseline, applied): none
+
+                      BASELINE
+completed             100% (360/360)
+work redone           0 items, no interruptions
+recovery time         not measured
+silent errors         0 (0% of delivered)
+caught errors         0 (0 never completed)
+missing items         0
+duplicate deliveries  0
+coverage              0% (0/1 steps)
+
+GAP REPORT: BASELINE (RUN IOT-V1-BASELINE, PROFILE REMOTE-SITE-AGENT, APPLIED FAULTS)
+Run too short to trust: coverage 0%, 0 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - act: 0 link outages, 0 power cuts or reboots over 360 records
+No gaps found by the rule table.
+
+Not tested by this run (absence proves nothing):
+  No atomic update: no model update was published during the run
+  No resume or staged rollout: the records carry no model_version
+  In-memory queue: no link outage was applied
+  Delivery without de-duplication: no link outage, power cut or reboot was applied, so nothing forced a re-send
+  Model file not verified: no bit flip was applied
+  No model version check: no model update was published during the run
+  No degraded mode: the records carry no deadline
+  Acts on stale input while the link is down: no link outage was applied
+  No checkpoint: no power cut or reboot was applied
+
+Applied against planned fault times:
+no planned events were applied
+
+report: demo/run-remote-iot/baseline/report.html
+baseline: demo/run-remote-iot/baseline/baseline.jsonl

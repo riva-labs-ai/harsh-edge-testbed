@@ -1,0 +1,151 @@
+# CI for harshedge.
+#
+#   unit          build, vet and test the CLI; the example's own tests.
+#                 On every push and pull request.
+#   chaos-schema  creates the kind cluster, installs Chaos Mesh and asks the
+#                 API server to validate the Workflow that
+#                 "harshedge plan --format chaos-mesh" renders for each
+#                 built-in profile. Nothing is applied. A client dry-run
+#                 would check nothing; the server one needs the Chaos Mesh
+#                 CRDs and webhooks, hence the cluster.
+#                 On every push and pull request.
+#   e2e           the full end-to-end run (baseline, naive, resilient,
+#                 compare): about 25 minutes on a laptop. Manual only:
+#                 Actions -> CI -> Run workflow.
+#
+# STATUS: unit and chaos-schema run on GitHub since 8 Dec 2026. The e2e job
+# has never run on GitHub or on Linux; expect to fix things on its first run.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KIND_VERSION: v0.33.0
+  CLUSTER: harshedge
+  CTX: kind-harshedge
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
+      # The example workload is Python, standard library only. 3.11 is the
+      # version in its image.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Example tests
+        run: make test-example
+
+  chaos-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      # kind's nodes share the runner's inotify limits, which are too low for
+      # a four-node cluster: the Chaos Mesh controller then exits with "too
+      # many open files" (seen on the first CI runs). The kind docs give the
+      # same values.
+      - name: Raise inotify limits
+        run: sudo sysctl -w fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288
+      - name: Install kind
+        run: |
+          curl -fsSLo /tmp/kind "https://kind.sigs.k8s.io/dl/${KIND_VERSION}/kind-linux-amd64"
+          sudo install -m 0755 /tmp/kind /usr/local/bin/kind
+          kind version
+      - name: Build
+        run: make build
+      # kind (one control plane, three workers) and Chaos Mesh, as on a laptop.
+      - name: Cluster and Chaos Mesh
+        run: make cluster-up
+      # The Workflow is created in the far namespace, so it must exist.
+      - name: Namespaces
+        run: kubectl --context "$CTX" apply -f deploy/namespaces.yaml
+      - name: Server dry-run of the Workflow of each built-in profile
+        run: |
+          set -euo pipefail
+          nodes="$(kubectl --context "$CTX" get nodes -l '!node-role.kubernetes.io/control-plane' \
+            -o jsonpath='{.items[*].metadata.name}' | tr ' ' ',')"
+          test -n "$nodes"
+          for profile in $(bin/harshedge profiles | awk '{print $1}'); do
+            echo "== $profile on $nodes"
+            bin/harshedge plan --profile "$profile" --duration 3h --time-scale 10x \
+              --node-names "$nodes" --context "$CTX" --name "ci-$profile" \
+              --format chaos-mesh > "/tmp/wf-$profile.yaml"
+            grep -c 'templateType: NetworkChaos' "/tmp/wf-$profile.yaml"
+            kubectl --context "$CTX" apply --dry-run=server -f "/tmp/wf-$profile.yaml"
+          done
+      - name: Cluster state on failure
+        if: failure()
+        run: |
+          kubectl --context "$CTX" get nodes -o wide || true
+          kubectl --context "$CTX" get pods -A -o wide || true
+          kubectl --context "$CTX" -n chaos-mesh describe pods -l app.kubernetes.io/component=controller-manager | tail -n 40 || true
+          kubectl --context "$CTX" -n chaos-mesh logs -l app.kubernetes.io/component=controller-manager --previous --tail=80 || true
+          kubectl --context "$CTX" -n chaos-mesh logs -l app.kubernetes.io/component=controller-manager --tail=40 || true
+
+  e2e:
+    # Too long for every push. Start it by hand.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      # kind's nodes share the runner's inotify limits, which are too low for
+      # a four-node cluster: the Chaos Mesh controller then exits with "too
+      # many open files" (seen on the first CI runs). The kind docs give the
+      # same values.
+      - name: Raise inotify limits
+        run: sudo sysctl -w fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288
+      - name: Install kind
+        run: |
+          curl -fsSLo /tmp/kind "https://kind.sigs.k8s.io/dl/${KIND_VERSION}/kind-linux-amd64"
+          sudo install -m 0755 /tmp/kind /usr/local/bin/kind
+          kind version
+      - name: Cluster and Chaos Mesh
+        run: make cluster-up
+      # Builds the CLI and both images, loads them into kind, then runs
+      # baseline, naive, resilient and the comparison.
+      - name: End-to-end run
+        run: make e2e
+      - name: Keep the run directories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harshedge-runs
+          path: .harshedge/runs
+          include-hidden-files: true
+          if-no-files-found: warn
+      - name: Cluster state on failure
+        if: failure()
+        run: |
+          kubectl --context "$CTX" get nodes -o wide || true
+          kubectl --context "$CTX" get pods -A -o wide || true
+          kubectl --context "$CTX" get networkchaos -A || true

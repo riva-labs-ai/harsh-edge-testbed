@@ -1,0 +1,55 @@
+# Far side: the model file server. It runs on a node that is never power-cut
+# (${FAR_NODE}), so it never restarts and its published files (an emptyDir)
+# last for the run. Link faults are enforced on this pod (D2).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: modelserver
+  namespace: ${FAR_NS}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: modelserver}}
+  template:
+    metadata:
+      labels: {app: modelserver, harshedge.io/role: far}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: ${FAR_NODE}}
+      tolerations:  # only the control-plane taint, so it can sit on the kind control plane
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      terminationGracePeriodSeconds: 2
+      initContainers:
+        # kind's pod network has MTU 65535; loss and rate shaping are only
+        # realistic with 1500 on both ends (D8).
+        - name: set-mtu
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["ip", "link", "set", "dev", "eth0", "mtu", "1500"]
+          securityContext: {capabilities: {add: ["NET_ADMIN"]}}
+      containers:
+        - name: modelserver
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/modelserver.py"]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8000"}
+            - {name: MODEL_DIR, value: /models}
+            - {name: RATE_KBPS, value: "${RATE_KBPS}"}  # 0 = no cap; the link shaping normally does this
+            - {name: MODEL_URL, value: "http://127.0.0.1:8000"}  # for publish.py run by kubectl exec
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8000}, periodSeconds: 2}
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: "1", memory: 128Mi}
+          volumeMounts: [{name: models, mountPath: /models}]
+      volumes:
+        - {name: models, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: modelserver
+  namespace: ${FAR_NS}
+spec:
+  selector: {app: modelserver}
+  ports: [{port: 8000, targetPort: 8000}]

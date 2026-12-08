@@ -1,0 +1,43 @@
+run demo-rec1-baseline: profile model-update-demo, seed 20, 3 nodes, 420s of environment time in a 420s run (1x)
+events (baseline, applied): 6 model_published
+
+                      BASELINE
+completed             100% (1080/1080)
+work redone           0 items, no interruptions
+recovery time         not measured
+silent errors         0 (0% of delivered)
+caught errors         0 (0 never completed)
+missing items         0
+duplicate deliveries  0
+deadline misses       0% (0/1080)
+p95 latency           14ms normal (1080), 0ms throttled (0)
+update outcome        9 applied, 0 rolled back, 0 left on old, 0 broken
+fleet version spread  longest split 3.799s, 1.9% non-latest (21/1080)
+coverage              0% (0/3 steps)
+
+GAP REPORT: BASELINE (RUN DEMO-REC1-BASELINE, PROFILE MODEL-UPDATE-DEMO, APPLIED FAULTS)
+Run too short to trust: coverage 0%, 0 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.
+  not covered - download: 0 link outages, 0 power cuts or reboots over 9 records
+  not covered - infer: 0 link outages, 0 power cuts or reboots over 1080 records
+  not covered - load: 0 link outages, 0 power cuts or reboots over 9 records
+No gaps found by the rule table.
+
+Not tested by this run (absence proves nothing):
+  In-memory queue: no link outage was applied
+  Delivery without de-duplication: no link outage, power cut or reboot was applied, so nothing forced a re-send
+  Model file not verified: no bit flip was applied
+  No degraded mode: no item was produced while a node was throttled or on low power
+  No checkpoint: no power cut or reboot was applied
+
+Applied against planned fault times:
+EVENT            NODE                    PLANNED T  APPLIED T    DRIFT  PLAN FOR  REAL FOR    DRIFT
+model_published  harshedge-worker           82.911     83.269   +0.358     0.000     0.000   +0.000
+model_published  harshedge-worker2          82.911     83.269   +0.358     0.000     0.000   +0.000
+model_published  harshedge-worker3          82.911     83.269   +0.358     0.000     0.000   +0.000
+model_published  harshedge-worker          282.911    283.253   +0.342     0.000     0.000   +0.000
+model_published  harshedge-worker2         282.911    283.253   +0.342     0.000     0.000   +0.000
+model_published  harshedge-worker3         282.911    283.253   +0.342     0.000     0.000   +0.000
+timed events: 6; start drift mean +0.350s, largest 0.358s; duration drift mean +0.000s, largest 0.000s
+
+report: demo/run/baseline/report.html
+baseline: demo/run/baseline/baseline.jsonl

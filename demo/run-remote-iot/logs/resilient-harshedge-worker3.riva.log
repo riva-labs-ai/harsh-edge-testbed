@@ -1,0 +1,45 @@
+
+RIVA Web Dashboard → http://127.0.0.1:8585
+
+ * Serving Flask app 'riva.web.server'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8585
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [04/Dec/2026 11:06:35] "GET /api/events?limit=1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:37] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:39] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:41] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:43] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:45] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:47] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:49] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:51] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:53] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:55] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:57] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:06:59] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:01] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:03] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:05] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:07] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:09] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:11] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:13] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:15] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:17] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:19] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:21] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:23] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:25] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:27] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:29] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:31] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:33] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:35] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:37] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:39] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:41] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:43] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:45] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:07:47] "GET /api/events?hours=24&limit=100000&type_prefix=otlp:trace HTTP/1.1" 200 -

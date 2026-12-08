@@ -1,0 +1,324 @@
+{
+  "before": {
+    "run_id": "iot-v1-naive",
+    "profile": "remote-site-agent",
+    "workload": "naive",
+    "fault_source": "applied",
+    "coverage": {
+      "verdict": "trusted",
+      "covered_pct": 100,
+      "threshold_pct": 100,
+      "phases": 1,
+      "phases_covered": 1,
+      "message": "Coverage 100%: 1 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). The run is long enough to trust."
+    },
+    "findings": [
+      {
+        "rank": 1,
+        "id": "no_checkpoint",
+        "gap": "No checkpoint",
+        "signature": "Work redone in a run with power cuts or reboots: items produced again",
+        "severity": "high",
+        "affected": 102,
+        "affected_unit": "items",
+        "affected_of": 360,
+        "affected_pct": 28.3,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "work_redone_items",
+              "value": 197
+            },
+            {
+              "name": "interruptions",
+              "value": 7
+            },
+            {
+              "name": "work_redone_per_interruption",
+              "value": 28.1
+            },
+            {
+              "name": "faults.power_cut",
+              "value": 4
+            },
+            {
+              "name": "faults.reboot",
+              "value": 3
+            }
+          ],
+          "cause_links_listed": 76,
+          "last_faults": [
+            {
+              "name": "link_down",
+              "value": 19
+            },
+            {
+              "name": "power_cut",
+              "value": 56
+            },
+            {
+              "name": "power_low",
+              "value": 1
+            }
+          ],
+          "examples": [
+            {
+              "item": "task-0000/step-0",
+              "problem": "redone",
+              "node": "harshedge-worker",
+              "at_s": 93.949,
+              "fault": "power_low",
+              "fault_at_s": 75.734,
+              "gap_s": 0
+            },
+            {
+              "item": "task-0000/step-1",
+              "problem": "redone",
+              "node": "harshedge-worker",
+              "at_s": 115.117,
+              "fault": "power_cut",
+              "fault_at_s": 94.626,
+              "gap_s": 18.288
+            },
+            {
+              "item": "task-0000/step-2",
+              "problem": "redone",
+              "node": "harshedge-worker",
+              "at_s": 116.126,
+              "fault": "power_cut",
+              "fault_at_s": 94.626,
+              "gap_s": 19.297
+            },
+            {
+              "item": "task-0003/step-0",
+              "problem": "redone",
+              "node": "harshedge-worker",
+              "at_s": 118.419,
+              "fault": "power_cut",
+              "fault_at_s": 94.626,
+              "gap_s": 21.59
+            },
+            {
+              "item": "task-0003/step-1",
+              "problem": "redone",
+              "node": "harshedge-worker",
+              "at_s": 119.424,
+              "fault": "power_cut",
+              "fault_at_s": 94.626,
+              "gap_s": 22.595
+            }
+          ],
+          "notes": [
+            "The scorecard lists only the first 100 of 187 cause links, so the examples and last-fault counts cover the earliest problems only."
+          ]
+        },
+        "fix": "Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.",
+        "proof": {
+          "name": "work_redone_per_interruption",
+          "value": 28.143
+        },
+        "proof_target": "0"
+      },
+      {
+        "rank": 2,
+        "id": "acts_while_link_down",
+        "gap": "Acts on stale input while the link is down",
+        "signature": "Silent errors with cause during_link_down: wrong outputs produced while the node's link was down",
+        "severity": "medium",
+        "affected": 21,
+        "affected_unit": "items",
+        "affected_of": 360,
+        "affected_pct": 5.8,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "wrong_by_cause.during_link_down",
+              "value": 21
+            },
+            {
+              "name": "silent_error_items",
+              "value": 30
+            },
+            {
+              "name": "faults.link_down",
+              "value": 13
+            }
+          ],
+          "cause_links_listed": 18,
+          "last_faults": [
+            {
+              "name": "link_down",
+              "value": 18
+            }
+          ],
+          "examples": [
+            {
+              "item": "task-0024/step-0",
+              "problem": "wrong",
+              "node": "harshedge-worker",
+              "at_s": 8.193,
+              "cause": "during_link_down",
+              "fault": "link_down",
+              "fault_at_s": 3.395,
+              "gap_s": 0
+            },
+            {
+              "item": "task-0024/step-1",
+              "problem": "wrong",
+              "node": "harshedge-worker",
+              "at_s": 9.199,
+              "cause": "during_link_down",
+              "fault": "link_down",
+              "fault_at_s": 3.395,
+              "gap_s": 0
+            },
+            {
+              "item": "task-0024/step-2",
+              "problem": "wrong",
+              "node": "harshedge-worker",
+              "at_s": 10.204,
+              "cause": "during_link_down",
+              "fault": "link_down",
+              "fault_at_s": 3.395,
+              "gap_s": 0
+            },
+            {
+              "item": "task-0027/step-0",
+              "problem": "wrong",
+              "node": "harshedge-worker",
+              "at_s": 14.214,
+              "cause": "during_link_down",
+              "fault": "link_down",
+              "fault_at_s": 3.395,
+              "gap_s": 0
+            },
+            {
+              "item": "task-0027/step-1",
+              "problem": "wrong",
+              "node": "harshedge-worker",
+              "at_s": 15.221,
+              "cause": "during_link_down",
+              "fault": "link_down",
+              "fault_at_s": 3.395,
+              "gap_s": 0
+            }
+          ],
+          "notes": [
+            "The scorecard lists only the first 100 of 187 cause links, so the examples and last-fault counts cover the earliest problems only."
+          ]
+        },
+        "fix": "Do not act on a cached or guessed answer when the remote endpoint cannot be reached: wait, queue the task or fall back to a safe no-op, and mark anything done without it.",
+        "proof": {
+          "name": "wrong_by_cause.during_link_down",
+          "value": 21
+        },
+        "proof_target": "0"
+      }
+    ],
+    "untested": [
+      {
+        "id": "no_atomic_update",
+        "gap": "No atomic update",
+        "reason": "no model update was published during the run"
+      },
+      {
+        "id": "fleet_version_spread",
+        "gap": "No resume or staged rollout",
+        "reason": "the records carry no model_version"
+      },
+      {
+        "id": "model_not_verified",
+        "gap": "Model file not verified",
+        "reason": "no bit flip was applied"
+      },
+      {
+        "id": "no_version_check",
+        "gap": "No model version check",
+        "reason": "no model update was published during the run"
+      },
+      {
+        "id": "no_degraded_mode",
+        "gap": "No degraded mode",
+        "reason": "the records carry no deadline"
+      }
+    ]
+  },
+  "after": {
+    "run_id": "iot-v1-resilient",
+    "profile": "remote-site-agent",
+    "workload": "resilient",
+    "fault_source": "applied",
+    "coverage": {
+      "verdict": "trusted",
+      "covered_pct": 100,
+      "threshold_pct": 100,
+      "phases": 1,
+      "phases_covered": 1,
+      "message": "Coverage 100%: 1 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). The run is long enough to trust."
+    },
+    "findings": [],
+    "untested": [
+      {
+        "id": "no_atomic_update",
+        "gap": "No atomic update",
+        "reason": "no model update was published during the run"
+      },
+      {
+        "id": "fleet_version_spread",
+        "gap": "No resume or staged rollout",
+        "reason": "the records carry no model_version"
+      },
+      {
+        "id": "model_not_verified",
+        "gap": "Model file not verified",
+        "reason": "no bit flip was applied"
+      },
+      {
+        "id": "no_version_check",
+        "gap": "No model version check",
+        "reason": "no model update was published during the run"
+      },
+      {
+        "id": "no_degraded_mode",
+        "gap": "No degraded mode",
+        "reason": "the records carry no deadline"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "acts_while_link_down",
+      "gap": "Acts on stale input while the link is down",
+      "verdict": "fixed",
+      "proof_metric": "wrong_by_cause.during_link_down",
+      "proof_target": "0",
+      "before": 21,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 21,
+      "affected_after": 0,
+      "affected_unit": "items"
+    },
+    {
+      "id": "no_checkpoint",
+      "gap": "No checkpoint",
+      "verdict": "fixed",
+      "proof_metric": "work_redone_per_interruption",
+      "proof_target": "0",
+      "before": 28.143,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 102,
+      "affected_after": 0,
+      "affected_unit": "items"
+    }
+  ],
+  "counts": {
+    "fixed": 2
+  },
+  "notes": [
+    "The runs are of different workloads (\"naive\" and \"resilient\")."
+  ]
+}

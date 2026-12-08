@@ -1,0 +1,114 @@
+{
+  "run_id": "demo-rec1-baseline",
+  "profile": "model-update-demo",
+  "seed": 20,
+  "started_at": "2026-12-03T13:38:19.124024Z",
+  "ended_at": "2026-12-03T13:45:19.123813Z",
+  "planned_duration_s": 420,
+  "duration_s": 420.002,
+  "no_faults": true,
+  "heat_source": "off",
+  "events": [
+    {
+      "t_s": 83.269,
+      "duration_s": 0,
+      "node": "harshedge-worker",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.693,
+        "cmd_s": 0.355,
+        "download_completes": 1,
+        "download_end_s": 106.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.911,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 83.269,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.246,
+        "cmd_s": 0.355,
+        "download_completes": 1,
+        "download_end_s": 106.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.911,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 83.269,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_published",
+      "params": {
+        "at_risk": 1,
+        "at_risk_at_s": 88.719,
+        "at_risk_down_s": 25,
+        "at_risk_fraction": 0.242,
+        "at_risk_power_cut": 1,
+        "cmd_s": 0.355,
+        "download_completes": 1,
+        "download_end_s": 106.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 82.911,
+        "version": 1
+      }
+    },
+    {
+      "t_s": 283.253,
+      "duration_s": 0,
+      "node": "harshedge-worker",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.433,
+        "cmd_s": 0.341,
+        "download_completes": 1,
+        "download_end_s": 306.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 282.911,
+        "version": 2
+      }
+    },
+    {
+      "t_s": 283.253,
+      "duration_s": 0,
+      "node": "harshedge-worker2",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.78,
+        "cmd_s": 0.341,
+        "download_completes": 1,
+        "download_end_s": 306.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 282.911,
+        "version": 2
+      }
+    },
+    {
+      "t_s": 283.253,
+      "duration_s": 0,
+      "node": "harshedge-worker3",
+      "kind": "model_published",
+      "params": {
+        "at_risk_fraction": 0.759,
+        "cmd_s": 0.341,
+        "download_completes": 1,
+        "download_end_s": 306.911,
+        "download_s": 24,
+        "planned_duration_s": 0,
+        "planned_t_s": 282.911,
+        "version": 2
+      }
+    }
+  ],
+  "skipped": []
+}

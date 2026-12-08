@@ -1,0 +1,557 @@
+{
+  "before": {
+    "run_id": "demo-rec1-naive",
+    "profile": "model-update-demo",
+    "workload": "naive",
+    "fault_source": "applied",
+    "coverage": {
+      "verdict": "too_short",
+      "covered_pct": 66.7,
+      "threshold_pct": 100,
+      "phases": 3,
+      "phases_covered": 2,
+      "uncovered": [
+        {
+          "phase": "download",
+          "records": 8,
+          "link_down_hits": 0,
+          "power_cut_or_reboot_hits": 0,
+          "covered": false
+        }
+      ],
+      "message": "Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale."
+    },
+    "findings": [
+      {
+        "rank": 1,
+        "id": "model_not_verified",
+        "gap": "Model file not verified",
+        "signature": "Silent errors with cause model_corrupted: wrong outputs from a model file whose checksum differs from the published one",
+        "severity": "high",
+        "affected": 155,
+        "affected_unit": "items",
+        "affected_of": 1080,
+        "affected_pct": 14.4,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "wrong_by_cause.model_corrupted",
+              "value": 155
+            },
+            {
+              "name": "silent_error_items",
+              "value": 155
+            },
+            {
+              "name": "caught_error_items",
+              "value": 0
+            },
+            {
+              "name": "faults.model_file_flip",
+              "value": 10
+            },
+            {
+              "name": "faults.bit_flip",
+              "value": 0
+            }
+          ],
+          "cause_links_listed": 0,
+          "notes": [
+            "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only."
+          ]
+        },
+        "fix": "Check the model file's checksum before loading it and keep a known-good copy to fall back to.",
+        "proof": {
+          "name": "wrong_by_cause.model_corrupted",
+          "value": 155
+        },
+        "proof_target": "0"
+      },
+      {
+        "rank": 2,
+        "id": "no_degraded_mode",
+        "gap": "No degraded mode",
+        "signature": "Deadline misses with cause during_throttle: items produced too late while the node's CPU was capped",
+        "severity": "medium",
+        "affected": 88,
+        "affected_unit": "items",
+        "affected_of": 1011,
+        "affected_pct": 8.7,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "deadlines.missed_items_throttled",
+              "value": 88
+            },
+            {
+              "name": "deadlines.missed_items",
+              "value": 184
+            },
+            {
+              "name": "deadlines.items_with_deadline",
+              "value": 1011
+            },
+            {
+              "name": "deadlines.p95_latency_ms_throttled",
+              "value": 22582.1
+            },
+            {
+              "name": "deadlines.p95_latency_ms_not_throttled",
+              "value": 10805.8
+            },
+            {
+              "name": "degraded_items",
+              "value": 0
+            },
+            {
+              "name": "faults.throttle",
+              "value": 0
+            },
+            {
+              "name": "faults.power_low",
+              "value": 6
+            }
+          ],
+          "cause_links_listed": 38,
+          "last_faults": [
+            {
+              "name": "link_down",
+              "value": 3
+            },
+            {
+              "name": "model_file_flip",
+              "value": 5
+            },
+            {
+              "name": "power_low",
+              "value": 30
+            }
+          ],
+          "examples": [
+            {
+              "item": "item-00123",
+              "problem": "late",
+              "node": "harshedge-worker",
+              "at_s": 30.802,
+              "cause": "during_throttle",
+              "fault": "link_down",
+              "fault_at_s": 26.396,
+              "gap_s": 0.122
+            },
+            {
+              "item": "item-00126",
+              "problem": "late",
+              "node": "harshedge-worker",
+              "at_s": 30.896,
+              "cause": "during_throttle",
+              "fault": "link_down",
+              "fault_at_s": 26.396,
+              "gap_s": 0.216
+            },
+            {
+              "item": "item-00129",
+              "problem": "late",
+              "node": "harshedge-worker",
+              "at_s": 30.994,
+              "cause": "during_throttle",
+              "fault": "link_down",
+              "fault_at_s": 26.396,
+              "gap_s": 0.314
+            },
+            {
+              "item": "item-00005",
+              "problem": "late",
+              "node": "harshedge-worker3",
+              "at_s": 58.524,
+              "cause": "during_throttle",
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 9.833
+            },
+            {
+              "item": "item-00008",
+              "problem": "late",
+              "node": "harshedge-worker3",
+              "at_s": 58.62,
+              "cause": "during_throttle",
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 9.929
+            }
+          ],
+          "notes": [
+            "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.",
+            "deadlines.missed_items_throttled counts the items whose first late result was produced while the node was throttled or on low power, whatever model version the node ran."
+          ]
+        },
+        "fix": "Switch to a smaller fallback model under a CPU cap, schedule by deadline, and read the environment API to see the cap coming.",
+        "proof": {
+          "name": "deadlines.missed_items_throttled",
+          "value": 88
+        },
+        "proof_target": "lower"
+      },
+      {
+        "rank": 3,
+        "id": "no_checkpoint",
+        "gap": "No checkpoint",
+        "signature": "Work redone in a run with power cuts or reboots: items produced again",
+        "severity": "medium",
+        "affected": 46,
+        "affected_unit": "items",
+        "affected_of": 1080,
+        "affected_pct": 4.3,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "work_redone_items",
+              "value": 81
+            },
+            {
+              "name": "interruptions",
+              "value": 2
+            },
+            {
+              "name": "work_redone_per_interruption",
+              "value": 40.5
+            },
+            {
+              "name": "faults.power_cut",
+              "value": 1
+            },
+            {
+              "name": "faults.reboot",
+              "value": 1
+            }
+          ],
+          "cause_links_listed": 35,
+          "last_faults": [
+            {
+              "name": "link_down",
+              "value": 21
+            },
+            {
+              "name": "model_file_flip",
+              "value": 14
+            }
+          ],
+          "examples": [
+            {
+              "item": "item-00002",
+              "problem": "redone",
+              "node": "harshedge-worker3",
+              "at_s": 53.403,
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 4.712
+            },
+            {
+              "item": "item-00005",
+              "problem": "redone",
+              "node": "harshedge-worker3",
+              "at_s": 58.524,
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 9.833
+            },
+            {
+              "item": "item-00008",
+              "problem": "redone",
+              "node": "harshedge-worker3",
+              "at_s": 58.62,
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 9.929
+            },
+            {
+              "item": "item-00011",
+              "problem": "redone",
+              "node": "harshedge-worker3",
+              "at_s": 58.717,
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 10.026
+            },
+            {
+              "item": "item-00014",
+              "problem": "redone",
+              "node": "harshedge-worker3",
+              "at_s": 58.814,
+              "fault": "model_file_flip",
+              "fault_at_s": 48.691,
+              "gap_s": 10.123
+            }
+          ],
+          "notes": [
+            "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only."
+          ]
+        },
+        "fix": "Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.",
+        "proof": {
+          "name": "work_redone_per_interruption",
+          "value": 40.5
+        },
+        "proof_target": "0"
+      },
+      {
+        "rank": 4,
+        "id": "no_atomic_update",
+        "gap": "No atomic update",
+        "signature": "Update outcome = broken: after a model update the node sent no valid result",
+        "severity": "high",
+        "affected": 1,
+        "affected_unit": "node updates",
+        "affected_of": 9,
+        "affected_pct": 11.1,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "updates.broken",
+              "value": 1
+            },
+            {
+              "name": "updates.applied",
+              "value": 8
+            },
+            {
+              "name": "updates.rolled_back",
+              "value": 0
+            },
+            {
+              "name": "updates.left_on_old",
+              "value": 0
+            }
+          ],
+          "cause_links_listed": 0,
+          "updates": [
+            {
+              "version": "v1",
+              "node": "harshedge-worker3",
+              "outcome": "broken",
+              "published_at_s": 83.074,
+              "attempted": true,
+              "attempt_at_s": 124.85
+            }
+          ],
+          "notes": [
+            "The testbed interrupts updates at process level (the node's processes stop, or the link drops, part-way through a download or switch). It does not test loss of data that was written but not yet synced to disk.",
+            "A node whose link stayed down from the update to the end of the run, or that updated too close to the end for a result to follow, also reads as broken. Check the attempt times against the fault timeline."
+          ]
+        },
+        "fix": "Download to a second slot, verify the checksum, switch atomically, and roll back to the old model when a smoke test fails.",
+        "proof": {
+          "name": "updates.broken",
+          "value": 1
+        },
+        "proof_target": "0"
+      },
+      {
+        "rank": 5,
+        "id": "no_deduplication",
+        "gap": "Delivery without de-duplication",
+        "signature": "Duplicate deliveries: the same result (same item, node and production time) received more than once",
+        "severity": "low",
+        "affected": 1,
+        "affected_unit": "items",
+        "affected_of": 1080,
+        "affected_pct": 0.1,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "duplicate_records",
+              "value": 1
+            },
+            {
+              "name": "faults.link_down",
+              "value": 6
+            },
+            {
+              "name": "interruptions",
+              "value": 2
+            }
+          ],
+          "cause_links_listed": 0,
+          "notes": [
+            "The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only."
+          ]
+        },
+        "fix": "Give every result a stable item id and drop repeats on it at the receiver, so that a re-send after a lost acknowledgement is harmless.",
+        "proof": {
+          "name": "duplicate_records",
+          "value": 1
+        },
+        "proof_target": "0"
+      }
+    ]
+  },
+  "after": {
+    "run_id": "demo-rec1-resilient",
+    "profile": "model-update-demo",
+    "workload": "resilient",
+    "fault_source": "applied",
+    "coverage": {
+      "verdict": "too_short",
+      "covered_pct": 66.7,
+      "threshold_pct": 100,
+      "phases": 3,
+      "phases_covered": 2,
+      "uncovered": [
+        {
+          "phase": "download",
+          "records": 9,
+          "link_down_hits": 0,
+          "power_cut_or_reboot_hits": 0,
+          "covered": false
+        }
+      ],
+      "message": "Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale."
+    },
+    "findings": [
+      {
+        "rank": 1,
+        "id": "fleet_version_spread",
+        "gap": "No resume or staged rollout",
+        "signature": "Fleet version spread high: more than 10% of outputs came from a model older than the latest published",
+        "severity": "high",
+        "affected": 153,
+        "affected_unit": "outputs",
+        "affected_of": 1080,
+        "affected_pct": 14.2,
+        "evidence": {
+          "numbers": [
+            {
+              "name": "fleet_version_spread.non_latest_pct",
+              "value": 14.2
+            },
+            {
+              "name": "fleet_version_spread.non_latest_outputs",
+              "value": 153
+            },
+            {
+              "name": "fleet_version_spread.outputs_with_version",
+              "value": 1080
+            },
+            {
+              "name": "fleet_version_spread.longest_split_s",
+              "value": 40.076
+            },
+            {
+              "name": "fleet_version_spread.longest_split_start_s",
+              "value": 108.877
+            },
+            {
+              "name": "updates.left_on_old",
+              "value": 0
+            }
+          ],
+          "cause_links_listed": 0,
+          "notes": [
+            "Versions seen: [v0 v1 v2]. Threshold: non-latest outputs above 10%."
+          ]
+        },
+        "fix": "Make downloads resumable, have every node report its model version, and roll out in stages.",
+        "proof": {
+          "name": "fleet_version_spread.non_latest_pct",
+          "value": 14.2
+        },
+        "proof_target": "lower"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "no_atomic_update",
+      "gap": "No atomic update",
+      "verdict": "fixed",
+      "proof_metric": "updates.broken",
+      "proof_target": "0",
+      "before": 1,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 1,
+      "affected_after": 0,
+      "affected_unit": "node updates"
+    },
+    {
+      "id": "fleet_version_spread",
+      "gap": "No resume or staged rollout",
+      "verdict": "regressed",
+      "proof_metric": "fleet_version_spread.non_latest_pct",
+      "proof_target": "lower",
+      "before": 1.9,
+      "after": 14.2,
+      "found_before": false,
+      "found_after": true,
+      "affected_before": 0,
+      "affected_after": 153,
+      "affected_unit": "outputs",
+      "note": "New: not found in the before run."
+    },
+    {
+      "id": "no_deduplication",
+      "gap": "Delivery without de-duplication",
+      "verdict": "fixed",
+      "proof_metric": "duplicate_records",
+      "proof_target": "0",
+      "before": 1,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 1,
+      "affected_after": 0,
+      "affected_unit": "items"
+    },
+    {
+      "id": "model_not_verified",
+      "gap": "Model file not verified",
+      "verdict": "fixed",
+      "proof_metric": "wrong_by_cause.model_corrupted",
+      "proof_target": "0",
+      "before": 155,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 155,
+      "affected_after": 0,
+      "affected_unit": "items"
+    },
+    {
+      "id": "no_degraded_mode",
+      "gap": "No degraded mode",
+      "verdict": "fixed",
+      "proof_metric": "deadlines.missed_items_throttled",
+      "proof_target": "lower",
+      "before": 88,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 88,
+      "affected_after": 0,
+      "affected_unit": "items"
+    },
+    {
+      "id": "no_checkpoint",
+      "gap": "No checkpoint",
+      "verdict": "fixed",
+      "proof_metric": "work_redone_per_interruption",
+      "proof_target": "0",
+      "before": 40.5,
+      "after": 0,
+      "found_before": true,
+      "found_after": false,
+      "affected_before": 46,
+      "affected_after": 0,
+      "affected_unit": "items"
+    }
+  ],
+  "counts": {
+    "fixed": 5,
+    "regressed": 1
+  },
+  "notes": [
+    "The runs are of different workloads (\"naive\" and \"resilient\").",
+    "Before run: Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.",
+    "After run: Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale. A verdict of fixed from this run is weaker for it."
+  ]
+}

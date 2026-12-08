@@ -1,0 +1,31 @@
+# Illustrative defaults, not calibrated against field data.
+name: drone-fleet
+description: Drones on patchy cellular. Random dropouts, fleet-wide outages, battery swaps that cut power.
+time_scale: 1
+seed: 42
+link:
+  mode: random
+  mean_up_s: 600
+  mean_down_s: 45
+  fleet_outages_per_hour: 1
+  fleet_outage_s: 90    # many drones dropping off at once
+  up:
+    delay_ms: 80
+    jitter_ms: 30
+    loss_pct: 2
+    bandwidth_kbps: 5000
+power:
+  normal_budget_pct: 100
+  cuts_per_node_hour: 1.5   # battery swap, unclean shutdown
+  cut_down_s: 300
+heat:
+  ambient_c: 30
+  rise_c_per_s: 0.08
+  cool_per_s: 0.0012
+  throttle_at_c: 80
+  resume_at_c: 70
+  throttle_cap_pct: 50
+corruption:
+  bit_flips_per_node_hour: 0.02
+  reboots_per_node_hour: 0.2
+  reboot_down_s: 30

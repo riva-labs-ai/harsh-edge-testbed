@@ -1,0 +1,11 @@
+/bin/
+.harshedge/
+*.test
+*.out
+.DS_Store
+# Python byte code from the example's tests
+__pycache__/
+*.pyc
+# Output of the commands in the README when run from the repository root
+/records.jsonl
+/link.yaml

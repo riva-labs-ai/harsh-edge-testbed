@@ -12,6 +12,10 @@ link:
     jitter_ms: 80
     loss_pct: 1
     bandwidth_kbps: 2000
+    # TCP throughput measured over this shaped link on the kind cluster (cubic,
+    # pod MTU 1500): 530 to 750 kbit/s. The model download time is computed
+    # from it, not from bandwidth_kbps: 400 MB takes about 4900 s, not 1600 s.
+    effective_kbps: 650
 power:
   normal_budget_pct: 100
   cycle_period_s: 86400   # solar day
@@ -31,3 +35,10 @@ corruption:
   bit_flips_per_node_hour: 0.01
   reboots_per_node_hour: 0.02
   reboot_down_s: 180
+  model_file_share_pct: 50   # share of bit flips aimed at the model file instead of other stored data
+model:
+  size_mb: 400               # with the link rate this gives the download time
+  updates_per_day: 1
+  update_at_risk: true      # at least one download per run is hit by a power cut or a link drop
+  endpoint: local           # local or remote; remote means the model is served over the link
+  accelerator_cap_follows_cpu: true

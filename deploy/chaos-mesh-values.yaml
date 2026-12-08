@@ -1,0 +1,30 @@
+# Helm values for Chaos Mesh 2.8.9 on the harshedge kind cluster.
+#
+# The far-side pods (collector, model server) and the Chaos Mesh controller
+# sit on the control-plane node, the one node that is never power-cut. So:
+#   - the chaos-daemon must also run there (the chart's DaemonSet does not
+#     tolerate the control-plane taint by default; without it link faults
+#     fail with "cannot find daemonIP on node ...");
+#   - the controller manager must not sit on a site node, or a power cut of
+#     that node would stop every link fault from being applied or removed.
+chaosDaemon:
+  runtime: containerd
+  socketPath: /run/containerd/containerd.sock
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+controllerManager:
+  # A namespace must carry the annotation chaos-mesh.org/inject=enabled
+  # before any chaos applies to it.
+  enableFilterNamespace: true
+  replicaCount: 1
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+dnsServer:
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+dashboard:
+  create: false

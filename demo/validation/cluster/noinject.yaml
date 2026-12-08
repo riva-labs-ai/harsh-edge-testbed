@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: ve-noinject}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: a, namespace: ve-noinject, labels: {app: ve}}
+spec:
+  nodeSelector: {kubernetes.io/hostname: harshedge-worker}
+  terminationGracePeriodSeconds: 1
+  containers: [{name: c, image: harshedge/model-update:0.1, imagePullPolicy: IfNotPresent, command: ["sleep","3600"], resources: {limits: {cpu: 100m, memory: 32Mi}}}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: b, namespace: ve-noinject, labels: {app: ve-b}}
+spec:
+  nodeSelector: {kubernetes.io/hostname: harshedge-worker2}
+  terminationGracePeriodSeconds: 1
+  containers: [{name: c, image: harshedge/model-update:0.1, imagePullPolicy: IfNotPresent, command: ["sleep","3600"], resources: {limits: {cpu: 100m, memory: 32Mi}}}]

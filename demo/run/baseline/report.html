@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh edge scorecard: model-update-demo</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#ddd;--link:#3b6fb6;--low:#d9a441;--cut:#b3402e;--reboot:#7a4fa3;--flip:#111;--throttle:#d2691e;--mflip:#c2185b;--pub:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#3a3a3a;--link:#6fa0e0;--low:#e0b860;--cut:#e0705c;--reboot:#b08adb;--flip:#fff;--throttle:#f09050;--mflip:#f06292;--pub:#66c08a}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.4rem;margin-bottom:.2rem} h2{font-size:1.1rem;margin-top:2rem}
+.muted{color:var(--muted)} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--muted)} .scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-size:11px} .lane{fill:none;stroke:var(--line)}
+.link{fill:var(--link)}.low{fill:var(--low)}.cut{fill:var(--cut)}.reboot{fill:var(--reboot)}.flip{fill:var(--flip)}
+.throttle{fill:var(--throttle)}.mflip{fill:var(--mflip)}.pub{fill:var(--pub)}.otherfault{fill:var(--muted)}
+.key span{display:inline-block;margin-right:1rem}.key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
+</style></head><body>
+<h1>Harsh edge scorecard: model-update-demo</h1>
+<p class="muted">Seed 20, 3 nodes, 420s of environment time run in 420s (time scale 1x). Faults: 6 model_published.</p>
+<p>Real workload on a cluster. The faults counted, linked and drawn here are the ones the runner applied, with times from its own clock (applied.json), not the plan. A power cut stops every process on the node at once but never loses data already handed to write(), so a missing fsync cannot be detected.</p>
+<h2>Scorecard</h2>
+<div class="scroll"><table>
+<tr><th></th><th>baseline</th></tr>
+<tr><td><strong>Completed</strong><small>Share of baseline items delivered at least once</small></td><td>100% (1080 of 1080)</td></tr>
+<tr><td><strong>Work redone</strong><small>Items done again after progress was lost, per power cut or reboot</small></td><td>0 items, no interruptions</td></tr>
+<tr><td><strong>Recovery time</strong><small>From the end of an outage, cut or reboot to the next correct result from that node</small></td><td>not measured (0 faults with no result after)</td></tr>
+<tr><td><strong>Silent errors</strong><small>Items delivered with a wrong output and no error raised</small></td><td>0 items (0% of delivered)</td></tr>
+<tr><td><strong>Data integrity</strong><small>Missing items and duplicate records at the collector</small></td><td>0 missing, 0 duplicates</td></tr>
+<tr><td><strong>Deadline misses</strong><small>Share of items with latency above their deadline, and p95 latency while throttled or on low power against the rest</small></td><td>0% (0 of 1080); p95 no samples throttled, 14ms otherwise</td></tr>
+<tr><td><strong>Update outcome</strong><small>Per published model version and node. Broken: no valid result from the node after the update until the run ended</small></td><td>9 applied, 0 rolled back, 0 left on old, 0 broken</td></tr>
+<tr><td><strong>Fleet version spread</strong><small>Longest time two nodes reported different model versions, and share of outputs from a version that was not the latest</small></td><td>longest split 3.799s; 1.9% non-latest (21 of 1080); versions v0, v1, v2</td></tr>
+<tr><td><strong>Coverage</strong><small>Share of workload steps hit by at least one link outage and at least one power cut or reboot</small></td><td>0% (0 of 3 steps) - download: 0 link, 0 power; infer: 0 link, 0 power; load: 0 link, 0 power. Too few faults reached some steps to trust this run for them.</td></tr>
+</table></div>
+<section class="gaps">
+<h2>Gap report: baseline (run demo-rec1-baseline, profile model-update-demo, applied faults)</h2>
+<p class="gap-coverage gap-coverage-too_short">Run too short to trust: coverage 0%, 0 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.</p>
+<ul class="muted"><li>Not covered: download: 0 link outages, 0 power cuts or reboots over 9 records</li><li>Not covered: infer: 0 link outages, 0 power cuts or reboots over 1080 records</li><li>Not covered: load: 0 link outages, 0 power cuts or reboots over 9 records</li></ul>
+<p>No gaps found by the rule table.</p>
+<p class="muted">Not tested by this run (absence proves nothing): In-memory queue (no link outage was applied); Delivery without de-duplication (no link outage, power cut or reboot was applied, so nothing forced a re-send); Model file not verified (no bit flip was applied); No degraded mode (no item was produced while a node was throttled or on low power); No checkpoint (no power cut or reboot was applied).</p>
+</section>
+
+<h2>Fault timeline</h2>
+<p class="key"><span><i style="background:var(--link)"></i>link down</span><span><i style="background:var(--low)"></i>power low</span><span><i style="background:var(--cut)"></i>power cut</span><span><i style="background:var(--reboot)"></i>reboot</span><span><i style="background:var(--flip)"></i>bit flip</span><span><i style="background:var(--pub)"></i>model published</span></p>
+<div class="scroll"><svg role="img" aria-label="Fault timeline per node" width="900" height="124" viewBox="-70 0 980 124">
+<text x="-66" y="4" dy="18">harshedge-worker</text><rect class="lane" x="0" y="4" width="900" height="27"/>
+<rect class="pub" x="178.43357142857144" y="4" width="2" height="27"><title>model_published on harshedge-worker at 83.269s for 0s</title></rect>
+<rect class="pub" x="606.9707142857143" y="4" width="2" height="27"><title>model_published on harshedge-worker at 283.253s for 0s</title></rect>
+<text x="-66" y="44" dy="18">harshedge-worker2</text><rect class="lane" x="0" y="44" width="900" height="27"/>
+<rect class="pub" x="178.43357142857144" y="44" width="2" height="27"><title>model_published on harshedge-worker2 at 83.269s for 0s</title></rect>
+<rect class="pub" x="606.9707142857143" y="44" width="2" height="27"><title>model_published on harshedge-worker2 at 283.253s for 0s</title></rect>
+<text x="-66" y="84" dy="18">harshedge-worker3</text><rect class="lane" x="0" y="84" width="900" height="27"/>
+<rect class="pub" x="178.43357142857144" y="84" width="2" height="27"><title>model_published on harshedge-worker3 at 83.269s for 0s</title></rect>
+<rect class="pub" x="606.9707142857143" y="84" width="2" height="27"><title>model_published on harshedge-worker3 at 283.253s for 0s</title></rect>
+</svg></div>
+<p class="muted">Generated by harshedge. Profile values are illustrative defaults, not calibrated against flight or field data.</p>
+</body></html>

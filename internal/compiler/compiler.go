@@ -8,8 +8,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/rng"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/rng"
 )
 
 // Event kinds.
@@ -19,7 +19,20 @@ const (
 	PowerCut = "power_cut" // node off without warning, then back
 	Reboot   = "reboot"    // node restarts, down for the duration
 	BitFlip  = "bit_flip"  // one corrupted bit in stored data, instant
+
+	// ModelFileFlip is one corrupted bit in the model file, instant. These are
+	// bit-flip arrivals redirected by corruption.model_file_share_pct.
+	ModelFileFlip = "model_file_flip"
+	// ModelPublished marks the moment a new model version becomes available,
+	// instant. It is not a fault. See model.go for its params.
+	ModelPublished = "model_published"
 )
+
+// IsInstant reports whether events of the kind happen at one moment and have
+// no duration.
+func IsInstant(kind string) bool {
+	return kind == BitFlip || kind == ModelFileFlip || kind == ModelPublished
+}
 
 // Event is one fault on one node. Times are run-clock seconds from the start
 // of the run, after time scaling.
@@ -47,7 +60,12 @@ type Timeline struct {
 	// converted to run-clock seconds.
 	LinkUp profile.LinkQuality `json:"link_up"`
 	Heat   profile.Heat        `json:"heat"`
-	Events []Event             `json:"events"`
+	// Model is a copy of the profile's model section, nil when it has none.
+	Model *profile.Model `json:"model,omitempty"`
+	// ModelDownloadS is the link-up time one model download needs, in
+	// run-clock seconds. It does not shrink with the time scale.
+	ModelDownloadS float64 `json:"model_download_s,omitempty"`
+	Events         []Event `json:"events"`
 }
 
 type interval struct{ start, end float64 }
@@ -83,7 +101,7 @@ func Compile(p *profile.Profile, nodes []string, envDurationS float64) (*Timelin
 
 	add := func(node, kind string, iv interval, params map[string]float64) {
 		iv.start, iv.end = math.Max(iv.start, 0), math.Min(iv.end, d)
-		if iv.end < iv.start || (iv.end == iv.start && kind != BitFlip) {
+		if iv.end < iv.start || (iv.end == iv.start && !IsInstant(kind)) {
 			return
 		}
 		tl.Events = append(tl.Events, Event{
@@ -101,8 +119,11 @@ func Compile(p *profile.Profile, nodes []string, envDurationS float64) (*Timelin
 	}
 	basePhase := rng.New(p.Seed, "fleet", "power").Float64()
 
-	for _, node := range nodes {
-		// Link.
+	// First pass: the link outages and power cuts of every node. The model
+	// plan needs them all before any event is written, because an at-risk
+	// fault may be added to one node.
+	plans := make([]*nodePlan, len(nodes))
+	for i, node := range nodes {
 		var down []interval
 		switch p.Link.Mode {
 		case "windows":
@@ -116,8 +137,36 @@ func Compile(p *profile.Profile, nodes []string, envDurationS float64) (*Timelin
 			}
 		}
 		down = append(down, fleetOutages...)
-		for _, iv := range merge(down) {
-			add(node, LinkDown, iv, nil)
+		plans[i] = &nodePlan{node: node, down: merge(down), riskDownAt: -1}
+		if p.Power.CutsPerNodeHour > 0 {
+			for _, t := range poisson(rng.New(p.Seed, node, "power-cut"), p.Power.CutsPerNodeHour, d) {
+				plans[i].cuts = append(plans[i].cuts, powerCut{t: t, downS: p.Power.CutDownS})
+			}
+		}
+		// Reboots come from their own stream; the model plan only needs to
+		// know when the node is off.
+		if c := p.Corruption; c.RebootsPerNodeHour > 0 {
+			for _, t := range poisson(rng.New(p.Seed, node, "reboot"), c.RebootsPerNodeHour, d) {
+				plans[i].reboots = append(plans[i].reboots, interval{t, t + c.RebootDownS})
+			}
+		}
+	}
+	if p.Model != nil {
+		m := *p.Model
+		tl.Model = &m
+		tl.ModelDownloadS = round(p.ModelDownloadS())
+		planModel(p, plans, d)
+	}
+
+	for _, np := range plans {
+		node := np.node
+		// Link.
+		for _, iv := range np.down {
+			var params map[string]float64
+			if iv.start == np.riskDownAt {
+				params = map[string]float64{ParamAtRisk: 1}
+			}
+			add(node, LinkDown, iv, params)
 		}
 
 		// Power cycle (eclipse, night).
@@ -129,22 +178,37 @@ func Compile(p *profile.Profile, nodes []string, envDurationS float64) (*Timelin
 			}
 		}
 		// Unannounced power cuts.
-		if pw.CutsPerNodeHour > 0 {
-			for _, t := range poisson(rng.New(p.Seed, node, "power-cut"), pw.CutsPerNodeHour, d) {
-				add(node, PowerCut, interval{t, t + pw.CutDownS}, nil)
+		for _, c := range np.cuts {
+			var params map[string]float64
+			if c.atRisk {
+				params = map[string]float64{ParamAtRisk: 1}
 			}
+			add(node, PowerCut, interval{c.t, c.t + c.downS}, params)
 		}
 		// Corruption.
 		c := p.Corruption
-		if c.RebootsPerNodeHour > 0 {
-			for _, t := range poisson(rng.New(p.Seed, node, "reboot"), c.RebootsPerNodeHour, d) {
-				add(node, Reboot, interval{t, t + c.RebootDownS}, nil)
-			}
+		for _, iv := range np.reboots {
+			add(node, Reboot, iv, nil)
 		}
 		if c.BitFlipsPerNodeHour > 0 {
-			for _, t := range poisson(rng.New(p.Seed, node, "bit-flip"), c.BitFlipsPerNodeHour, d) {
-				add(node, BitFlip, interval{t, t}, nil)
+			// The arrivals come from the same stream as before the model
+			// file existed. A second stream only decides where each flip
+			// lands, so model_file_share_pct never moves a flip in time.
+			var target *rng.Source
+			if c.ModelFileSharePct > 0 {
+				target = rng.New(p.Seed, node, "model-file-flip")
 			}
+			for _, t := range poisson(rng.New(p.Seed, node, "bit-flip"), c.BitFlipsPerNodeHour, d) {
+				kind := BitFlip
+				if target != nil && target.Float64()*100 < c.ModelFileSharePct {
+					kind = ModelFileFlip
+				}
+				add(node, kind, interval{t, t}, nil)
+			}
+		}
+		// Model updates.
+		for _, dl := range np.downloads {
+			add(node, ModelPublished, interval{dl.pub, dl.pub}, dl.params(scale, d))
 		}
 	}
 

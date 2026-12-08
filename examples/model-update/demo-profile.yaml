@@ -1,0 +1,54 @@
+# Compressed demo profile for the model-update example. It is NOT a model of
+# a real site. The rates are chosen so that one run of seven minutes on a
+# laptop holds everything the example is about: two model updates, a power
+# cut in the middle of a download, link outages, a low-power period, a reboot
+# and bit flips in the model file. A real site sees these over days or
+# months; see the built-in profiles for values in that range.
+#
+# Run it at time scale 1 (the default): the model download is real and cannot
+# be compressed, so a higher scale would only crowd more faults into it.
+#
+# The seed was picked, among the first 200, as the first one whose schedule
+# for the three kind workers (run of 7m) has: exactly two updates, the first between 40 and
+# 100 s, the at-risk fault of a download as a power cut, at least one link
+# outage, and a model file flip followed by a power cut or reboot on the same
+# node. Other seeds are equally valid profiles; they just show less in one run.
+name: model-update-demo
+description: Compressed demo for the model-update example. Seven minutes hold two updates, a power cut mid-download, link outages and model file flips. Not a real site.
+time_scale: 1
+seed: 20
+link:
+  mode: random
+  mean_up_s: 150
+  mean_down_s: 15
+  up:
+    delay_ms: 40            # one way: applied on the far side, towards the site
+    jitter_ms: 5
+    loss_pct: 0.2
+    bandwidth_kbps: 1000    # a 3 MB model needs about 24 s
+power:
+  normal_budget_pct: 100
+  cycle_period_s: 240
+  cycle_low_s: 60
+  low_budget_pct: 50
+  phase_spread: 1
+  cuts_per_node_hour: 5
+  cut_down_s: 25
+heat:                       # off: the example uses too little CPU to heat a node
+  ambient_c: 25
+  rise_c_per_s: 0
+  cool_per_s: 0
+  throttle_at_c: 0
+  resume_at_c: 0
+  throttle_cap_pct: 100
+corruption:
+  bit_flips_per_node_hour: 25
+  reboots_per_node_hour: 3
+  reboot_down_s: 12
+  model_file_share_pct: 100 # every flip is aimed at the model file
+model:
+  size_mb: 3
+  updates_per_day: 432      # one every 200 s
+  update_at_risk: true
+  endpoint: local
+  accelerator_cap_follows_cpu: false

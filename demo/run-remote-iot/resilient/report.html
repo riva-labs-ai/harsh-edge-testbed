@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh edge scorecard: remote-site-agent</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#ddd;--link:#3b6fb6;--low:#d9a441;--cut:#b3402e;--reboot:#7a4fa3;--flip:#111;--throttle:#d2691e;--mflip:#c2185b;--pub:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#3a3a3a;--link:#6fa0e0;--low:#e0b860;--cut:#e0705c;--reboot:#b08adb;--flip:#fff;--throttle:#f09050;--mflip:#f06292;--pub:#66c08a}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.4rem;margin-bottom:.2rem} h2{font-size:1.1rem;margin-top:2rem}
+.muted{color:var(--muted)} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--muted)} .scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-size:11px} .lane{fill:none;stroke:var(--line)}
+.link{fill:var(--link)}.low{fill:var(--low)}.cut{fill:var(--cut)}.reboot{fill:var(--reboot)}.flip{fill:var(--flip)}
+.throttle{fill:var(--throttle)}.mflip{fill:var(--mflip)}.pub{fill:var(--pub)}.otherfault{fill:var(--muted)}
+.key span{display:inline-block;margin-right:1rem}.key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
+</style></head><body>
+<h1>Harsh edge scorecard: remote-site-agent</h1>
+<p class="muted">Seed 42, 3 nodes, 86400s of environment time run in 300s (time scale 288x). Faults: 13 link_down, 3 power_low, 4 power_cut, 3 reboot.</p>
+<p>Real workload on a cluster. The faults counted, linked and drawn here are the ones the runner applied, with times from its own clock (applied.json), not the plan. A power cut stops every process on the node at once but never loses data already handed to write(), so a missing fsync cannot be detected.</p>
+<h2>Scorecard</h2>
+<div class="scroll"><table>
+<tr><th></th><th>resilient</th></tr>
+<tr><td><strong>Completed</strong><small>Share of baseline items delivered at least once</small></td><td>100% (360 of 360)</td></tr>
+<tr><td><strong>Work redone</strong><small>Items done again after progress was lost, per power cut or reboot</small></td><td>0 per interruption (0 items, 7 interruptions)</td></tr>
+<tr><td><strong>Recovery time</strong><small>From the end of an outage, cut or reboot to the next correct result from that node</small></td><td>median 7.1s, max 34.4s (13 measured, 6 with no result after)</td></tr>
+<tr><td><strong>Silent errors</strong><small>Items delivered with a wrong output and no error raised</small></td><td>0 items (0% of delivered)</td></tr>
+<tr><td><strong>Data integrity</strong><small>Missing items and duplicate records at the collector</small></td><td>0 missing, 0 duplicates</td></tr>
+<tr><td><strong>Coverage</strong><small>Share of workload steps hit by at least one link outage and at least one power cut or reboot</small></td><td>100% (1 of 1 step) - act: 9 link, 4 power</td></tr>
+</table></div>
+<section class="gaps">
+<h2>Gap report: resilient (run iot-v1-resilient, profile remote-site-agent, applied faults)</h2>
+<p class="gap-coverage gap-coverage-trusted">Coverage 100%: 1 of 1 step hit by at least one link outage and one power cut or reboot (threshold 100%). The run is long enough to trust.</p>
+<p>No gaps found by the rule table.</p>
+<p class="muted">Not tested by this run (absence proves nothing): No atomic update (no model update was published during the run); No resume or staged rollout (the records carry no model_version); Model file not verified (no bit flip was applied); No model version check (no model update was published during the run); No degraded mode (the records carry no deadline).</p>
+</section>
+
+<h2>Fault timeline</h2>
+<p class="key"><span><i style="background:var(--link)"></i>link down</span><span><i style="background:var(--low)"></i>power low</span><span><i style="background:var(--cut)"></i>power cut</span><span><i style="background:var(--reboot)"></i>reboot</span><span><i style="background:var(--flip)"></i>bit flip</span></p>
+<div class="scroll"><svg role="img" aria-label="Fault timeline per node" width="900" height="124" viewBox="-70 0 980 124">
+<text x="-66" y="4" dy="18">harshedge-worker</text><rect class="lane" x="0" y="4" width="900" height="27"/>
+<rect class="link" x="10.197" y="4" width="50.831999999999994" height="8"><title>link_down on harshedge-worker at 3.399s for 16.944s</title></rect>
+<rect class="cut" x="207.138" y="22" width="6.678" height="8"><title>power_cut on harshedge-worker at 69.046s for 2.226s</title></rect>
+<rect class="low" x="227.26200000000003" y="13" width="450.48900000000003" height="8"><title>power_low on harshedge-worker at 75.754s for 150.163s</title></rect>
+<rect class="link" x="282.54299999999995" y="4" width="8.763" height="8"><title>link_down on harshedge-worker at 94.181s for 2.921s</title></rect>
+<rect class="cut" x="283.032" y="22" width="6.6240000000000006" height="8"><title>power_cut on harshedge-worker at 94.344s for 2.208s</title></rect>
+<rect class="link" x="475.08299999999997" y="4" width="2.28" height="8"><title>link_down on harshedge-worker at 158.361s for 0.76s</title></rect>
+<rect class="cut" x="562.7400000000001" y="22" width="6.5729999999999995" height="8"><title>power_cut on harshedge-worker at 187.58s for 2.191s</title></rect>
+<rect class="link" x="597.6690000000001" y="4" width="69.705" height="8"><title>link_down on harshedge-worker at 199.223s for 23.235s</title></rect>
+<text x="-66" y="44" dy="18">harshedge-worker2</text><rect class="lane" x="0" y="44" width="900" height="27"/>
+<rect class="low" x="227.601" y="53" width="450.456" height="8"><title>power_low on harshedge-worker2 at 75.867s for 150.152s</title></rect>
+<rect class="link" x="282.33" y="44" width="3.153" height="8"><title>link_down on harshedge-worker2 at 94.11s for 1.051s</title></rect>
+<rect class="link" x="475.884" y="44" width="57.19500000000001" height="8"><title>link_down on harshedge-worker2 at 158.628s for 19.065s</title></rect>
+<rect class="cut" x="504.468" y="62" width="6.66" height="8"><title>power_cut on harshedge-worker2 at 168.156s for 2.22s</title></rect>
+<rect class="reboot" x="676.206" y="62" width="2.412" height="8"><title>reboot on harshedge-worker2 at 225.402s for 0.804s</title></rect>
+<rect class="link" x="719.874" y="44" width="27.804000000000002" height="8"><title>link_down on harshedge-worker2 at 239.958s for 9.268s</title></rect>
+<rect class="link" x="892.665" y="44" width="2.274" height="8"><title>link_down on harshedge-worker2 at 297.555s for 0.758s</title></rect>
+<text x="-66" y="84" dy="18">harshedge-worker3</text><rect class="lane" x="0" y="84" width="900" height="27"/>
+<rect class="link" x="103.215" y="84" width="15.681000000000003" height="8"><title>link_down on harshedge-worker3 at 34.405s for 5.227s</title></rect>
+<rect class="link" x="142.146" y="84" width="39.189" height="8"><title>link_down on harshedge-worker3 at 47.382s for 13.063s</title></rect>
+<rect class="low" x="227.90699999999995" y="93" width="450.48299999999995" height="8"><title>power_low on harshedge-worker3 at 75.969s for 150.161s</title></rect>
+<rect class="link" x="265.458" y="84" width="33.591" height="8"><title>link_down on harshedge-worker3 at 88.486s for 11.197s</title></rect>
+<rect class="reboot" x="632.034" y="102" width="2.1959999999999997" height="8"><title>reboot on harshedge-worker3 at 210.678s for 0.732s</title></rect>
+<rect class="link" x="650.397" y="84" width="49.794" height="8"><title>link_down on harshedge-worker3 at 216.799s for 16.598s</title></rect>
+<rect class="reboot" x="762.726" y="102" width="2.25" height="8"><title>reboot on harshedge-worker3 at 254.242s for 0.75s</title></rect>
+<rect class="link" x="870.0360000000001" y="84" width="29.970000000000002" height="8"><title>link_down on harshedge-worker3 at 290.012s for 9.99s</title></rect>
+</svg></div>
+<p class="muted">Generated by harshedge. Profile values are illustrative defaults, not calibrated against flight or field data.</p>
+</body></html>

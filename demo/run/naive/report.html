@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh edge scorecard: model-update-demo</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#ddd;--link:#3b6fb6;--low:#d9a441;--cut:#b3402e;--reboot:#7a4fa3;--flip:#111;--throttle:#d2691e;--mflip:#c2185b;--pub:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#3a3a3a;--link:#6fa0e0;--low:#e0b860;--cut:#e0705c;--reboot:#b08adb;--flip:#fff;--throttle:#f09050;--mflip:#f06292;--pub:#66c08a}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.4rem;margin-bottom:.2rem} h2{font-size:1.1rem;margin-top:2rem}
+.muted{color:var(--muted)} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--muted)} .scroll{overflow-x:auto}
+svg text{fill:var(--muted);font-size:11px} .lane{fill:none;stroke:var(--line)}
+.link{fill:var(--link)}.low{fill:var(--low)}.cut{fill:var(--cut)}.reboot{fill:var(--reboot)}.flip{fill:var(--flip)}
+.throttle{fill:var(--throttle)}.mflip{fill:var(--mflip)}.pub{fill:var(--pub)}.otherfault{fill:var(--muted)}
+.key span{display:inline-block;margin-right:1rem}.key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
+</style></head><body>
+<h1>Harsh edge scorecard: model-update-demo</h1>
+<p class="muted">Seed 20, 3 nodes, 420s of environment time run in 420s (time scale 1x). Faults: 6 link_down, 6 power_low, 1 power_cut, 1 reboot, 10 model_file_flip, 6 model_published.</p>
+<p>Real workload on a cluster. The faults counted, linked and drawn here are the ones the runner applied, with times from its own clock (applied.json), not the plan. A power cut stops every process on the node at once but never loses data already handed to write(), so a missing fsync cannot be detected.</p>
+<h2>Scorecard</h2>
+<div class="scroll"><table>
+<tr><th></th><th>naive</th></tr>
+<tr><td><strong>Completed</strong><small>Share of baseline items delivered at least once</small></td><td>93.6% (1011 of 1080)</td></tr>
+<tr><td><strong>Work redone</strong><small>Items done again after progress was lost, per power cut or reboot</small></td><td>40.5 per interruption (81 items, 2 interruptions)</td></tr>
+<tr><td><strong>Recovery time</strong><small>From the end of an outage, cut or reboot to the next correct result from that node</small></td><td>median 7.5s, max 192.6s (8 measured, 0 with no result after)</td></tr>
+<tr><td><strong>Silent errors</strong><small>Items delivered with a wrong output and no error raised</small></td><td>155 items (15.3% of delivered)</td></tr>
+<tr><td><strong>Data integrity</strong><small>Missing items and duplicate records at the collector</small></td><td>69 missing (0 lost, 69 not reached by the end), 1 duplicate</td></tr>
+<tr><td><strong>Wrong answers by cause</strong><small>Silent errors split by evidence in the record: corrupted model file, stale model version, produced while throttled, other</small></td><td>155 model_corrupted</td></tr>
+<tr><td><strong>Deadline misses</strong><small>Share of items with latency above their deadline, and p95 latency while throttled or on low power against the rest</small></td><td>18.2% (184 of 1011); p95 22582.1ms throttled, 10805.8ms otherwise</td></tr>
+<tr><td><strong>Update outcome</strong><small>Per published model version and node. Broken: no valid result from the node after the update until the run ended</small></td><td>8 applied, 0 rolled back, 0 left on old, 1 broken</td></tr>
+<tr><td><strong>Fleet version spread</strong><small>Longest time two nodes reported different model versions, and share of outputs from a version that was not the latest</small></td><td>longest split 20.735s; 1.9% non-latest (21 of 1092); versions v0, v1, v2</td></tr>
+<tr><td><strong>Cause links</strong><small>Wrong, late, missing, duplicated and redone items, and the most recent fault on their node</small></td><td>455: 1 duplicate, 184 late, 69 missing, 46 redone, 155 wrong. Last fault before: 159 link_down, 201 model_file_flip, 95 power_low</td></tr>
+<tr><td><strong>Coverage</strong><small>Share of workload steps hit by at least one link outage and at least one power cut or reboot</small></td><td>66.7% (2 of 3 steps) - download: 0 link, 0 power; infer: 5 link, 2 power; load: 1 link, 2 power. Too few faults reached some steps to trust this run for them.</td></tr>
+</table></div>
+<section class="gaps">
+<h2>Gap report: naive (run demo-rec1-naive, profile model-update-demo, applied faults)</h2>
+<p class="gap-coverage gap-coverage-too_short">Run too short to trust: coverage 66.7%, 2 of 3 steps hit by at least one link outage and one power cut or reboot (threshold 100%). A gap missing from this report may only mean no fault reached that step. Run longer or raise the time scale.</p>
+<ul class="muted"><li>Not covered: download: 0 link outages, 0 power cuts or reboots over 8 records</li></ul>
+<p>5 gaps found, ranked by items affected.</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>Gap</th><th>Evidence</th><th>Fix</th><th>Proof on re-run</th></tr>
+<tr class="gap gap-high" id="gap-model_not_verified"><td>1</td><td><strong>Model file not verified</strong><small>high: 155 items (14.4% of 1080)</small><small>Silent errors with cause model_corrupted: wrong outputs from a model file whose checksum differs from the published one</small></td><td>wrong_by_cause.model_corrupted = 155; silent_error_items = 155; caught_error_items = 0; faults.model_file_flip = 10; faults.bit_flip = 0<small>The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.</small></td><td>Check the model file&#39;s checksum before loading it and keep a known-good copy to fall back to.</td><td>wrong_by_cause.model_corrupted = 155 now; a re-run must show 0</td></tr>
+<tr class="gap gap-medium" id="gap-no_degraded_mode"><td>2</td><td><strong>No degraded mode</strong><small>medium: 88 items (8.7% of 1011)</small><small>Deadline misses with cause during_throttle: items produced too late while the node&#39;s CPU was capped</small></td><td>deadlines.missed_items_throttled = 88; deadlines.missed_items = 184; deadlines.items_with_deadline = 1011; deadlines.p95_latency_ms_throttled = 22582.1; deadlines.p95_latency_ms_not_throttled = 10805.8; degraded_items = 0; faults.throttle = 0; faults.power_low = 6<small>most recent fault before, over 38 listed cause links: 3 link_down, 5 model_file_flip, 30 power_low</small><small>item-00123 late on harshedge-worker at 30.802s, cause during_throttle; most recent fault link_down at 26.396s, ended 0.122s earlier</small><small>item-00126 late on harshedge-worker at 30.896s, cause during_throttle; most recent fault link_down at 26.396s, ended 0.216s earlier</small><small>item-00129 late on harshedge-worker at 30.994s, cause during_throttle; most recent fault link_down at 26.396s, ended 0.314s earlier</small><small>item-00005 late on harshedge-worker3 at 58.524s, cause during_throttle; most recent fault model_file_flip at 48.691s, ended 9.833s earlier</small><small>item-00008 late on harshedge-worker3 at 58.62s, cause during_throttle; most recent fault model_file_flip at 48.691s, ended 9.929s earlier</small><small>The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.</small><small>deadlines.missed_items_throttled counts the items whose first late result was produced while the node was throttled or on low power, whatever model version the node ran.</small></td><td>Switch to a smaller fallback model under a CPU cap, schedule by deadline, and read the environment API to see the cap coming.</td><td>deadlines.missed_items_throttled = 88 now; a re-run must show a lower figure</td></tr>
+<tr class="gap gap-medium" id="gap-no_checkpoint"><td>3</td><td><strong>No checkpoint</strong><small>medium: 46 items (4.3% of 1080)</small><small>Work redone in a run with power cuts or reboots: items produced again</small></td><td>work_redone_items = 81; interruptions = 2; work_redone_per_interruption = 40.5; faults.power_cut = 1; faults.reboot = 1<small>most recent fault before, over 35 listed cause links: 21 link_down, 14 model_file_flip</small><small>item-00002 redone on harshedge-worker3 at 53.403s; most recent fault model_file_flip at 48.691s, ended 4.712s earlier</small><small>item-00005 redone on harshedge-worker3 at 58.524s; most recent fault model_file_flip at 48.691s, ended 9.833s earlier</small><small>item-00008 redone on harshedge-worker3 at 58.62s; most recent fault model_file_flip at 48.691s, ended 9.929s earlier</small><small>item-00011 redone on harshedge-worker3 at 58.717s; most recent fault model_file_flip at 48.691s, ended 10.026s earlier</small><small>item-00014 redone on harshedge-worker3 at 58.814s; most recent fault model_file_flip at 48.691s, ended 10.123s earlier</small><small>The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.</small></td><td>Checkpoint after each item and spool finished results to disk, so a restart resumes where it stopped.</td><td>work_redone_per_interruption = 40.5 now; a re-run must show 0</td></tr>
+<tr class="gap gap-high" id="gap-no_atomic_update"><td>4</td><td><strong>No atomic update</strong><small>high: 1 node updates (11.1% of 9)</small><small>Update outcome = broken: after a model update the node sent no valid result</small></td><td>updates.broken = 1; updates.applied = 8; updates.rolled_back = 0; updates.left_on_old = 0<small>update:v1 on harshedge-worker3: broken, published at 83.074s, attempted at 124.85s</small><small>The testbed interrupts updates at process level (the node&#39;s processes stop, or the link drops, part-way through a download or switch). It does not test loss of data that was written but not yet synced to disk.</small><small>A node whose link stayed down from the update to the end of the run, or that updated too close to the end for a result to follow, also reads as broken. Check the attempt times against the fault timeline.</small></td><td>Download to a second slot, verify the checksum, switch atomically, and roll back to the old model when a smoke test fails.</td><td>updates.broken = 1 now; a re-run must show 0</td></tr>
+<tr class="gap gap-low" id="gap-no_deduplication"><td>5</td><td><strong>Delivery without de-duplication</strong><small>low: 1 items (0.1% of 1080)</small><small>Duplicate deliveries: the same result (same item, node and production time) received more than once</small></td><td>duplicate_records = 1; faults.link_down = 6; interruptions = 2<small>The scorecard lists only the first 100 of 455 cause links, so the examples and last-fault counts cover the earliest problems only.</small></td><td>Give every result a stable item id and drop repeats on it at the receiver, so that a re-send after a lost acknowledgement is harmless.</td><td>duplicate_records = 1 now; a re-run must show 0</td></tr>
+</table></div>
+</section>
+
+<h2>Cause links: naive</h2>
+<p class="muted">Showing 20 of 455, earliest first. The cause is decided by evidence in the record; the fault is the most recent one on that node, which may or may not be the cause.</p>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Problem</th><th>Node</th><th>At</th><th>Cause</th><th>Most recent fault</th><th>Gap</th></tr>
+<tr><td>item-00123</td><td>late</td><td>harshedge-worker</td><td>30.802s</td><td>during_throttle</td><td>link_down at 26.396s</td><td>0.122s</td></tr>
+<tr><td>item-00126</td><td>late</td><td>harshedge-worker</td><td>30.896s</td><td>during_throttle</td><td>link_down at 26.396s</td><td>0.216s</td></tr>
+<tr><td>item-00129</td><td>late</td><td>harshedge-worker</td><td>30.994s</td><td>during_throttle</td><td>link_down at 26.396s</td><td>0.314s</td></tr>
+<tr><td>item-00002</td><td>redone</td><td>harshedge-worker3</td><td>53.403s</td><td></td><td>model_file_flip at 48.691s</td><td>4.712s</td></tr>
+<tr><td>item-00005</td><td>late</td><td>harshedge-worker3</td><td>58.524s</td><td>during_throttle</td><td>model_file_flip at 48.691s</td><td>9.833s</td></tr>
+<tr><td>item-00005</td><td>redone</td><td>harshedge-worker3</td><td>58.524s</td><td></td><td>model_file_flip at 48.691s</td><td>9.833s</td></tr>
+<tr><td>item-00008</td><td>late</td><td>harshedge-worker3</td><td>58.62s</td><td>during_throttle</td><td>model_file_flip at 48.691s</td><td>9.929s</td></tr>
+<tr><td>item-00008</td><td>redone</td><td>harshedge-worker3</td><td>58.62s</td><td></td><td>model_file_flip at 48.691s</td><td>9.929s</td></tr>
+<tr><td>item-00011</td><td>late</td><td>harshedge-worker3</td><td>58.717s</td><td>during_throttle</td><td>model_file_flip at 48.691s</td><td>10.026s</td></tr>
+<tr><td>item-00011</td><td>redone</td><td>harshedge-worker3</td><td>58.717s</td><td></td><td>model_file_flip at 48.691s</td><td>10.026s</td></tr>
+<tr><td>item-00014</td><td>late</td><td>harshedge-worker3</td><td>58.814s</td><td>during_throttle</td><td>model_file_flip at 48.691s</td><td>10.123s</td></tr>
+<tr><td>item-00014</td><td>redone</td><td>harshedge-worker3</td><td>58.814s</td><td></td><td>model_file_flip at 48.691s</td><td>10.123s</td></tr>
+<tr><td>item-00017</td><td>late</td><td>harshedge-worker3</td><td>58.909s</td><td>during_throttle</td><td>model_file_flip at 48.691s</td><td>10.218s</td></tr>
+<tr><td>item-00017</td><td>redone</td><td>harshedge-worker3</td><td>58.909s</td><td></td><td>model_file_flip at 48.691s</td><td>10.218s</td></tr>
+<tr><td>item-00020</td><td>redone</td><td>harshedge-worker3</td><td>59.404s</td><td></td><td>model_file_flip at 48.691s</td><td>10.713s</td></tr>
+<tr><td>item-00023</td><td>redone</td><td>harshedge-worker3</td><td>60.405s</td><td></td><td>model_file_flip at 48.691s</td><td>11.714s</td></tr>
+<tr><td>item-00026</td><td>redone</td><td>harshedge-worker3</td><td>61.409s</td><td></td><td>model_file_flip at 48.691s</td><td>12.718s</td></tr>
+<tr><td>item-00029</td><td>redone</td><td>harshedge-worker3</td><td>62.401s</td><td></td><td>link_down at 62.208s</td><td>0s</td></tr>
+<tr><td>item-00032</td><td>redone</td><td>harshedge-worker3</td><td>63.622s</td><td></td><td>link_down at 62.208s</td><td>0.282s</td></tr>
+<tr><td>item-00035</td><td>redone</td><td>harshedge-worker3</td><td>64.404s</td><td></td><td>link_down at 62.208s</td><td>1.064s</td></tr>
+</table></div>
+<h2>Fault timeline</h2>
+<p class="key"><span><i style="background:var(--link)"></i>link down</span><span><i style="background:var(--low)"></i>power low</span><span><i style="background:var(--cut)"></i>power cut</span><span><i style="background:var(--reboot)"></i>reboot</span><span><i style="background:var(--flip)"></i>bit flip</span><span><i style="background:var(--mflip)"></i>model file flip</span><span><i style="background:var(--pub)"></i>model published</span></p>
+<div class="scroll"><svg role="img" aria-label="Fault timeline per node" width="900" height="124" viewBox="-70 0 980 124">
+<text x="-66" y="4" dy="18">harshedge-worker</text><rect class="lane" x="0" y="4" width="900" height="27"/>
+<rect class="low" x="12.979285714285716" y="13" width="130.48285714285714" height="8"><title>power_low on harshedge-worker at 6.057s for 60.892s</title></rect>
+<rect class="link" x="56.56285714285715" y="4" width="9.18" height="8"><title>link_down on harshedge-worker at 26.396s for 4.284s</title></rect>
+<rect class="pub" x="178.01571428571427" y="4" width="2" height="27"><title>model_published on harshedge-worker at 83.074s for 0s</title></rect>
+<rect class="link" x="318.615" y="4" width="41.022857142857134" height="8"><title>link_down on harshedge-worker at 148.687s for 19.144s</title></rect>
+<rect class="low" x="527.2671428571429" y="13" width="128.73214285714286" height="8"><title>power_low on harshedge-worker at 246.058s for 60.075s</title></rect>
+<rect class="pub" x="606.6535714285715" y="4" width="2" height="27"><title>model_published on harshedge-worker at 283.105s for 0s</title></rect>
+<rect class="link" x="719.8221428571428" y="4" width="19.373571428571427" height="8"><title>link_down on harshedge-worker at 335.917s for 9.041s</title></rect>
+<text x="-66" y="44" dy="18">harshedge-worker2</text><rect class="lane" x="0" y="44" width="900" height="27"/>
+<rect class="mflip" x="101.64214285714286" y="44" width="2" height="27"><title>model_file_flip on harshedge-worker2 at 47.433s for 0s</title></rect>
+<rect class="mflip" x="176.0142857142857" y="44" width="2" height="27"><title>model_file_flip on harshedge-worker2 at 82.14s for 0s</title></rect>
+<rect class="pub" x="178.01571428571427" y="44" width="2" height="27"><title>model_published on harshedge-worker2 at 83.074s for 0s</title></rect>
+<rect class="low" x="232.78285714285715" y="53" width="128.72357142857143" height="8"><title>power_low on harshedge-worker2 at 108.632s for 60.071s</title></rect>
+<rect class="pub" x="606.6535714285715" y="44" width="2" height="27"><title>model_published on harshedge-worker2 at 283.105s for 0s</title></rect>
+<rect class="mflip" x="669.4735714285714" y="44" width="2" height="27"><title>model_file_flip on harshedge-worker2 at 312.421s for 0s</title></rect>
+<rect class="mflip" x="683.2992857142857" y="44" width="2" height="27"><title>model_file_flip on harshedge-worker2 at 318.873s for 0s</title></rect>
+<rect class="low" x="747.06" y="53" width="128.745" height="8"><title>power_low on harshedge-worker2 at 348.628s for 60.081s</title></rect>
+<text x="-66" y="84" dy="18">harshedge-worker3</text><rect class="lane" x="0" y="84" width="900" height="27"/>
+<rect class="reboot" x="69.71785714285714" y="102" width="26.059285714285714" height="8"><title>reboot on harshedge-worker3 at 32.535s for 12.161s</title></rect>
+<rect class="low" x="100.61571428571429" y="93" width="128.72357142857143" height="8"><title>power_low on harshedge-worker3 at 46.954s for 60.071s</title></rect>
+<rect class="mflip" x="104.33785714285715" y="84" width="2" height="27"><title>model_file_flip on harshedge-worker3 at 48.691s for 0s</title></rect>
+<rect class="link" x="133.30285714285714" y="84" width="2.4257142857142857" height="8"><title>link_down on harshedge-worker3 at 62.208s for 1.132s</title></rect>
+<rect class="pub" x="178.01571428571427" y="84" width="2" height="27"><title>model_published on harshedge-worker3 at 83.074s for 0s</title></rect>
+<rect class="mflip" x="178.7057142857143" y="84" width="2" height="27"><title>model_file_flip on harshedge-worker3 at 83.396s for 0s</title></rect>
+<rect class="cut" x="204.26571428571427" y="102" width="53.918571428571425" height="8"><title>power_cut on harshedge-worker3 at 95.324s for 25.162s</title></rect>
+<rect class="link" x="236.51142857142855" y="84" width="13.44" height="8"><title>link_down on harshedge-worker3 at 110.372s for 6.272s</title></rect>
+<rect class="mflip" x="267.21" y="84" width="2" height="27"><title>model_file_flip on harshedge-worker3 at 124.698s for 0s</title></rect>
+<rect class="mflip" x="355.395" y="84" width="2" height="27"><title>model_file_flip on harshedge-worker3 at 165.851s for 0s</title></rect>
+<rect class="link" x="408.8592857142857" y="84" width="6.394285714285714" height="8"><title>link_down on harshedge-worker3 at 190.801s for 2.984s</title></rect>
+<rect class="mflip" x="569.3871428571429" y="84" width="2" height="27"><title>model_file_flip on harshedge-worker3 at 265.714s for 0s</title></rect>
+<rect class="pub" x="606.6535714285715" y="84" width="2" height="27"><title>model_published on harshedge-worker3 at 283.105s for 0s</title></rect>
+<rect class="low" x="614.9035714285715" y="93" width="128.715" height="8"><title>power_low on harshedge-worker3 at 286.955s for 60.067s</title></rect>
+<rect class="mflip" x="851.8371428571428" y="84" width="2" height="27"><title>model_file_flip on harshedge-worker3 at 397.524s for 0s</title></rect>
+</svg></div>
+<p class="muted">Generated by harshedge. Profile values are illustrative defaults, not calibrated against flight or field data.</p>
+</body></html>

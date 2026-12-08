@@ -1,0 +1,177 @@
+{
+  "profile": "remote-site-agent",
+  "seed": 42,
+  "time_scale": 288,
+  "env_duration_s": 86400,
+  "run_duration_s": 300,
+  "nodes": [
+    "harshedge-worker",
+    "harshedge-worker2",
+    "harshedge-worker3"
+  ],
+  "normal_budget_pct": 100,
+  "link_up": {
+    "delay_ms": 600,
+    "jitter_ms": 80,
+    "loss_pct": 1,
+    "bandwidth_kbps": 2000,
+    "effective_kbps": 650
+  },
+  "heat": {
+    "ambient_c": 45,
+    "rise_c_per_s": 8.64,
+    "cool_per_s": 0.17279999999999998,
+    "throttle_at_c": 85,
+    "resume_at_c": 78,
+    "throttle_cap_pct": 40
+  },
+  "events": [
+    {
+      "t_s": 3.288,
+      "duration_s": 16.908,
+      "node": "harshedge-worker",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 34.295,
+      "duration_s": 5.16,
+      "node": "harshedge-worker3",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 47.274,
+      "duration_s": 13.013,
+      "node": "harshedge-worker3",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 68.807,
+      "duration_s": 2.083,
+      "node": "harshedge-worker",
+      "kind": "power_cut"
+    },
+    {
+      "t_s": 75.605,
+      "duration_s": 150,
+      "node": "harshedge-worker",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 60
+      }
+    },
+    {
+      "t_s": 75.605,
+      "duration_s": 150,
+      "node": "harshedge-worker2",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 60
+      }
+    },
+    {
+      "t_s": 75.605,
+      "duration_s": 150,
+      "node": "harshedge-worker3",
+      "kind": "power_low",
+      "params": {
+        "budget_pct": 60
+      }
+    },
+    {
+      "t_s": 88.374,
+      "duration_s": 11.146,
+      "node": "harshedge-worker3",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 91.764,
+      "duration_s": 0.98,
+      "node": "harshedge-worker2",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 93.382,
+      "duration_s": 2.851,
+      "node": "harshedge-worker",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 94.165,
+      "duration_s": 2.083,
+      "node": "harshedge-worker",
+      "kind": "power_cut"
+    },
+    {
+      "t_s": 158.249,
+      "duration_s": 0.71,
+      "node": "harshedge-worker",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 158.556,
+      "duration_s": 18.996,
+      "node": "harshedge-worker2",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 167.919,
+      "duration_s": 2.083,
+      "node": "harshedge-worker2",
+      "kind": "power_cut"
+    },
+    {
+      "t_s": 187.338,
+      "duration_s": 2.083,
+      "node": "harshedge-worker",
+      "kind": "power_cut"
+    },
+    {
+      "t_s": 199.098,
+      "duration_s": 23.174,
+      "node": "harshedge-worker",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 210.447,
+      "duration_s": 0.625,
+      "node": "harshedge-worker3",
+      "kind": "reboot"
+    },
+    {
+      "t_s": 216.682,
+      "duration_s": 16.541,
+      "node": "harshedge-worker3",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 225.168,
+      "duration_s": 0.625,
+      "node": "harshedge-worker2",
+      "kind": "reboot"
+    },
+    {
+      "t_s": 239.856,
+      "duration_s": 9.196,
+      "node": "harshedge-worker2",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 254.03,
+      "duration_s": 0.625,
+      "node": "harshedge-worker3",
+      "kind": "reboot"
+    },
+    {
+      "t_s": 289.903,
+      "duration_s": 10.097,
+      "node": "harshedge-worker3",
+      "kind": "link_down"
+    },
+    {
+      "t_s": 297.456,
+      "duration_s": 0.692,
+      "node": "harshedge-worker2",
+      "kind": "link_down"
+    }
+  ]
+}

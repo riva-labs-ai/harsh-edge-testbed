@@ -1,0 +1,11 @@
+baseline items            1080
+delivered items           1072  (99.3%)
+missing items             8
+silent error items        0
+caught error items        0
+work redone items         0
+duplicate records         0
+items past their deadline 0
+update attempts           {'valid results follow': 8, 'no valid result in window': 1}
+   no valid result after: ('harshedge-worker3', 'v0', 121.5, 'attempt error: model file failed its checksum at load; no intact copy, downloading again', 'valid results later in run: 266')
+applied faults            {'power_low': 6, 'link_down': 6, 'reboot': 1, 'model_file_flip': 10, 'model_published': 6, 'power_cut': 1}; skipped 0

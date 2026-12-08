@@ -1,0 +1,11 @@
+baseline items            1080
+delivered items           1011  (93.6%)
+missing items             69
+silent error items        155
+caught error items        0
+work redone items         81
+duplicate records         1
+items past their deadline 184
+update attempts           {'valid results follow': 8, 'no valid result in window': 1}
+   no valid result after: ('harshedge-worker3', 'v1', 124.8, 'attempt error: None', 'valid results later in run: 136')
+applied faults            {'power_low': 6, 'link_down': 6, 'reboot': 1, 'model_file_flip': 10, 'model_published': 6, 'power_cut': 1}; skipped 0

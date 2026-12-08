@@ -1,0 +1,4 @@
+CLUSTER=harshedge deploy/cluster-down.sh
+Deleting cluster "harshedge" ...
+Deleted nodes: ["harshedge-worker3" "harshedge-worker2" "harshedge-worker" "harshedge-control-plane"]
+make cluster-down  0.04s user 0.03s system 2% cpu 2.975 total

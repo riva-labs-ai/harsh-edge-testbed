@@ -1,0 +1,44 @@
+# The built-in remote-site profile (IoT gateway at a remote industrial site)
+# for the agent-loop example. Link, power, heat and corruption values are
+# those of profiles/remote-site.yaml. Two differences:
+#   - no model section and no model-file flips: the agent has no model file;
+#   - time_scale 288, so 24 hours of site time play in 5 minutes. The agent
+#     still works at real speed, so faults are far denser than at a real
+#     site: a one-hour backhaul outage lasts 12.5 s here, and a ten-minute
+#     brownout is a node kill followed at once by a restart.
+name: remote-site-agent
+description: IoT gateway at a remote industrial site. Long backhaul outages, brownouts, a hot enclosure.
+time_scale: 288
+seed: 42
+link:
+  mode: random
+  mean_up_s: 14400
+  mean_down_s: 3600
+  up:
+    delay_ms: 600         # satellite backhaul
+    jitter_ms: 80
+    loss_pct: 1
+    bandwidth_kbps: 2000
+    # TCP throughput measured over this shaped link on the kind cluster (cubic,
+    # pod MTU 1500): 530 to 750 kbit/s. The model download time is computed
+    # from it, not from bandwidth_kbps: 400 MB takes about 4900 s, not 1600 s.
+    effective_kbps: 650
+power:
+  normal_budget_pct: 100
+  cycle_period_s: 86400   # solar day
+  cycle_low_s: 43200
+  low_budget_pct: 60
+  phase_spread: 0
+  cuts_per_node_hour: 0.1 # brownouts
+  cut_down_s: 600
+heat:
+  ambient_c: 45
+  rise_c_per_s: 0.03
+  cool_per_s: 0.0006
+  throttle_at_c: 85
+  resume_at_c: 78
+  throttle_cap_pct: 40
+corruption:
+  bit_flips_per_node_hour: 0.01
+  reboots_per_node_hour: 0.02
+  reboot_down_s: 180

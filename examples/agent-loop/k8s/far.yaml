@@ -1,0 +1,48 @@
+# Far side: the stub model endpoint. On a node that is never power-cut
+# (${FAR_NODE}); link faults are enforced on this pod. The collector is
+# deployed from deploy/collector.yaml.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: endpoint
+  namespace: ${FAR_NS}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: endpoint}}
+  template:
+    metadata:
+      labels: {app: endpoint, harshedge.io/role: far}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: ${FAR_NODE}}
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      terminationGracePeriodSeconds: 2
+      initContainers:
+        - name: set-mtu
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["ip", "link", "set", "dev", "eth0", "mtu", "1500"]
+          securityContext: {capabilities: {add: ["NET_ADMIN"]}}
+      containers:
+        - name: endpoint
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/endpoint.py"]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8000"}
+            - {name: SEED, value: "${SEED}"}
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8000}, periodSeconds: 2}
+          resources:
+            requests: {cpu: 20m, memory: 24Mi}
+            limits: {cpu: 500m, memory: 96Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: endpoint
+  namespace: ${FAR_NS}
+spec:
+  selector: {app: endpoint}
+  ports: [{port: 8000, targetPort: 8000}]

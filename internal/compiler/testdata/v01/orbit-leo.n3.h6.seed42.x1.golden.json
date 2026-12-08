@@ -1,0 +1,275 @@
+{
+ "profile": "orbit-leo",
+ "seed": 42,
+ "time_scale": 1,
+ "env_duration_s": 21600,
+ "run_duration_s": 21600,
+ "nodes": [
+  "node-1",
+  "node-2",
+  "node-3"
+ ],
+ "normal_budget_pct": 100,
+ "link_up": {
+  "delay_ms": 40,
+  "jitter_ms": 10,
+  "loss_pct": 0.5,
+  "bandwidth_kbps": 20000
+ },
+ "heat": {
+  "ambient_c": 35,
+  "rise_c_per_s": 0.05,
+  "cool_per_s": 0.0008,
+  "throttle_at_c": 85,
+  "resume_at_c": 75,
+  "throttle_cap_pct": 50
+ },
+ "events": [
+  {
+   "t_s": 0,
+   "duration_s": 2706.545,
+   "node": "node-1",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 0,
+   "duration_s": 4877.681,
+   "node": "node-2",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 0,
+   "duration_s": 1079.079,
+   "node": "node-3",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 1476.135,
+   "duration_s": 2100,
+   "node": "node-1",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 1533.749,
+   "duration_s": 2100,
+   "node": "node-2",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 1559.079,
+   "duration_s": 5058.398,
+   "node": "node-3",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 1799.321,
+   "duration_s": 2100,
+   "node": "node-3",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 3131.964,
+   "duration_s": 0,
+   "node": "node-1",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 3186.545,
+   "duration_s": 5343.582,
+   "node": "node-1",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 5357.681,
+   "duration_s": 5049.382,
+   "node": "node-2",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 6336.155,
+   "duration_s": 0,
+   "node": "node-1",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 7097.478,
+   "duration_s": 5308.898,
+   "node": "node-3",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 7176.135,
+   "duration_s": 2100,
+   "node": "node-1",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 7233.749,
+   "duration_s": 2100,
+   "node": "node-2",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 7499.321,
+   "duration_s": 2100,
+   "node": "node-3",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 9010.127,
+   "duration_s": 5140.385,
+   "node": "node-1",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 9910.05,
+   "duration_s": 0,
+   "node": "node-1",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 10780.119,
+   "duration_s": 0,
+   "node": "node-2",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 10887.062,
+   "duration_s": 5430.623,
+   "node": "node-2",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 12647.629,
+   "duration_s": 0,
+   "node": "node-1",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 12876.135,
+   "duration_s": 2100,
+   "node": "node-1",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 12886.376,
+   "duration_s": 5304.963,
+   "node": "node-3",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 12933.749,
+   "duration_s": 2100,
+   "node": "node-2",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 13199.321,
+   "duration_s": 2100,
+   "node": "node-3",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 14226.828,
+   "duration_s": 120,
+   "node": "node-3",
+   "kind": "reboot"
+  },
+  {
+   "t_s": 14630.512,
+   "duration_s": 5235.587,
+   "node": "node-1",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 15459.781,
+   "duration_s": 0,
+   "node": "node-3",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 15965.06,
+   "duration_s": 0,
+   "node": "node-3",
+   "kind": "bit_flip"
+  },
+  {
+   "t_s": 16797.685,
+   "duration_s": 4802.315,
+   "node": "node-2",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 18576.135,
+   "duration_s": 2100,
+   "node": "node-1",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 18633.749,
+   "duration_s": 2100,
+   "node": "node-2",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 18671.339,
+   "duration_s": 2928.661,
+   "node": "node-3",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 18899.321,
+   "duration_s": 2100,
+   "node": "node-3",
+   "kind": "power_low",
+   "params": {
+    "budget_pct": 30
+   }
+  },
+  {
+   "t_s": 20346.099,
+   "duration_s": 1253.901,
+   "node": "node-1",
+   "kind": "link_down"
+  },
+  {
+   "t_s": 21113.95,
+   "duration_s": 0,
+   "node": "node-3",
+   "kind": "bit_flip"
+  }
+ ]
+}

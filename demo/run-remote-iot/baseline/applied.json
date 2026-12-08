@@ -1,0 +1,13 @@
+{
+  "run_id": "iot-v1-baseline",
+  "profile": "remote-site-agent",
+  "seed": 42,
+  "started_at": "2026-12-04T10:49:56.949835Z",
+  "ended_at": "2026-12-04T10:54:56.949895Z",
+  "planned_duration_s": 300,
+  "duration_s": 300,
+  "no_faults": true,
+  "heat_source": "off",
+  "events": [],
+  "skipped": []
+}

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
 )
 
 var start = time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
@@ -28,11 +28,13 @@ func TestComputeHandCheckedCase(t *testing.T) {
 	records := []collector.Record{
 		rec("a", "1", "n1", 5),
 		rec("b", "2", "n2", 6),
-		rec("a", "1", "n1", 26),  // duplicate
+		rec("a", "1", "n1", 26),  // produced again: work redone
 		rec("c", "X", "n1", 40),  // silent error
-		rec("c", "3", "n1", 44),  // duplicate, correct this time; item still counts as a silent error
+		rec("c", "3", "n1", 44),  // produced again, correct this time; item still counts as a silent error
 		rec("zz", "9", "n1", 45), // not in the baseline
+		rec("b", "2", "n2", 6),   // the same production delivered again: duplicate
 	}
+	records[6].ReceivedAt = start.Add(8 * time.Second)
 	sc := Compute(Input{RunID: "r", Workload: "w", Start: start, Baseline: baseline, Records: records, Timeline: tl})
 
 	check := func(name string, got, want any) {
@@ -44,7 +46,9 @@ func TestComputeHandCheckedCase(t *testing.T) {
 	check("delivered", sc.Delivered, 3)
 	check("completed_pct", sc.CompletedPct, 60.0)
 	check("missing", sc.Missing, 2)
-	check("duplicates", sc.Duplicates, 2)
+	check("duplicates", sc.Duplicates, 1)
+	check("records", sc.RecordsSeen, 7)
+	check("fault source", sc.FaultSource, "planned")
 	check("unknown", sc.Unknown, 1)
 	check("silent errors", sc.SilentErrors, 1)
 	check("silent error pct", sc.SilentErrorPct, 33.3)
@@ -80,5 +84,26 @@ func TestHTMLReport(t *testing.T) {
 		if !strings.Contains(html, want) {
 			t.Errorf("report is missing %q", want)
 		}
+	}
+}
+
+// A bit flip in a model file shows nothing unless the flipped node sends a
+// record afterwards. The scorecard counts the flips that were followed by one.
+func TestModelFlipsWithOutputAfter(t *testing.T) {
+	baseline := map[string]string{"a": "1", "b": "2", "c": "3"}
+	tl := &compiler.Timeline{Profile: "test", RunDurationS: 100, Nodes: []string{"n1", "n2"}, Events: []compiler.Event{
+		{T: 10, Node: "n1", Kind: compiler.ModelFileFlip}, // n1 produces again at 20
+		{T: 30, Node: "n2", Kind: compiler.ModelFileFlip}, // n2 produced only before it
+		{T: 25, Node: "n1", Kind: compiler.ModelFileFlip}, // n1 produced nothing after 20
+	}}
+	records := []collector.Record{rec("a", "1", "n1", 5), rec("b", "2", "n2", 6), rec("c", "3", "n1", 20)}
+	sc := Compute(Input{RunID: "r", Workload: "w", Start: start, Baseline: baseline, Records: records, Timeline: tl})
+	if sc.ModelFlips == nil || sc.ModelFlips.Applied != 3 || sc.ModelFlips.WithOutputAfter != 1 {
+		t.Fatalf("model flips = %+v, want 3 applied, 1 with output after", sc.ModelFlips)
+	}
+	// No flip in the run: the number is left out.
+	tl.Events = []compiler.Event{{T: 10, Node: "n1", Kind: compiler.BitFlip}}
+	if sc = Compute(Input{RunID: "r", Workload: "w", Start: start, Baseline: baseline, Records: records, Timeline: tl}); sc.ModelFlips != nil {
+		t.Fatalf("model flips = %+v in a run without one", sc.ModelFlips)
 	}
 }
