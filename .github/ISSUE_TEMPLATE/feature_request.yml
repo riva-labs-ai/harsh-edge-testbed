@@ -1,0 +1,16 @@
+name: Idea or request
+description: A profile, example workload, gap rule or feature you need
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to find out
+      description: The environment and the workload, and the question harshedge should answer for you.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: A new fault, profile value, example, score or rule. Measured site values are very welcome; say where they come from.

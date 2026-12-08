@@ -1,57 +1,47 @@
-# Harsh Edge Testbed
+<h1 align="center">Harsh Edge Testbed</h1>
 
-Find out how your edge AI behaves offline, throttled and corrupted, before it ships.
+<p align="center"><b>Find out how your edge AI behaves offline, throttled and corrupted, before it ships.</b></p>
+
+<p align="center">
+  <a href="https://github.com/riva-labs-ai/harsh-edge-testbed/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/riva-labs-ai/harsh-edge-testbed/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg"></a>
+  <img alt="Go 1.22+" src="https://img.shields.io/badge/go-1.22%2B-00ADD8.svg">
+  <img alt="Status: 0.2, early" src="https://img.shields.io/badge/status-0.2%20early-orange.svg">
+</p>
+
+<p align="center">
+  <img src="demo/remote-iot-demo.gif" alt="Recorded session: a remote IoT site simulated for 72 hours, then a real agent traced by Riva run on a kind cluster under the same site's link outages, power cuts and CPU caps, scored, and compared naive against resilient" width="900">
+  <br>
+  <sub>A remote IoT site: 72 hours simulated, then a real agent on Kubernetes under the same faults, traced by <a href="https://github.com/riva-labs-ai/riva">Riva</a>, scored and compared. Unedited apart from shortened waits. <a href="demo/remote-iot-demo.mp4">MP4</a> · <a href="demo/README.md">what happens when</a></sub>
+</p>
 
 Teams are putting AI workloads on machines in rough places: gateways at remote industrial sites, drones, satellites. Today they mostly find out how the models behave under link loss, power limits, heat and data corruption after deployment. Two failures matter most and neither is visible from outside: silent wrong answers (a corrupted or stale model still returns results) and model updates broken by a power cut or a dropped link.
 
 `harshedge` describes such an environment as a profile, compiles it into a reproducible schedule of faults, plays that schedule against real containers on a local Kubernetes cluster, scores how the workload coped, and reports what to fix.
 
-`harshedge` is a working name.
+```
+profile (remote-site.yaml) ─► fault timeline ─► kind + Chaos Mesh ─► records ─► scorecard ─► gap report ─► fix ─► re-run, compare
+```
 
-## Focus
+## What you get
 
-The first target is AI at remote industrial sites, using the `remote-site` profile. Four use cases, each meant to have a naive and a resilient example workload:
+**A scorecard** against a fault-free baseline: what was completed, redone, lost, delivered twice, or wrong, and why it was wrong.
 
-| Use case | Question it answers | Example |
-|---|---|---|
-| Model update over a satellite link (lead) | Does a power cut mid-download leave a broken box or a fleet on mixed versions? | Built, with a stand-in model |
-| Safety cameras | Does it keep detecting through a long outage and deliver every alert once? | Not built |
-| Leak and flare detection | Does a corrupted or stale model quietly miss leaks? | Not built |
-| Predictive maintenance | Does heat throttling make the model late or wrong? | Not built |
+<img src="docs/images/scorecard.png" alt="Scorecard of a naive agent at a remote site: 84.7% completed, 197 actions redone after 7 interruptions, 30 silent errors (21 while the link was down), coverage 100%" width="760">
 
-The same system covers drones (`drone-fleet`) and satellites (`orbit-leo`) with other profiles.
+**A gap report**: each failure pattern mapped to a known fix, with the evidence and the number a re-run must bring to zero.
 
-## How it works
+<img src="docs/images/gap-report.png" alt="Gap report with two gaps: No checkpoint (102 items) and Acts on stale input while the link is down (21 items), each with evidence, fix and proof on re-run" width="760">
 
-| Layer | What it does | State |
-|---|---|---|
-| Simulate | A profile becomes a reproducible fault timeline, played against real containers on Kubernetes | Works on kind: link outages and link quality, power cuts, CPU budget, model updates, model-file bit flips |
-| Diagnose | A scorecard against a fault-free baseline, with each failure tied to its cause | Works: nine numbers, cause links, coverage |
-| Fix | A gap report: each failure mapped to a known fix, and a re-run that proves it | Works: nine rules, `report --compare` |
+**A before-and-after comparison** that proves the fix, gap by gap.
 
-Design documents: [AI workloads spec](docs/ai-workloads-spec.md) and [tech stack](docs/tech-stack.md). The spec gives the measurements behind the design.
+<img src="docs/images/compare.png" alt="Gap comparison: both gaps fixed, wrong_by_cause.during_link_down 21 to 0 and work_redone_per_interruption 28.1 to 0" width="760">
 
-## Status
+**The faults as they were really applied**, per node, from the runner's own clock.
 
-This is version 0.2 in progress. Everything below was built and run on one laptop and one kind cluster on 3 Dec 2026. "Run on kind" means the `model-update` example was played end to end on that cluster: baseline, naive and resilient runs under the same seed, in several passes. The checks made, with their evidence, are in [`demo/VALIDATION.md`](demo/VALIDATION.md). Nothing here has been run by anyone else yet.
+<img src="docs/images/fault-timeline.png" alt="Fault timeline across three nodes: link outages, a 150-second low-power period, power cuts and reboots" width="760">
 
-| Part | State |
-|---|---|
-| Profiles (`orbit-leo`, `drone-fleet`, `remote-site`) and custom profile files, with the `model` section | Working, tested |
-| Compiler: profile to deterministic fault timeline, with model updates and an at-risk download | Working, tested |
-| Heat and power model | Working, tested |
-| Collector: result intake over HTTP, with the AI record fields | Working, tested, run on kind |
-| Scorecard: nine numbers, JSON and HTML report | Working, tested, run on kind |
-| Gap report and `report --compare` | Working, tested, run on kind. One "fixed" verdict in the example comparison is not earned, see known limits |
-| `simulate`: synthetic workload against a timeline, no cluster | Working, tested |
-| `run`, `baseline`, `score`: the CLI plays a timeline against a kind cluster and scores the records | Working, run on kind: all 30 planned events applied in each of eight faulted runs (four same-seed passes). Heat throttle and Ctrl-C cleanup are tested against a fake cluster only |
-| Chaos Mesh Workflow output (`plan --format chaos-mesh`) | Accepted by Chaos Mesh 2.8.9 for all three built-in profiles (server dry-run); run once on two nodes. `run` does not use it |
-| `model-update` example, naive and resilient | Working, run on kind. No real model: see [its README](examples/model-update/README.md) |
-| `agent-loop` example (class D), naive and resilient, traced by [Riva](https://github.com/riva-labs-ai/riva) through `harshedge riva-bridge` | Working, run on kind three times; scorecard matches the agents' own action logs. The model endpoint is a stub: see [its README](examples/agent-loop/README.md) |
-| CI (`.github/workflows/ci.yml`) | `unit` and `chaos-schema` pass on GitHub since 8 Dec 2026; the manual `e2e` job has never run |
-| Environment API for workloads | Specified, not built |
-| `safety-camera`, `leak-detect`, `pump-health` examples with real models | Specified, not built |
-| Reproducibility across repeated cluster runs | Target not met. Three validation passes with the same seed: item counts repeat to within 1.2% of the items, timing-derived numbers differ by up to 33%, and the naive run reported 4, 4 and 5 gaps. A fourth pass after a cluster rebuild gave 4. The planned 10-run proof was not made |
+All four come from the recorded remote IoT run above ([HTML reports](demo/run-remote-iot/)). The numbers come from a stand-in workload under illustrative site values, compressed 288 times; they show what is measured, not how any real system behaves.
 
 ## Quick start
 
@@ -104,9 +94,26 @@ make cluster-down
 
 All three targets were run from nothing on the one laptop: `make cluster-up` took 69 s and `make e2e` 23.5 minutes. They have not been run on Linux or on another machine.
 
+## How it works
+
+| Layer | What it does | State |
+|---|---|---|
+| Simulate | A profile becomes a reproducible fault timeline, played against real containers on Kubernetes | Works on kind: link outages and link quality, power cuts, CPU budget, model updates, model-file bit flips |
+| Diagnose | A scorecard against a fault-free baseline, with each failure tied to its cause | Works: nine numbers, cause links, coverage |
+| Fix | A gap report: each failure mapped to a known fix, and a re-run that proves it | Works: nine rules, `report --compare` |
+
+Design documents: [AI workloads spec](docs/ai-workloads-spec.md) and [tech stack](docs/tech-stack.md). The spec gives the measurements behind the design.
+
 ## Demo
 
-Two recorded sessions are in [`demo/`](demo/README.md). The first plans a timeline, runs the naive and the resilient variant of the `model-update` example under it, scores both, reads the gap report and compares. The second (`demo/remote-iot-demo.mp4`) simulates the `remote-site` profile, then runs the `agent-loop` example under the same site values with Riva as the trace source.
+Two recorded sessions are in [`demo/`](demo/README.md). Nothing in them is staged: every command shown ran, and every number came from that session.
+
+| Session | What it shows |
+|---|---|
+| [Remote IoT site with Riva](demo/remote-iot-demo.gif) ([MP4](demo/remote-iot-demo.mp4), 2 min 52 s) | The `remote-site` profile simulated for 72 hours, then the `agent-loop` example on kind under the same site values, its actions traced by Riva, scored and compared. Naive: 84.7% completed, 30 wrong actions, 2 gaps. Resilient: 100%, none |
+| [Model update over a bad link](demo/harshedge-demo.gif) (2 min 55 s, 12 MB) | The `model-update` example: model updates pushed through link outages, power cuts and corrupted model files. Naive: 93.6% completed, 155 silent errors, one broken update. Resilient: 100%, none |
+
+Files of the model-update session:
 
 | File | What it is |
 |---|---|
@@ -118,6 +125,41 @@ Two recorded sessions are in [`demo/`](demo/README.md). The first plans a timeli
 | [`demo/VALIDATION.md`](demo/VALIDATION.md), `demo/validation/` | The validation of the whole stack: every check, its result and its evidence, and what was not done |
 
 In that session the naive variant completed 93.6% of the items with 155 silent errors and one broken update; the resilient variant completed 100% with none. These are numbers from a stand-in model under a compressed profile, in one run.
+
+## Status
+
+This is version 0.2 in progress. Everything below was built and run on one laptop and one kind cluster on 3 Dec 2026. "Run on kind" means the `model-update` example was played end to end on that cluster: baseline, naive and resilient runs under the same seed, in several passes. The checks made, with their evidence, are in [`demo/VALIDATION.md`](demo/VALIDATION.md). Nothing here has been run by anyone else yet.
+
+| Part | State |
+|---|---|
+| Profiles (`orbit-leo`, `drone-fleet`, `remote-site`) and custom profile files, with the `model` section | Working, tested |
+| Compiler: profile to deterministic fault timeline, with model updates and an at-risk download | Working, tested |
+| Heat and power model | Working, tested |
+| Collector: result intake over HTTP, with the AI record fields | Working, tested, run on kind |
+| Scorecard: nine numbers, JSON and HTML report | Working, tested, run on kind |
+| Gap report and `report --compare` | Working, tested, run on kind. One "fixed" verdict in the example comparison is not earned, see known limits |
+| `simulate`: synthetic workload against a timeline, no cluster | Working, tested |
+| `run`, `baseline`, `score`: the CLI plays a timeline against a kind cluster and scores the records | Working, run on kind: all 30 planned events applied in each of eight faulted runs (four same-seed passes). Heat throttle and Ctrl-C cleanup are tested against a fake cluster only |
+| Chaos Mesh Workflow output (`plan --format chaos-mesh`) | Accepted by Chaos Mesh 2.8.9 for all three built-in profiles (server dry-run); run once on two nodes. `run` does not use it |
+| `model-update` example, naive and resilient | Working, run on kind. No real model: see [its README](examples/model-update/README.md) |
+| `agent-loop` example (class D), naive and resilient, traced by [Riva](https://github.com/riva-labs-ai/riva) through `harshedge riva-bridge` | Working, run on kind three times; scorecard matches the agents' own action logs. The model endpoint is a stub: see [its README](examples/agent-loop/README.md) |
+| CI (`.github/workflows/ci.yml`) | `unit` and `chaos-schema` pass on GitHub since 8 Dec 2026; the manual `e2e` job has never run |
+| Environment API for workloads | Specified, not built |
+| `safety-camera`, `leak-detect`, `pump-health` examples with real models | Specified, not built |
+| Reproducibility across repeated cluster runs | Target not met. Three validation passes with the same seed: item counts repeat to within 1.2% of the items, timing-derived numbers differ by up to 33%, and the naive run reported 4, 4 and 5 gaps. A fourth pass after a cluster rebuild gave 4. The planned 10-run proof was not made |
+
+## Focus
+
+The first target is AI at remote industrial sites, using the `remote-site` profile. Four use cases, each meant to have a naive and a resilient example workload:
+
+| Use case | Question it answers | Example |
+|---|---|---|
+| Model update over a satellite link (lead) | Does a power cut mid-download leave a broken box or a fleet on mixed versions? | Built, with a stand-in model |
+| Safety cameras | Does it keep detecting through a long outage and deliver every alert once? | Not built |
+| Leak and flare detection | Does a corrupted or stale model quietly miss leaks? | Not built |
+| Predictive maintenance | Does heat throttling make the model late or wrong? | Not built |
+
+The same system covers drones (`drone-fleet`) and satellites (`orbit-leo`) with other profiles.
 
 ## Commands
 
@@ -332,12 +374,16 @@ internal/rivabridge/  turns the spans an agent pushed to Riva into records
 deploy/               kind config, Chaos Mesh values, namespaces, collector, cluster and end-to-end scripts
 examples/model-update/  the example workload, its model server and manifests
 examples/agent-loop/    a tool-using agent traced by Riva (class D), stub endpoint, manifests
-demo/                 recorded session, its run files, validation report and evidence
-docs/                 AI workloads spec, tech stack
-.github/workflows/    CI
+demo/                 recorded sessions, their run files, validation report and evidence
+docs/                 AI workloads spec, tech stack, README images
+.github/              CI, issue and pull request templates
 Makefile              build, test, cluster and end-to-end targets
 ```
 
+## Contributing
+
+Bug reports, profiles from real sites, new example workloads and gap rules are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); report security issues as described in [SECURITY.md](SECURITY.md). Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Licence
 
-Apache 2.0.
+Apache 2.0, see [LICENSE](LICENSE).

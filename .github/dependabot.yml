@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directories: [/deploy, /examples/model-update, /examples/agent-loop]
+    schedule:
+      interval: monthly
