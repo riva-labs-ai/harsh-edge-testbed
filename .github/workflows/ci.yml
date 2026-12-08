@@ -52,7 +52,7 @@ jobs:
         run: go test ./...
       # The example workload is Python, standard library only. 3.11 is the
       # version in its image.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Example tests
