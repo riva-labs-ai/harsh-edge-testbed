@@ -569,7 +569,7 @@ One order, used by the README roadmap and by `tech-stack.md`.
 | 4 | Collector and scorecard: record fields, per-version baseline, numbers 6 to 9, cause links, coverage | Done |
 | 5 | Gap report: rule table, `report --compare` | Done |
 | 6 | The CLI as controller: `run`, `baseline`, `score`. Link faults, power cuts by `docker kill`, CPU by in-place resize, model publishes and file flips, at-risk trigger, applied-faults log, namespace check | Done on kind, one cluster. Partly verified: heat throttle, Ctrl-C cleanup and several refusals are tested with a fake cluster only |
-| 7 | CI: build, vet and test; server dry-run of the Chaos Mesh output; end-to-end run on demand | Partly. The workflow file is written and has never run |
+| 7 | CI: build, vet and test; server dry-run of the Chaos Mesh output; end-to-end run on demand | Partly. The unit and Chaos Mesh schema jobs pass on GitHub since 8 Dec 2026; the end-to-end job has never run |
 | 8 | Reproducibility proof and a run long enough for 100% coverage | Partly. 4 passes instead of 10; the 2% target is not met on a cluster (section 12). No run with 100% coverage |
 | 9 | Environment API (node agent) and a resilient example that reads it | Not built |
 | 10 | Targeted bit-flip mode; injected against effective flip counts | Not built |
