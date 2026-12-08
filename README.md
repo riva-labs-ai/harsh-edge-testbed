@@ -48,7 +48,7 @@ This is version 0.2 in progress. Everything below was built and run on one lapto
 | Chaos Mesh Workflow output (`plan --format chaos-mesh`) | Accepted by Chaos Mesh 2.8.9 for all three built-in profiles (server dry-run); run once on two nodes. `run` does not use it |
 | `model-update` example, naive and resilient | Working, run on kind. No real model: see [its README](examples/model-update/README.md) |
 | `agent-loop` example (class D), naive and resilient, traced by [Riva](https://github.com/riva-labs-ai/riva) through `harshedge riva-bridge` | Working, run on kind three times; scorecard matches the agents' own action logs. The model endpoint is a stub: see [its README](examples/agent-loop/README.md) |
-| CI (`.github/workflows/ci.yml`) | Written, never run |
+| CI (`.github/workflows/ci.yml`) | `unit` and `chaos-schema` pass on GitHub since 8 Dec 2026; the manual `e2e` job has never run |
 | Environment API for workloads | Specified, not built |
 | `safety-camera`, `leak-detect`, `pump-health` examples with real models | Specified, not built |
 | Reproducibility across repeated cluster runs | Target not met. Three validation passes with the same seed: item counts repeat to within 1.2% of the items, timing-derived numbers differ by up to 33%, and the naive run reported 4, 4 and 5 gaps. A fourth pass after a cluster rebuild gave 4. The planned 10-run proof was not made |
@@ -303,7 +303,7 @@ The same build order as section 14 of the [AI workloads spec](docs/ai-workloads-
 | 4 | Collector and scorecard: record fields, numbers 6 to 9, cause links, coverage | Done |
 | 5 | Gap report and `report --compare` | Done |
 | 6 | The CLI as controller: `run`, `baseline`, `score` | Done on kind; partly verified |
-| 7 | CI | Partly: written, never run |
+| 7 | CI | Partly: unit and Chaos Mesh schema jobs pass on GitHub; the end-to-end job has never run |
 | 8 | Reproducibility proof and a run long enough for 100% coverage | Partly: 4 passes instead of 10, 2% target not met; no run with 100% coverage |
 | 9 | Environment API (`link_up`, `next_link_window_s`, `power_budget_pct`, `temperature_c`, ...) so workloads can plan around the predictable part of the schedule | Not built |
 | 10 | Targeted bit-flip mode | Not built |

@@ -117,7 +117,7 @@ Step 12, not started. On the kind harness: Flux or Fleet in pull mode, Triton In
 | End-to-end test | `make e2e`: baseline, naive and resilient runs of model-update under the demo profile, then compare. About 25 minutes | Run on the laptop, several times |
 | Reproducibility proof | 10 runs each of naive and resilient, scorecard numbers within 2% | Partly (step 8): 4 passes made, target not met. See `demo/VALIDATION.md` |
 | Demo | `demo/demo.sh`, recorded with asciinema and rendered with agg | Recorded once (`demo/`) |
-| CI | `.github/workflows/ci.yml`: build, vet and test on push and pull request; a kind job that installs Chaos Mesh and runs `kubectl apply --dry-run=server` on the Workflow of each built-in profile; the end-to-end run on manual dispatch only | Written, never run (step 7) |
+| CI | `.github/workflows/ci.yml`: build, vet and test on push and pull request; a kind job that installs Chaos Mesh and runs `kubectl apply --dry-run=server` on the Workflow of each built-in profile; the end-to-end run on manual dispatch only | `unit` and `chaos-schema` pass on GitHub since 8 Dec 2026 (after raising the runner's inotify limits, without which the Chaos Mesh controller exits with "too many open files"); `e2e` never run (step 7) |
 | Packaging | Static binary; manifests and scripts in `deploy/`; Helm later | Partly |
 | Licence | Apache 2.0 | Today |
 
