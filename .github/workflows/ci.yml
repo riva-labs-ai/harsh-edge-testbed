@@ -100,6 +100,9 @@ jobs:
         run: |
           kubectl --context "$CTX" get nodes -o wide || true
           kubectl --context "$CTX" get pods -A -o wide || true
+          kubectl --context "$CTX" -n chaos-mesh describe pods -l app.kubernetes.io/component=controller-manager | tail -n 40 || true
+          kubectl --context "$CTX" -n chaos-mesh logs -l app.kubernetes.io/component=controller-manager --previous --tail=80 || true
+          kubectl --context "$CTX" -n chaos-mesh logs -l app.kubernetes.io/component=controller-manager --tail=40 || true
 
   e2e:
     # Too long for every push. Start it by hand.
