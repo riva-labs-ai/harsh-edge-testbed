@@ -38,6 +38,18 @@ helm upgrade --install chaos-mesh chaos-mesh/chaos-mesh --kube-context "$CTX" \
   -f "$HERE/chaos-mesh-values.yaml" --wait --timeout 8m
 k -n chaos-mesh rollout status deploy/chaos-controller-manager --timeout=300s
 k -n chaos-mesh rollout status ds/chaos-daemon --timeout=300s
+# A running controller pod is not yet a serving webhook: the first chaos
+# object can be refused with "failed calling webhook ... connection refused"
+# for some seconds after the pods are up (seen in CI). Wait until a server
+# dry-run of a harmless NetworkChaos goes through.
+echo "waiting for the Chaos Mesh webhooks"
+probe='{"apiVersion":"chaos-mesh.org/v1alpha1","kind":"NetworkChaos","metadata":{"name":"webhook-probe","namespace":"default"},"spec":{"action":"delay","mode":"all","selector":{"namespaces":["default"]},"delay":{"latency":"1ms"},"duration":"1s"}}'
+ok=""
+for _ in $(seq 1 60); do
+  if echo "$probe" | k apply --dry-run=server -f - >/dev/null 2>&1; then ok=1; break; fi
+  sleep 2
+done
+[ -n "$ok" ] || { echo "cluster-up: the Chaos Mesh webhooks did not answer within 2 minutes" >&2; echo "$probe" | k apply --dry-run=server -f - >&2 || true; exit 1; }
 
 # Link shaping needs the netem qdisc in the node kernel.
 for node in $(kind get nodes --name "$CLUSTER"); do
