@@ -8,7 +8,7 @@
 #
 # "make images" does both. busybox gives the pod a shell and the ip command
 # the MTU init container needs.
-FROM busybox:1.37
+FROM busybox:1.38
 COPY bin/linux/harshedge /harshedge
 ENTRYPOINT ["/harshedge"]
 CMD ["collector", "-listen", "0.0.0.0:8080", "-out", "/data/records.jsonl"]
