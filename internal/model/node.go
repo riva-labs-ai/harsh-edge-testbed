@@ -5,7 +5,7 @@ package model
 import (
 	"math"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 // Node is the thermal state of one node.

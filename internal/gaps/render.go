@@ -6,7 +6,7 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
 )
 
 // numbers renders "a = 1; b = 2".

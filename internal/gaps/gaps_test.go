@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
 )
 
 // clean is a scorecard of a run that applied every kind of fault and showed

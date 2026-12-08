@@ -9,11 +9,11 @@ import (
 	"sort"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/gaps"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/runner"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/gaps"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/runner"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
 )
 
 const clusterNote = "Real workload on a cluster. The faults counted, linked and drawn here are the ones the runner applied, with times from its own clock (applied.json), not the plan. A power cut stops every process on the node at once but never loses data already handed to write(), so a missing fsync cannot be detected."

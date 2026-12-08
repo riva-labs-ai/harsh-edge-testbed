@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
 )
 
 // Kinds and params the runner adds to the applied events.

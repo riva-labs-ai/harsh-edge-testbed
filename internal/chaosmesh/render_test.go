@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 func testOptions() Options {

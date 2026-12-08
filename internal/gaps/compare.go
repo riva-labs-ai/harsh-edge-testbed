@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
 )
 
 // Verdicts of a comparison, per gap.

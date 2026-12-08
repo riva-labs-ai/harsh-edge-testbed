@@ -18,14 +18,14 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/chaosmesh"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/gaps"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/runner"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/sim"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/chaosmesh"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/gaps"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/runner"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/sim"
 )
 
 const usage = `harshedge: test software against harsh edge environments

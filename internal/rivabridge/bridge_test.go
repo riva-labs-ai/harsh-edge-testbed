@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
 )
 
 // fakes: a Riva that serves a fixed event list (newest first, as Riva does)

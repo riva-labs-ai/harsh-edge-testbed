@@ -12,10 +12,10 @@ import (
 	"sort"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/model"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/rng"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/model"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/rng"
 )
 
 // Variants of the synthetic workload.

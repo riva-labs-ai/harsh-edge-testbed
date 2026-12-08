@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 // quiet is a profile with no faults at all and a 100 s model download,

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 var heat = profile.Heat{AmbientC: 35, RiseCPerS: 0.05, CoolPerS: 0.001, ThrottleAtC: 80, ResumeAtC: 70, ThrottleCapPct: 50}

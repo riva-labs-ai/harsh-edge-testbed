@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
 )
 
 type row struct {

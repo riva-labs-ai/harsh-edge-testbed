@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/sim"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/sim"
 )
 
 // simCards scores the naive and the resilient simulated workload on a

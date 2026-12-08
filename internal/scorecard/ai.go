@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
 )
 
 // Event kinds that only the applied event list carries. internal/compiler

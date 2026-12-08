@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 // fakeClock only moves when someone sleeps on it or a command costs time.

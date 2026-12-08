@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/chaosmesh"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/chaosmesh"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
 )
 
 // Labels and annotations the runner looks for.

@@ -10,8 +10,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/miniyaml"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/profiles"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/miniyaml"
+	"github.com/riva-labs-ai/harsh-edge-testbed/profiles"
 )
 
 // Profile describes one harsh environment.

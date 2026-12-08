@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
 )
 
 // UpdatePrefix starts the item name of an update record: "update:<version>".

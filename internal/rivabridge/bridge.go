@@ -41,7 +41,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
 )
 
 // Span attribute keys the bridge reads.

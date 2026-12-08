@@ -3,8 +3,8 @@ package compiler
 import (
 	"math"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/rng"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/rng"
 )
 
 // Model updates.

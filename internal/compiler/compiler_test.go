@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 func load(t *testing.T, name string) *profile.Profile {

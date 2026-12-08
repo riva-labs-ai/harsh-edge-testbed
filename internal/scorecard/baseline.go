@@ -3,7 +3,7 @@ package scorecard
 import (
 	"strings"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
 )
 
 // Expected is what a fault-free run produced: the baseline a faulted run is

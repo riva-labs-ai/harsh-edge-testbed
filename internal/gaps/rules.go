@@ -3,8 +3,8 @@ package gaps
 import (
 	"fmt"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
 )
 
 // Rule ids. They are stable: reports, comparisons and tests refer to them.

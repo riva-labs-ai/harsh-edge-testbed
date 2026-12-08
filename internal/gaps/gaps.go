@@ -17,8 +17,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/scorecard"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/scorecard"
 )
 
 // Thresholds. Each is also printed in the output that uses it.

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/collector"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/compiler"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/gaps"
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/runner"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/collector"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/compiler"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/gaps"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/runner"
 )
 
 // quiet sends the command's standard output to a file for the test's length

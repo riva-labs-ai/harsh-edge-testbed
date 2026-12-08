@@ -9,7 +9,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/rivabridge"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/rivabridge"
 )
 
 // cmdRivaBridge forwards the spans Riva has stored to the collector as

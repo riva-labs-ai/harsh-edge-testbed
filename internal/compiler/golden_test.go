@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sarkar-ai-taken/harsh-edge-testbed/internal/profile"
+	"github.com/riva-labs-ai/harsh-edge-testbed/internal/profile"
 )
 
 var updateGolden = flag.Bool("update-golden", false, "rewrite the golden timelines in testdata/v01 (only to add a new case; existing files must never change)")
